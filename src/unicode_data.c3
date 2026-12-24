@@ -3,7 +3,7 @@ module unicode::data @private;
 
 import unicode;
 
-const ushort NONE_PROP = ushort::max;
+const ushort NONE_PROP  = ushort::max;
 const ushort BLOCK_SIZE = 128;
 // c3fmt off
 
@@ -51792,7 +51792,7 @@ const UnicodeBoundClass[] BOUND_CLASSES @feat(UNICODE_GRAPHEMES) = {
 	CONTROL,
 };
 
-macro @get_value($table_name, Char32 codepoint)
+macro @get_value($table_name, Char32 codepoint) @nodiscard
 {
 	$assert((BLOCK_SIZE > 0) && ((BLOCK_SIZE & (BLOCK_SIZE - 1)) == 0));
 
@@ -51806,4 +51806,3 @@ macro @get_value($table_name, Char32 codepoint)
 	assert(s2 < $table.len);
 	return $table[s2];
 }
-

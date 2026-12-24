@@ -40,11 +40,9 @@ fn void UnicodeGraphemeIterator.init(&self, UnicodeIterator iter)
 	self.iter = iter;
 }
 
-fn UnicodeGrapheme? UnicodeGraphemeIterator.next(&self)
+fn UnicodeGrapheme? UnicodeGraphemeIterator.next(&self) @nodiscard
 {
 	UnicodeGrapheme gr;
-
-	UnicodeBoundClass bcl = data::@get_value("BOUND_CLASSES", 12)!;
 
 	return gr;
 }
@@ -56,7 +54,7 @@ fn UnicodeGrapheme? UnicodeGraphemeIterator.next(&self)
 *>
 fn UnicodeBoundClass? get_bound_class(Char32 codepoint) @inline @nodiscard
 {
-	return data::@get_value("BOUND_CLASSES", codepoint)!;
+	return data::@get_value("BOUND_CLASSES", codepoint);
 }
 
 fn void test_grapheme_iter() @test

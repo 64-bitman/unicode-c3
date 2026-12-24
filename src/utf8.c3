@@ -85,7 +85,7 @@ fn sz Utf8Iterator.current_offset(&self) @dynamic
  @require p.len > 0
  @return "Decoded codepoint"
 *>
-fn Char32 decode_lossy(char[] p, sz* adv)
+fn Char32 decode_lossy(char[] p, sz* adv) @nodiscard
 {
 	char lead = p[0];
 
@@ -144,12 +144,12 @@ fn Char32 decode_lossy(char[] p, sz* adv)
 <*
  @require conv::is_cont(c)
 *>
-macro char read_continuation_byte(char c)
+macro char read_continuation_byte(char c) @nodiscard
 {
 	return c & 0b0011_1111;
 }
 
-macro bool is_ascii(char c)
+macro bool is_ascii(char c) @nodiscard
 {
 	return c < 0x80;
 }

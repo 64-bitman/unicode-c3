@@ -269,7 +269,7 @@ if __name__ == "__main__":
     print("};")
     print()
 
-    print("macro @get_value($table_name, Char32 codepoint)")
+    print("macro @get_value($table_name, Char32 codepoint) @nodiscard")
     print("{")
     print(
         "	$assert((BLOCK_SIZE > 0) && ((BLOCK_SIZE & (BLOCK_SIZE - 1)) == 0));"
