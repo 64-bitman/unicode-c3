@@ -2,6 +2,7 @@
 module unicode::grapheme;
 
 import unicode::encoding;
+import unicode::data @public;
 
 enum UnicodeBoundClass : char
 {
@@ -21,7 +22,27 @@ enum UnicodeBoundClass : char
 	LVT
 }
 
+struct UnicodeGrapheme
+{
+	sz length;
+	sz offset;
+}
+
 struct UnicodeGraphemeIterator
 {
 	UnicodeIterator iter;
+}
+
+fn void UnicodeGraphemeIterator.init(&self, UnicodeIterator iter)
+{
+	self.iter = iter;
+}
+
+fn UnicodeGrapheme? UnicodeGraphemeIterator.next(&self)
+{
+	UnicodeGrapheme gr;
+
+	data::@get_value("BOUND_CLASSES", 12)!;
+
+	return gr;
 }

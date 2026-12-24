@@ -229,13 +229,18 @@ if __name__ == "__main__":
     print()
     print("import unicode;")
     print()
+    print("excuse { UNAVAILABLE_PROPERTY }")
+    print()
     print("const ushort NONE_PROP = ushort::max;")
+    print(f"const ushort BLOCK_SIZE = {BLOCK_SIZE};")
     print("// c3fmt off")
     print()
 
     print("const ushort[] STAGE1 = {")
     for b_idx in stage1:
-        print(f"\t{b_idx},")
+        # Pre-multiply so we don't have to do it at runtime
+        assert b_idx * BLOCK_SIZE <= USHORT_MAX
+        print(f"\t{b_idx * BLOCK_SIZE},")
     print("};")
     print()
 
@@ -262,4 +267,22 @@ if __name__ == "__main__":
         print(f"\t{val},")
 
     print("};")
+    print()
+
+    print("macro @get_value($table_name, Char32 codepoint)")
+    print("{")
+    print(
+        "	$assert((BLOCK_SIZE > 0) && ((BLOCK_SIZE & (BLOCK_SIZE - 1)) == 0));"
+    )
+    print()
+    print("	ushort s1 = STAGE1[codepoint / BLOCK_SIZE];")
+    print("	ushort s2 = STAGE2[s1 + codepoint % BLOCK_SIZE];")
+    print()
+    print("	if (@unlikely(s2 == NONE_PROP)) return UNAVAILABLE_PROPERTY~;")
+    print()
+    print("	var $table = $eval(\"data::\" +++ $table_name);")
+    print()
+    print("	assert(s2 < $table.len);")
+    print("	return $table[s2];")
+    print("}")
     print()
