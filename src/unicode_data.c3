@@ -3,9 +3,7 @@ module unicode::data @private;
 
 import unicode;
 
-excuse { UNAVAILABLE_PROPERTY }
-
-const ushort NONE_PROP  = ushort::max;
+const ushort NONE_PROP = ushort::max;
 const ushort BLOCK_SIZE = 128;
 // c3fmt off
 
@@ -46607,7 +46605,7 @@ const ushort[] STAGE2 = {
 	NONE_PROP,
 };
 
-const UnicodeBoundClass[] BOUND_CLASSES = {
+const UnicodeBoundClass[] BOUND_CLASSES @feat(UNICODE_GRAPHEMES) = {
 	CONTROL,
 	CONTROL,
 	LF,
@@ -51801,10 +51799,11 @@ macro @get_value($table_name, Char32 codepoint)
 	ushort s1 = STAGE1[codepoint / BLOCK_SIZE];
 	ushort s2 = STAGE2[s1 + codepoint % BLOCK_SIZE];
 
-	if (@unlikely(s2 == NONE_PROP)) return UNAVAILABLE_PROPERTY~;
+	if (@unlikely(s2 == NONE_PROP)) return unicode::UNAVAILABLE_PROPERTY~;
 
 	var $table = $eval("data::" +++ $table_name);
 
 	assert(s2 < $table.len);
 	return $table[s2];
 }
+

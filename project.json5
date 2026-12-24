@@ -34,7 +34,8 @@
       "type": "test",
       // Additional libraries, sources
       // and overrides of global settings here.
-      "sources": ["src/**"]
+      "sources": ["src/**"],
+      "features": [ "UNICODE_GRAPHEMES" ]
     }
   },
   // Global settings.

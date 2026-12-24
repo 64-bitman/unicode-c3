@@ -229,8 +229,6 @@ if __name__ == "__main__":
     print()
     print("import unicode;")
     print()
-    print("excuse { UNAVAILABLE_PROPERTY }")
-    print()
     print("const ushort NONE_PROP = ushort::max;")
     print(f"const ushort BLOCK_SIZE = {BLOCK_SIZE};")
     print("// c3fmt off")
@@ -254,7 +252,9 @@ if __name__ == "__main__":
     print("};")
     print()
 
-    print("const UnicodeBoundClass[] BOUND_CLASSES = {")
+    print(
+        "const UnicodeBoundClass[] BOUND_CLASSES @feat(UNICODE_GRAPHEMES) = {"
+    )
     for r in uniq_records:
         val: str | None = r.get("GraphemeBreakProperty.txt", {}).get(
             "Grapheme_Cluster_Break"
@@ -278,9 +278,11 @@ if __name__ == "__main__":
     print("	ushort s1 = STAGE1[codepoint / BLOCK_SIZE];")
     print("	ushort s2 = STAGE2[s1 + codepoint % BLOCK_SIZE];")
     print()
-    print("	if (@unlikely(s2 == NONE_PROP)) return UNAVAILABLE_PROPERTY~;")
+    print(
+        "	if (@unlikely(s2 == NONE_PROP)) return unicode::UNAVAILABLE_PROPERTY~;"
+    )
     print()
-    print("	var $table = $eval(\"data::\" +++ $table_name);")
+    print('	var $table = $eval("data::" +++ $table_name);')
     print()
     print("	assert(s2 < $table.len);")
     print("	return $table[s2];")
