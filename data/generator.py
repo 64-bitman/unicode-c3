@@ -93,7 +93,7 @@ class DataFile:
                             field = fields[t[0]].strip()
 
                         if isinstance(t[1], type):
-                            res[name] = t[1](field)
+                            res[name] = t[1](None if field == "" else field)
                         else:
                             res[name] = t[1](res, cp, field)
 
@@ -227,6 +227,8 @@ if __name__ == "__main__":
     print("<* AUTO GENERATED, DO NOT EDIT! *>")
     print("module unicode::data @private;")
     print()
+    print("import unicode;")
+    print()
     print("const ushort NONE_PROP = ushort::max;")
     print("// c3fmt off")
     print()
@@ -244,5 +246,20 @@ if __name__ == "__main__":
                 print("\tNONE_PROP,")
             else:
                 print(f"\t{i},")
+    print("};")
+    print()
+
+    print("const UnicodeBoundClass[] BOUND_CLASSES = {")
+    for r in uniq_records:
+        val: str | None = r.get("GraphemeBreakProperty.txt", {}).get(
+            "Grapheme_Cluster_Break"
+        )
+
+        if val is None:
+            val = "OTHER"
+        else:
+            val = val.upper()
+        print(f"\t{val},")
+
     print("};")
     print()
