@@ -1,0 +1,248 @@
+import json
+import re
+from collections.abc import Callable, Iterator
+from pathlib import Path
+from types import NoneType
+from typing import Any
+
+UINT_MAX = 0xFFFFFFFF
+USHORT_MAX = 0xFFFF
+N_CODEPOINTS = 0x110000
+
+BLOCK_SIZE = 1 << 7
+
+
+class DataFile:
+    """Represents a file in the UCD database"""
+
+    filepath: Path
+    template: dict[
+        str, tuple[int, type | Callable]
+    ]  # Does not include first codepoint field (field 0)
+    compat_range: bool
+
+    def __init__(
+        self,
+        path: Path,
+        template: dict[str, tuple[int, type | Callable]],
+        compat_range=False,
+    ):
+        self.filepath = path
+        self.template = template
+        self.compat_range = compat_range
+
+    def read(self) -> Iterator[tuple[int, dict[str, Any]]]:
+        """
+        Read records from the data file, and parse them according to `template`
+        """
+        with open(self.filepath, "r", encoding="utf-8") as fp:
+            first_cp = None
+
+            for line in fp:
+                split = line.strip().split("#")
+
+                if len(split) == 0 or len(split[0]) == 0 or split[0][0] == "#":
+                    continue
+
+                fields = split[0].split(";")
+
+                assert len(fields) >= 2
+
+                cp_field = fields[0]
+
+                # Handle First> and Last> ranges (seen in UnicodeData.txt)
+                if self.compat_range:
+                    name_field = fields[1]
+
+                    if ", First>" in name_field:
+                        assert first_cp is None
+
+                        first_cp = int(cp_field, base=16)
+                        continue  # We will add the first codepoint in the loop
+                    elif ", Last>" in name_field:
+                        assert first_cp is not None
+
+                        lower_cp = first_cp
+                        upper_cp = int(cp_field, base=16)
+
+                # Handle conventional ranges XX..XX
+                if ".." in cp_field:
+                    cp_range = cp_field.split("..")
+
+                    assert len(cp_range) == 2
+                    lower_cp = int(cp_range[0], base=16)
+                    upper_cp = int(cp_range[1], base=16)
+                elif first_cp is None:
+                    lower_cp = upper_cp = int(cp_field, base=16)
+                else:
+                    assert ", Last>" in name_field
+                    first_cp = None
+
+                for cp in range(lower_cp, upper_cp + 1):
+                    res: dict[str, Any] = {}
+
+                    for name, t in self.template.items():
+                        if t[1] == NoneType:
+                            continue
+
+                        # In DerivedCoreProperties.txt, "InCB" has three fields
+                        # instead of two
+                        if t[0] >= len(fields):
+                            field = None
+                        else:
+                            field = fields[t[0]].strip()
+
+                        if isinstance(t[1], type):
+                            res[name] = t[1](field)
+                        else:
+                            res[name] = t[1](res, cp, field)
+
+                    yield (cp, res)
+
+
+if __name__ == "__main__":
+
+    def get_delta(_, cp, f):
+        return int(f, base=16) - cp if f != "" else None
+
+    unicode_data = DataFile(
+        Path("data/ucd/UnicodeData.txt"),
+        {
+            "General_Category": (2, str),
+            "Canonical_Combining_Class": (3, int),
+            "Bidi_Class": (4, str),
+            "Decomposition_Type/Mapping": (
+                5,
+                lambda _d, _cp, f: (
+                    m[1] if (m := re.match(r"<(.*)>", f)) else None,
+                    [int(x, 16) for x in f.split() if not x.startswith("<")],
+                ),
+            ),
+            "Bidi_Mirrored": (9, lambda _d, _cp, f: f == "Y"),
+            # Calculate delta from codepoint instead
+            "Simple_Uppercase_Mapping": (12, get_delta),
+            "Simple_Lowercase_Mapping": (13, get_delta),
+            "Simple_Titlecase_Mapping": (
+                14,
+                (
+                    lambda d, cp, f: (
+                        m
+                        if (m := get_delta(0, cp, f))
+                        else d["Simple_Uppercase_Mapping"]
+                    )
+                ),
+            ),
+        },
+        compat_range=True,
+    )
+
+    grapheme_break_property = DataFile(
+        Path("data/ucd/auxiliary/GraphemeBreakProperty.txt"),
+        {"Grapheme_Cluster_Break": (1, str)},
+    )
+
+    derived_core_properties = DataFile(
+        Path("data/ucd/DerivedCoreProperties.txt"),
+        {
+            "Property": (1, str),
+            "Indic_Conjuct_Break": (
+                2,
+                (lambda _d, _cp, f: None if f is None else str(f)),
+            ),
+        },
+    )
+
+    # Maps codepoint to all of its properties aggregated over all data files
+    records: dict[int, dict[str, Any]] = {}
+
+    for cp, fields in unicode_data.read():
+        records.setdefault(cp, {})["UnicodeData.txt"] = fields
+
+    for cp, fields in grapheme_break_property.read():
+        records.setdefault(cp, {})["GraphemeBreakProperty.txt"] = fields
+
+    # Codepoints can have several properties at once
+    for cp, fields in derived_core_properties.read():
+        records.setdefault(cp, {}).setdefault(
+            "DerivedCoreProperties.txt", {}
+        ).setdefault("Indic_Conjunct_Break", []).append(
+            fields["Indic_Conjuct_Break"]
+        )
+
+        records[cp]["DerivedCoreProperties.txt"].setdefault(
+            "Properties", []
+        ).append(fields["Property"])
+
+    uniq_records: list[dict[str, Any]] = []
+    # Maps record (as JSON) to index in "uniq_records"
+    record_index: dict[str, int] = {}
+    # Maps codepoint to index in "uniq_records"
+    rmap: dict[int, int] = {}
+
+    for cp, r in records.items():
+        # Convert to JSON so its hashable
+        key = json.dumps(r, sort_keys=True)
+        idx = record_index.get(key)
+
+        if idx is None:
+            idx = len(uniq_records)
+            record_index[key] = idx
+            uniq_records.append(r)
+
+        rmap[cp] = idx
+
+    stage1: list[int] = []
+    stage2: list[list[int]] = []
+
+    assert N_CODEPOINTS % BLOCK_SIZE == 0
+
+    for b_idx in range(N_CODEPOINTS // BLOCK_SIZE):
+        block: list[int] = []
+
+        for i in range(BLOCK_SIZE):
+            cp = b_idx * BLOCK_SIZE + i
+
+            assert cp < N_CODEPOINTS
+
+            if cp in rmap:
+                assert rmap[cp] < USHORT_MAX
+                block.append(rmap[cp])
+            else:
+                block.append(USHORT_MAX)
+
+        assert len(block) == BLOCK_SIZE
+
+        idx: int
+
+        # Check if block has not been seen before
+        if block not in stage2:
+            idx = len(stage2)
+            assert idx < UINT_MAX
+            stage2.append(block)
+        else:
+            idx = stage2.index(block)
+
+        stage1.append(idx)
+
+    print("<* AUTO GENERATED, DO NOT EDIT! *>")
+    print("module unicode::data @private;")
+    print()
+    print("const ushort NONE_PROP = ushort::max;")
+    print("// c3fmt off")
+    print()
+
+    print("const ushort[] STAGE1 = {")
+    for b_idx in stage1:
+        print(f"\t{b_idx},")
+    print("};")
+    print()
+
+    print("const ushort[] STAGE2 = {")
+    for b in stage2:
+        for i in b:
+            if i == USHORT_MAX:
+                print("\tNONE_PROP,")
+            else:
+                print(f"\t{i},")
+    print("};")
+    print()
