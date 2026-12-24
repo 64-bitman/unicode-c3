@@ -3,14 +3,14 @@ module unicode::encoding;
 
 interface UnicodeIterator
 {
-	fn Char32 next();
-	fn Char32 peek();
+	fn Char32? next();
+	fn Char32? peek();
 	fn sz total_len();
 	fn sz current_offset();
 }
 
 enum UnicodeInvalidStrategy
 {
-	FAULT,           // Raise a fault
-	REPLACEMENT_CHAR // Return 0xFFFD (Replacement Character)
+	ERROR, // Raise a fault
+	LOSSY  // Return 0xFFFD (Replacement Character)
 }
