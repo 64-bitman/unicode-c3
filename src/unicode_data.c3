@@ -53090,7 +53090,7 @@ const UnicodeBoundClass[] BOUND_CLASSES @feat(!NO_UNICODE_GRAPHEMES) = {
 	OTHER,
 };
 
-const UnicodeCoreProperty[] CORE_PROPS @feat(!NO_UNICODE_PROPERTIES) = {
+const UnicodeProperty[] CORE_PROPS @feat(!NO_UNICODE_PROPERTIES) = {
 	{
 	},
 	{

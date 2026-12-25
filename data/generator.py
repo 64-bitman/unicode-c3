@@ -282,7 +282,7 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const UnicodeCoreProperty[] CORE_PROPS @feat(!NO_UNICODE_PROPERTIES) = {"
+        "const UnicodeProperty[] CORE_PROPS @feat(!NO_UNICODE_PROPERTIES) = {"
     )
     for r in uniq_records:
         props: list[str] | None = r.get("DerivedCoreProperties.txt", {}).get(

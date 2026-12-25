@@ -5,7 +5,7 @@ $featdef NO_UNICODE_PROPERTIES;
 
 import unicode::data @public;
 
-bitstruct UnicodeCoreProperty : uint
+bitstruct UnicodeProperty : uint
 {
 	bool lowercase : 0;
 	bool uppercase : 1;
@@ -52,7 +52,7 @@ bitstruct UnicodeEmojiProperty : char
  @require unicode::codepoint_is_valid(codepoint)
  @return? data::@get_value!
 *>
-fn UnicodeCoreProperty? get_properties(Char32 codepoint) @nodiscard
+fn UnicodeProperty? get_properties(Char32 codepoint) @nodiscard
 {
 	return data::@get_value("CORE_PROPS", codepoint);
 }
