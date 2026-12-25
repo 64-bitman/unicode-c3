@@ -31,25 +31,27 @@ fn void Utf8Iterator.reset(&self)
  Return the next codepoint and advance to the next. If iterator is of type
  "LOSSY", then an fault will never be raised.
 
+ @param [out] adv : "Number of bytes advanced"
  @return? conv::utf8_to_char32!, NO_MORE_ELEMENT
 *>
-fn Char32? Utf8Iterator.next(&self) @dynamic
+fn Char32? Utf8Iterator.next(&self, sz* adv) @dynamic
 {
 	Char32 cp;
-	sz adv;
+	sz adv2;
 
 	if (self.offset == self.str.len) return NO_MORE_ELEMENT~;
 
 	if (self.type == ERROR)
 	{
-		adv = self.str.len - self.offset;
-		cp = conv::utf8_to_char32(self.str[self.offset..], &adv)!;
+		adv2 = self.str.len - self.offset;
+		cp = conv::utf8_to_char32(self.str[self.offset..], &adv2)!;
 	}
 	else
 	{
-		cp = decode_lossy(self.str[self.offset..], &adv);
+		cp = decode_lossy(self.str[self.offset..], &adv2);
 	}
-	self.offset += adv;
+	self.offset += adv2;
+	if (adv != null) *adv = adv2;
 
 	return cp;
 }
@@ -59,20 +61,19 @@ fn Char32? Utf8Iterator.next(&self) @dynamic
 
  @return? Utf8Iterator.next!
 *>
-fn Char32? Utf8Iterator.peek(&self) @dynamic
+fn Char32? Utf8Iterator.peek(&self, sz* adv) @dynamic
 {
 	sz prev_off = self.offset;
-	Char32 cp   = self.next()!;
+	Char32 cp   = self.next(adv)!;
 
 	self.offset = prev_off;
 	return cp;
 }
 
-fn sz Utf8Iterator.total_len(&self) @dynamic
-{
-	return self.str.len;
-}
 
+<*
+ @return "Offset in bytes"
+*>
 fn sz Utf8Iterator.current_offset(&self) @dynamic
 {
 	return self.offset;
@@ -196,8 +197,8 @@ fn void test_iterator() @test
 
 	iter.init("\u1023 \u4032");
 
-	test::eq(iter.next()!!, (Char32)0x1023);
-	test::eq(iter.next()!!, ' ');
-	test::eq(iter.next()!!, (Char32)0x4032);
-	test::@error(iter.next(), NO_MORE_ELEMENT);
+	test::eq(iter.next(null)!!, (Char32)0x1023);
+	test::eq(iter.next(null)!!, ' ');
+	test::eq(iter.next(null)!!, (Char32)0x4032);
+	test::@error(iter.next(null), NO_MORE_ELEMENT);
 }

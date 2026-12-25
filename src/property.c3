@@ -2,7 +2,6 @@
 module unicode::property @feat(!NO_UNICODE_PROPERTIES);
 
 $featdef NO_UNICODE_PROPERTIES;
-
 import unicode::data @public;
 
 bitstruct UnicodeProperty : uint

@@ -3,6 +3,7 @@ module unicode::grapheme @feat(!NO_UNICODE_GRAPHEMES & !NO_UNICODE_PROPERTIES);
 
 $featdef NO_UNICODE_GRAPHEMES;
 
+import unicode::utf8;
 import unicode::encoding;
 import unicode::property;
 import unicode::data @public;
@@ -27,8 +28,8 @@ enum UnicodeBoundClass : char
 
 struct UnicodeGrapheme
 {
-	sz length;
-	sz offset;
+	sz length; // Length in units of the iterator defined units
+	sz offset; // Same units as "length"
 }
 
 struct UnicodeGraphemeIterator
@@ -42,15 +43,15 @@ fn void UnicodeGraphemeIterator.init(&self, UnicodeIterator iter)
 }
 
 <*
- Return the next extended grapheme cluster (UAX #29). The length is counted in
- codepoints. Returns the iterator's fault once there is no more input.
+ Return the next extended grapheme cluster (UAX#29).
+
+ @return? UnicodeIterator.peek!
 *>
 fn UnicodeGrapheme? UnicodeGraphemeIterator.next(&self) @nodiscard
 {
 	UnicodeGrapheme gr = { .offset = self.iter.current_offset() };
 
 	UnicodeBoundClass prev = OTHER;
-	bool conjunct;     // GB9c
 	bool linked;       // GB9c
 	bool pictographic; // GB11
 	bool emoji_zwj;    // GB11
@@ -58,7 +59,8 @@ fn UnicodeGrapheme? UnicodeGraphemeIterator.next(&self) @nodiscard
 
 	while (true)
 	{
-		Char32? next_cp = self.iter.peek();
+		sz adv;
+		Char32? next_cp = self.iter.peek(&adv);
 
 		if (catch err = next_cp)
 		{
@@ -123,27 +125,24 @@ fn UnicodeGrapheme? UnicodeGraphemeIterator.next(&self) @nodiscard
 			if (!join) break;
 		}
 
-		gr.length++;
 		prev = cur;
 
 		switch (iconj)
 		{
-			case CONSONANT:
-				conjunct = true;
-				linked = false;
 			case LINKER:
-				linked = conjunct;
+				linked = true;
 			case EXTEND:
 				break;
-			case NONE:
-				conjunct = false;
+			default:
 				linked = false;
 		}
+
 		emoji_zwj = pictographic && cur == ZWJ;
 		pictographic = ext_pict || (pictographic && cur == EXTEND);
 		odd_ri = cur == REGIONAL_INDICATOR && !odd_ri;
 
-		(void)self.iter.next(); // Advance to next codepoint
+		(void)self.iter.next(null); // Advance to next codepoint
+		gr.length += adv;
 	}
 
 	return gr;
@@ -165,7 +164,107 @@ fn UnicodeBoundClass get_bound_class(Char32 codepoint) @nodiscard
 	return data::@get_value("BOUND_CLASSES", codepoint) ?? OTHER;
 }
 
-fn void test_grapheme_iter() @test
+struct Utf8GraphemeIterator
 {
-	int a = 0;
+	inline UnicodeGraphemeIterator giter;
+	Utf8Iterator iter;
+}
+
+fn void Utf8GraphemeIterator.init(
+	&self,
+	String str,
+	UnicodeInvalidStrategy type = ERROR
+)
+{
+	self.iter.init(str, type: type);
+	self.giter.init(&self.iter);
+}
+
+struct UnicodeCodepointGraphemeIterator
+{
+	inline UnicodeGraphemeIterator giter;
+	UnicodeCodepointIterator iter;
+}
+
+fn void UnicodeCodepointGraphemeIterator.init(&self, Char32[] codepoints)
+{
+	self.iter.init(codepoints);
+	self.giter.init(&self.iter);
+}
+
+fn bool UnicodeGrapheme.equals(self, UnicodeGrapheme other) @operator(==)
+{
+	return self.length == other.length && self.offset == other.offset;
+}
+
+module unicode::grapheme @feat(TESTING);
+
+import std::io;
+import std::collections::list;
+
+fn sz? UnicodeGrapheme.to_format(&self, Formatter* fmt) @dynamic
+{
+	return fmt.printf("(%d + %d)", self.offset, self.length);
+}
+
+fn void test_iterator() @test => @pool()
+{
+	File fp = file::open(
+		$$PROJECT_PATH +++ "/data/ucd/auxiliary/GraphemeBreakTest.txt",
+		"r"
+	)!!;
+
+	List{Char32} cps;
+	List{UnicodeGrapheme} grs;
+
+	cps.init(tmem);
+	grs.init(tmem);
+
+	while (try line = io::treadline(&fp))
+	{
+		if (line.len == 0 || line[0] == '#') continue;
+
+		String[] split = line.tsplit("#", skip_empty: true);
+
+		if (split.len == 0 || split[0].len == 0) continue;
+
+		String[] fields = split[0].tsplit(" ", skip_empty: true);
+
+		sz start = 0;
+
+		foreach (f : fields)
+		{
+			f = f.trim();
+
+			if (f == "÷")
+			{
+				if (cps.len() > start)
+				{
+					UnicodeGrapheme gr = {
+						.offset = start, .length = cps.len() - start
+					};
+					grs.push(gr);
+					start = cps.len();
+				}
+			}
+			else if (f != "×")
+			{
+				cps.push(f.to_uint(base: 16)!!);
+			}
+		}
+
+		UnicodeCodepointGraphemeIterator iter;
+
+		iter.init(cps.array_view());
+
+		foreach (gr : grs)
+		{
+			test::eq(iter.next()!!, gr);
+		}
+
+		test::@error(iter.next(), NO_MORE_ELEMENT);
+
+		cps.clear();
+		grs.clear();
+	}
 }
