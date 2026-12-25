@@ -1,7 +1,6 @@
 import json
 import re
 from collections.abc import Callable, Iterator
-from itertools import chain
 from pathlib import Path
 from types import NoneType
 from typing import Any
@@ -168,25 +167,27 @@ if __name__ == "__main__":
             "GraphemeBreakProperty.txt", {}
         ).update(fields)
 
-    # Codepoints can have several properties at once
+    # Codepoints can have several core properties at once
     for cp, fields in derived_core_properties.read():
         assert "Indic_Conjuct_Break" not in records.setdefault(
             cp, {}
-        ).setdefault("DerivedCoreProperties.txt", {})
+        ).setdefault("PROPS", {})
 
-        records.setdefault(cp, {}).setdefault("DerivedCoreProperties.txt", {})[
+        records.setdefault(cp, {}).setdefault("PROPS", {})[
             "Indic_Conjunct_Break"
         ] = fields["Indic_Conjuct_Break"]
 
         if fields["Property"] is not None:
-            records[cp]["DerivedCoreProperties.txt"].setdefault(
-                "Properties", []
-            ).append(fields["Property"])
+            records[cp]["PROPS"].setdefault("Properties", []).append(
+                fields["Property"]
+            )
 
+    # Core properties, emoji properties, and general categories are combined in
+    # one struct.
     for cp, fields in emoji_data.read():
-        records.setdefault(cp, {}).setdefault("emoji-data.txt", []).append(
-            fields["Property"]
-        )
+        records.setdefault(cp, {}).setdefault("PROPS", {}).setdefault(
+            "Emoji", []
+        ).append(fields["Property"])
 
     uniq_records: list[dict[str, Any]] = []
     # Maps record (as JSON) to index in "uniq_records"
@@ -294,13 +295,16 @@ if __name__ == "__main__":
     print("};")
     print()
 
-    print(
-        "const UnicodeProperty[] CORE_PROPS @feat(!NO_UNICODE_PROPERTIES) = {"
-    )
+    print("const UnicodeProperty[] PROPS @feat(!NO_UNICODE_PROPERTIES) = {")
     for r in uniq_records:
-        props: list[str] | None = r.get("DerivedCoreProperties.txt", {}).get(
-            "Properties"
-        )
+        props: list[str] | None = r.get("PROPS", {}).get("Properties")
+        indic: str | None = r.get("PROPS", {}).get("Indic_Conjunct_Break")
+        emoji: list[str] | None = r.get("PROPS", {}).get("Emoji")
+
+        if indic is None:
+            indic = "NONE"
+        else:
+            indic = indic.upper()
 
         val = "\t{\n"
 
@@ -308,52 +312,18 @@ if __name__ == "__main__":
             for p in props:
                 val += f"\t\t.{p.lower()} = true,\n"
 
-        if val[-1] == ",":
-            val = val[:-1]
+        val += f"\t\t.indic_conjunct_break = {indic},\n"
+
+        if emoji is not None and len(emoji) > 0:
+            for e in emoji:
+                e = e.lower()
+                if not e.startswith("emoji"):
+                    e = f"emoji_{e}"
+                val += f"\t\t.{e} = true,\n"
+
         val += "\t}"
 
         print(f"{val},")
-
-    print("};")
-    print()
-
-    print(
-        "const UnicodeIndicConjunctBreak[] INDIC_CONJ_BRKS @feat(!NO_UNICODE_PROPERTIES) = {"
-    )
-    for r in uniq_records:
-        val: str | None = r.get("DerivedCoreProperties.txt", {}).get(
-            "Indic_Conjunct_Break"
-        )
-
-        if val is None:
-            val = "NONE"
-        else:
-            val = val.upper()
-        print(f"\t{val},")
-
-    print("};")
-    print()
-
-    print(
-        "const UnicodeEmojiProperty[] EMOJI_PROPS @feat(!NO_UNICODE_PROPERTIES) = {"
-    )
-    for r in uniq_records:
-        props: list[str] | None = r.get("emoji-data.txt")
-
-        val = "{"
-
-        if props is not None and len(props) > 0:
-            for idx, flag in enumerate(props):
-                flag = flag.lower()
-                if flag != "emoji":
-                    flag = flag.replace("emoji_", "")
-                val += f".{flag} = true, "
-
-        if val[-1] == ",":
-            val = val[:-1]
-        val += "}"
-
-        print(f"\t{val},")
 
     print("};")
     print()

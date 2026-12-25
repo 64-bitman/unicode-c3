@@ -214,8 +214,10 @@ fn CodepointClass classify(Char32 cp) @local
 	if (unicode::codepoint_is_valid(cp))
 	{
 		c.gbreak = get_bound_class(cp).grapheme;
-		c.iconj = property::get_indic_conjunct_break(cp);
-		c.ext_pict = property::get_emoji_properties(cp).extended_pictographic;
+
+		UnicodeProperty prop = property::get_properties(cp);
+		c.iconj = prop.indic_conjunct_break;
+		c.ext_pict = prop.emoji_extended_pictographic;
 	}
 	else if (cp >= 0xD800 && cp <= 0xDFFF)
 	{

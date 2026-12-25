@@ -2,6 +2,7 @@
 module unicode::property @feat(!NO_UNICODE_PROPERTIES);
 
 $featdef NO_UNICODE_PROPERTIES;
+
 import unicode::data @public;
 
 bitstruct UnicodeProperty : uint
@@ -25,6 +26,15 @@ bitstruct UnicodeProperty : uint
 	bool id_continue : 16;
 	bool xid_start : 17;
 	bool xid_continue : 18;
+
+	UnicodeIndicConjunctBreak indic_conjunct_break : 19..20;
+
+	bool emoji : 21;
+	bool emoji_presentation : 22;
+	bool emoji_modifier : 23;
+	bool emoji_modifier_base : 24;
+	bool emoji_component : 25;
+	bool emoji_extended_pictographic : 26;
 }
 
 enum UnicodeIndicConjunctBreak : char
@@ -35,16 +45,6 @@ enum UnicodeIndicConjunctBreak : char
 	EXTEND
 }
 
-bitstruct UnicodeEmojiProperty : char
-{
-	bool emoji : 0;
-	bool presentation : 1;
-	bool modifier : 2;
-	bool modifier_base : 3;
-	bool component : 4;
-	bool extended_pictographic : 5;
-}
-
 <*
  Return the properties of the codepoint.
 
@@ -53,29 +53,5 @@ bitstruct UnicodeEmojiProperty : char
 *>
 fn UnicodeProperty get_properties(Char32 codepoint) @nodiscard
 {
-	return data::@get_value("CORE_PROPS", codepoint) ?? {};
-}
-
-<*
- Return the Indic_Conjunct_Break property of the codepoint. See UAX#44 Table 9.
-
- @require unicode::codepoint_is_valid(codepoint)
- @return? data::@get_value!
-*>
-fn UnicodeIndicConjunctBreak get_indic_conjunct_break(
-	Char32 codepoint
-) @nodiscard
-{
-	return data::@get_value("INDIC_CONJ_BRKS", codepoint) ?? NONE;
-}
-
-<*
- Return the emoji properties of the codepoint.
-
- @require unicode::codepoint_is_valid(codepoint)
- @return? data::@get_value!
-*>
-fn UnicodeEmojiProperty get_emoji_properties(Char32 codepoint) @nodiscard
-{
-	return data::@get_value("EMOJI_PROPS", codepoint) ?? {};
+	return data::@get_value("PROPS", codepoint) ?? {};
 }
