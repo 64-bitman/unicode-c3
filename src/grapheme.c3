@@ -1,14 +1,16 @@
-<* Routines for handling grapheme clusters *>
-module unicode::grapheme @feat(!NO_UNICODE_GRAPHEMES & !NO_UNICODE_PROPERTIES);
+<* Routines for handling grapheme clusters/text segmentation *>
+module unicode::grapheme @feat(UNICODE_TEXT_SEGMENTATION);
 
-$featdef NO_UNICODE_GRAPHEMES;
+$featdef NO_UNICODE_TEXT_SEGMENTATION;
+$featdef UNICODE_TEXT_SEGMENTATION = !NO_UNICODE_TEXT_SEGMENTATION
+	& !NO_UNICODE_PROPERTIES;
 
 import unicode::utf8;
 import unicode::encoding;
 import unicode::property;
 import unicode::data @public;
 
-enum UnicodeBoundClass : char
+enum UnicodeGraphemeBreak : char
 {
 	OTHER,
 	CR,
@@ -26,7 +28,56 @@ enum UnicodeBoundClass : char
 	LVT
 }
 
-struct UnicodeGrapheme
+enum UnicodeWordBreak : char
+{
+	OTHER,
+	CR,
+	LF,
+	NEWLINE,
+	EXTEND,
+	ZWJ,
+	REGIONAL_INDICATOR,
+	FORMAT,
+	KATAKANA,
+	HEBREW_LETTER,
+	ALETTER,
+	SINGLE_QUOTE,
+	DOUBLE_QUOTE,
+	MIDNUMLET,
+	MIDLETTER,
+	MIDNUM,
+	NUMERIC,
+	EXTENDNUMLET,
+	WSEGSPACE
+}
+
+enum UnicodeSentenceBreak : char
+{
+	OTHER,
+	CR,
+	LF,
+	EXTEND,
+	SEP,
+	FORMAT,
+	SP,
+	LOWER,
+	UPPER,
+	OLETTER,
+	NUMERIC,
+	ATERM,
+	SCONTINUE,
+	STERM,
+	CLOSE
+}
+
+bitstruct UnicodeBoundClass : ushort
+{
+	UnicodeGraphemeBreak grapheme : 0..3;
+	UnicodeWordBreak word : 4..8;
+	UnicodeSentenceBreak sentence : 9..12;
+}
+
+struct UnicodeTextSegment
 {
 	sz length; // Length in units of the iterator defined units
 	sz offset; // Same units as "length"
@@ -47,11 +98,11 @@ fn void UnicodeGraphemeIterator.init(&self, UnicodeIterator iter)
 
  @return? UnicodeIterator.peek!
 *>
-fn UnicodeGrapheme? UnicodeGraphemeIterator.next(&self) @nodiscard
+fn UnicodeTextSegment? UnicodeGraphemeIterator.next(&self) @nodiscard
 {
-	UnicodeGrapheme gr = { .offset = self.iter.current_offset() };
+	UnicodeTextSegment gr = { .offset = self.iter.current_offset() };
 
-	UnicodeBoundClass prev = OTHER;
+	UnicodeGraphemeBreak prev = OTHER;
 	bool linked;       // GB9c
 	bool pictographic; // GB11
 	bool emoji_zwj;    // GB11
@@ -71,13 +122,13 @@ fn UnicodeGrapheme? UnicodeGraphemeIterator.next(&self) @nodiscard
 		Char32 cp = next_cp;
 
 		// Noncharacters can occur in text, but the lookups do not accept them.
-		UnicodeBoundClass cur           = OTHER;
+		UnicodeGraphemeBreak cur        = OTHER;
 		UnicodeIndicConjunctBreak iconj = NONE;
 		bool ext_pict                   = false;
 
 		if (unicode::codepoint_is_valid(cp))
 		{
-			cur = get_bound_class(cp);
+			cur = get_bound_class(cp).grapheme;
 			iconj = property::get_indic_conjunct_break(cp);
 			ext_pict = property::get_emoji_properties(cp).extended_pictographic;
 		}
@@ -96,7 +147,8 @@ fn UnicodeGrapheme? UnicodeGraphemeIterator.next(&self) @nodiscard
 			{
 				case prev == CR && cur == LF: // GB3
 					join = true;
-				case is_control(prev) || is_control(cur): // GB4 & GB5
+				case is_control_grapheme_break(prev): // GB4
+				case is_control_grapheme_break(cur): // GB5
 					join = false;
 				case prev == L
 					&& (cur == L || cur == V || cur == LV || cur == LVT): // GB6
@@ -148,10 +200,14 @@ fn UnicodeGrapheme? UnicodeGraphemeIterator.next(&self) @nodiscard
 	return gr;
 }
 
-macro bool is_control(UnicodeBoundClass class)
+macro bool is_control_grapheme_break(UnicodeGraphemeBreak class)
 {
 	return class == CONTROL || class == CR || class == LF;
 }
+
+const UnicodeBoundClass DEFAULT_BOUND_CLASS @local = {
+	.grapheme = OTHER, .word = OTHER, .sentence = OTHER
+};
 
 <*
  Return the bound class of the codepoint.
@@ -161,7 +217,7 @@ macro bool is_control(UnicodeBoundClass class)
 *>
 fn UnicodeBoundClass get_bound_class(Char32 codepoint) @nodiscard
 {
-	return data::@get_value("BOUND_CLASSES", codepoint) ?? OTHER;
+	return data::@get_value("BOUND_CLASSES", codepoint) ?? DEFAULT_BOUND_CLASS;
 }
 
 struct Utf8GraphemeIterator
@@ -192,7 +248,7 @@ fn void UnicodeCodepointGraphemeIterator.init(&self, Char32[] codepoints)
 	self.giter.init(&self.iter);
 }
 
-fn bool UnicodeGrapheme.equals(self, UnicodeGrapheme other) @operator(==)
+fn bool UnicodeTextSegment.equals(self, UnicodeTextSegment other) @operator(==)
 {
 	return self.length == other.length && self.offset == other.offset;
 }
@@ -202,7 +258,7 @@ module unicode::grapheme @feat(TESTING);
 import std::io;
 import std::collections::list;
 
-fn sz? UnicodeGrapheme.to_format(&self, Formatter* fmt) @dynamic
+fn sz? UnicodeTextSegment.to_format(&self, Formatter* fmt) @dynamic
 {
 	return fmt.printf("(%d + %d)", self.offset, self.length);
 }
@@ -215,7 +271,7 @@ fn void test_iterator() @test => @pool()
 	)!!;
 
 	List{Char32} cps;
-	List{UnicodeGrapheme} grs;
+	List{UnicodeTextSegment} grs;
 
 	cps.init(tmem);
 	grs.init(tmem);
@@ -240,7 +296,7 @@ fn void test_iterator() @test => @pool()
 			{
 				if (cps.len() > start)
 				{
-					UnicodeGrapheme gr = {
+					UnicodeTextSegment gr = {
 						.offset = start, .length = cps.len() - start
 					};
 					grs.push(gr);
