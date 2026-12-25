@@ -70,9 +70,11 @@ enum UnicodeSentenceBreak : char
 	CLOSE
 }
 
-bitstruct UnicodeBoundClass : char
+bitstruct UnicodeBoundClass : ushort
 {
 	UnicodeGraphemeBreak grapheme : 0..3;
+	UnicodeWordBreak word : 4..8;
+	UnicodeSentenceBreak sentence : 9..12;
 }
 
 struct UnicodeTextSegment
@@ -425,7 +427,9 @@ macro bool is_control_grapheme_break(UnicodeGraphemeBreak class)
 	return class == CONTROL || class == CR || class == LF;
 }
 
-const UnicodeBoundClass DEFAULT_BOUND_CLASS @local = { .grapheme = OTHER };
+const UnicodeBoundClass DEFAULT_BOUND_CLASS @local = {
+	.grapheme = OTHER, .word = OTHER, .sentence = OTHER
+};
 
 <*
  Return the bound class of the codepoint.
