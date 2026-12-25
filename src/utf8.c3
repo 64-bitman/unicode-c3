@@ -83,7 +83,7 @@ fn Char32? Utf8Iterator.peek(&self, sz* adv) @dynamic
 *>
 fn sz? Utf8Iterator.seek(&self, sz pos) @dynamic
 {
-	sz off = find_valid_offset(self.str, self.offset)!;
+	sz off = find_valid_offset(self.str, pos)!;
 
 	self.offset = off;
 
@@ -167,6 +167,7 @@ fn Char32 decode_lossy(char[] p, sz* adv) @nodiscard
  Given an offset into the char slice, walk back until a valid UTF-8 leading
  byte is reached, and return the offset to it.
 
+ @require offset >= 0 && offset < p.len
  @return? string::INVALID_UTF8
 *>
 fn sz? find_valid_offset(char[] p, sz offset) @nodiscard
