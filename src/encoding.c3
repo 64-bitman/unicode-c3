@@ -16,6 +16,9 @@ interface UnicodeIterator
 
 	<* In units of whatever the iterator is using (is not always bytes!) *>
 	fn sz current_offset();
+
+	fn void set_dir(UnicodeDirection dir);
+	fn UnicodeDirection get_dir();
 }
 
 enum UnicodeDirection
@@ -50,9 +53,14 @@ fn void UnicodeCodepointIterator.reset(&self)
 	self.offset = 0;
 }
 
-fn void UnicodeCodepointIterator.set_dir(&self, UnicodeDirection dir)
+fn void UnicodeCodepointIterator.set_dir(&self, UnicodeDirection dir) @dynamic
 {
 	self.dir = dir;
+}
+
+fn UnicodeDirection UnicodeCodepointIterator.get_dir(&self) @dynamic
+{
+	return self.dir;
 }
 
 <*
@@ -61,11 +69,12 @@ fn void UnicodeCodepointIterator.set_dir(&self, UnicodeDirection dir)
 *>
 fn Char32? UnicodeCodepointIterator.next(&self, sz* adv) @dynamic
 {
-	if (self.arr.len == self.offset) return NO_MORE_ELEMENT~;
+	bool back = self.dir == BACKWARD;
 
+	if (self.offset == (back ? 0 : self.arr.len)) return NO_MORE_ELEMENT~;
 	if (adv != null) *adv = 1;
 
-	return self.arr[self.offset++];
+	return back ? self.arr[--self.offset] : self.arr[self.offset++];
 }
 
 <*
@@ -82,7 +91,7 @@ fn Char32? UnicodeCodepointIterator.peek(&self, sz* adv) @dynamic
 }
 
 <*
- @require pos < self.arr.len
+ @require pos <= self.arr.len
 *>
 fn sz? UnicodeCodepointIterator.seek(&self, sz pos) @dynamic
 {

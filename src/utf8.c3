@@ -24,14 +24,22 @@ fn void Utf8Iterator.init(
 	self.dir = FORWARD;
 }
 
+<*
+ Note that this will always reset the offset to zero, regardless of direction.
+*>
 fn void Utf8Iterator.reset(&self)
 {
 	self.offset = 0;
 }
 
-fn void Utf8Iterator.set_dir(&self, UnicodeDirection dir)
+fn void Utf8Iterator.set_dir(&self, UnicodeDirection dir) @dynamic
 {
 	self.dir = dir;
+}
+
+fn UnicodeDirection Utf8Iterator.get_dir(&self) @dynamic
+{
+	return self.dir;
 }
 
 <*
@@ -43,6 +51,8 @@ fn void Utf8Iterator.set_dir(&self, UnicodeDirection dir)
 *>
 fn Char32? Utf8Iterator.next(&self, sz* adv) @dynamic
 {
+	if (self.dir == BACKWARD) return self.prev(adv);
+
 	Char32 cp;
 	sz adv2;
 
@@ -60,6 +70,45 @@ fn Char32? Utf8Iterator.next(&self, sz* adv) @dynamic
 	self.offset += adv2;
 	if (adv != null) *adv = adv2;
 
+	return cp;
+}
+
+<*
+ Same as Utf8Iterator.next(), but iterate backwards.
+
+ @param [out] adv : "Number of bytes advanced"
+ @return? conv::utf8_to_char32!, NO_MORE_ELEMENT
+*>
+fn Char32? Utf8Iterator.prev(&self, sz* adv)
+{
+	if (self.offset == 0) return NO_MORE_ELEMENT~;
+
+	sz? fstart = find_valid_offset(self.str, self.offset - 1);
+
+	if (self.type == ERROR) if (catch err = fstart) return err~;
+
+	sz start = fstart!!;
+	sz len   = self.offset - start;
+	sz adv2  = len;
+	Char32 cp;
+
+	if (self.type == ERROR)
+	{
+		cp = conv::utf8_to_char32(self.str[start:len], &adv2)!;
+	}
+	else
+	{
+		cp = decode_lossy(self.str[start:len], &adv2);
+		if (adv2 != len)
+		{
+			// The last byte is a stray continuation byte
+			cp = UnicodeCodepoint.REPLACEMENT_CHAR;
+			adv2 = 1;
+		}
+	}
+
+	self.offset -= adv2;
+	if (adv != null) *adv = adv2;
 	return cp;
 }
 
@@ -250,4 +299,9 @@ fn void test_iterator() @test
 	test::eq(iter.next(null)!!, ' ');
 	test::eq(iter.next(null)!!, (Char32)0x4032);
 	test::@error(iter.next(null), NO_MORE_ELEMENT);
+
+	test::eq(iter.prev(null)!!, (Char32)0x4032);
+	test::eq(iter.prev(null)!!, ' ');
+	test::eq(iter.prev(null)!!, (Char32)0x1023);
+	test::@error(iter.prev(null), NO_MORE_ELEMENT);
 }
