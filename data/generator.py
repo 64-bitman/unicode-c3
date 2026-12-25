@@ -1,6 +1,7 @@
 import json
 import re
 from collections.abc import Callable, Iterator
+from itertools import chain
 from pathlib import Path
 from types import NoneType
 from typing import Any
@@ -141,6 +142,16 @@ if __name__ == "__main__":
         {"Grapheme_Cluster_Break": (1, str)},
     )
 
+    word_break_property = DataFile(
+        Path("data/ucd/auxiliary/WordBreakProperty.txt"),
+        {"Word_Break": (1, str)},
+    )
+
+    sentence_break_property = DataFile(
+        Path("data/ucd/auxiliary/SentenceBreakProperty.txt"),
+        {"Sentence_Break": (1, str)},
+    )
+
     derived_core_properties = DataFile(
         Path("data/ucd/DerivedCoreProperties.txt"),
         {
@@ -162,10 +173,14 @@ if __name__ == "__main__":
     for cp, fields in unicode_data.read():
         records.setdefault(cp, {})["UnicodeData.txt"] = fields
 
-    for cp, fields in grapheme_break_property.read():
-        records.setdefault(cp, {}).setdefault(
-            "GraphemeBreakProperty.txt", {}
-        ).update(fields)
+    for cp, fields in chain(
+        grapheme_break_property.read(),
+        word_break_property.read(),
+        sentence_break_property.read(),
+    ):
+        records.setdefault(cp, {}).setdefault("SEGMENTATION", {}).update(
+            fields
+        )
 
     # Codepoints can have several core properties at once
     for cp, fields in derived_core_properties.read():
@@ -273,19 +288,15 @@ if __name__ == "__main__":
     )
     for r in uniq_records:
         g: str | None = (
-            r.get("GraphemeBreakProperty.txt", {})
+            r.get("SEGMENTATION", {})
             .get("Grapheme_Cluster_Break", "OTHER")
             .upper()
         )
         w: str | None = (
-            r.get("GraphemeBreakProperty.txt", {})
-            .get("Word_Break", "OTHER")
-            .upper()
+            r.get("SEGMENTATION", {}).get("Word_Break", "OTHER").upper()
         )
         s: str | None = (
-            r.get("GraphemeBreakProperty.txt", {})
-            .get("Sentence_Break", "OTHER")
-            .upper()
+            r.get("SEGMENTATION", {}).get("Sentence_Break", "OTHER").upper()
         )
 
         val = f"{{.grapheme = {g}, .word = {w}, .sentence = {s}}}"
