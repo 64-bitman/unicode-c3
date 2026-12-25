@@ -7,6 +7,7 @@ import std::io;
 struct Utf8Iterator (UnicodeIterator)
 {
 	UnicodeInvalidStrategy type;
+	UnicodeDirection dir;
 	String str;
 	sz offset;
 }
@@ -20,11 +21,17 @@ fn void Utf8Iterator.init(
 	self.type = type;
 	self.str = str;
 	self.offset = 0;
+	self.dir = FORWARD;
 }
 
 fn void Utf8Iterator.reset(&self)
 {
 	self.offset = 0;
+}
+
+fn void Utf8Iterator.set_dir(&self, UnicodeDirection dir)
+{
+	self.dir = dir;
 }
 
 <*
@@ -70,6 +77,18 @@ fn Char32? Utf8Iterator.peek(&self, sz* adv) @dynamic
 	return cp;
 }
 
+<*
+ @require pos < self.str.len
+ @return? find_valid_offset!
+*>
+fn sz? Utf8Iterator.seek(&self, sz pos) @dynamic
+{
+	sz off = find_valid_offset(self.str, self.offset)!;
+
+	self.offset = off;
+
+	return off;
+}
 
 <*
  @return "Offset in bytes"

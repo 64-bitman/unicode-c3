@@ -6,9 +6,22 @@ interface UnicodeIterator
 	<* "adv" may be null *>
 	fn Char32? next(sz* adv);
 	fn Char32? peek(sz* adv);
+	<*
+	 Seek to the given position in the slice. Return the actual position seeked
+	 to. This should not validate if the position is within the slice.
+
+	 @require pos >= 0
+	*>
+	fn sz? seek(sz pos);
 
 	<* In units of whatever the iterator is using (is not always bytes!) *>
 	fn sz current_offset();
+}
+
+enum UnicodeDirection
+{
+	FORWARD,
+	BACKWARD
 }
 
 enum UnicodeInvalidStrategy
@@ -20,6 +33,7 @@ enum UnicodeInvalidStrategy
 <* Iterates over an array of Char32 codepoints *>
 struct UnicodeCodepointIterator (UnicodeIterator)
 {
+	UnicodeDirection dir;
 	Char32[] arr;
 	sz offset;
 }
@@ -28,11 +42,17 @@ fn void UnicodeCodepointIterator.init(&self, Char32[] codepoints)
 {
 	self.arr = codepoints;
 	self.offset = 0;
+	self.dir = FORWARD;
 }
 
 fn void UnicodeCodepointIterator.reset(&self)
 {
 	self.offset = 0;
+}
+
+fn void UnicodeCodepointIterator.set_dir(&self, UnicodeDirection dir)
+{
+	self.dir = dir;
 }
 
 <*
@@ -44,6 +64,7 @@ fn Char32? UnicodeCodepointIterator.next(&self, sz* adv) @dynamic
 	if (self.arr.len == self.offset) return NO_MORE_ELEMENT~;
 
 	if (adv != null) *adv = 1;
+
 	return self.arr[self.offset++];
 }
 
@@ -58,6 +79,15 @@ fn Char32? UnicodeCodepointIterator.peek(&self, sz* adv) @dynamic
 
 	self.offset = prev_off;
 	return cp;
+}
+
+<*
+ @require pos < self.arr.len
+*>
+fn sz? UnicodeCodepointIterator.seek(&self, sz pos) @dynamic
+{
+	self.offset = pos;
+	return pos;
 }
 
 <*
