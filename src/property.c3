@@ -52,9 +52,9 @@ bitstruct UnicodeEmojiProperty : char
  @require unicode::codepoint_is_valid(codepoint)
  @return? data::@get_value!
 *>
-fn UnicodeProperty? get_properties(Char32 codepoint) @nodiscard
+fn UnicodeProperty get_properties(Char32 codepoint) @nodiscard
 {
-	return data::@get_value("CORE_PROPS", codepoint);
+	return data::@get_value("CORE_PROPS", codepoint) ?? {};
 }
 
 <*
@@ -63,11 +63,11 @@ fn UnicodeProperty? get_properties(Char32 codepoint) @nodiscard
  @require unicode::codepoint_is_valid(codepoint)
  @return? data::@get_value!
 *>
-fn UnicodeIndicConjunctBreak? get_indic_conjunct_break(
+fn UnicodeIndicConjunctBreak get_indic_conjunct_break(
 	Char32 codepoint
 ) @nodiscard
 {
-	return data::@get_value("INDIC_CONJ_BRKS", codepoint);
+	return data::@get_value("INDIC_CONJ_BRKS", codepoint) ?? NONE;
 }
 
 <*
@@ -76,7 +76,7 @@ fn UnicodeIndicConjunctBreak? get_indic_conjunct_break(
  @require unicode::codepoint_is_valid(codepoint)
  @return? data::@get_value!
 *>
-fn UnicodeEmojiProperty? get_emoji_properties(Char32 codepoint) @nodiscard
+fn UnicodeEmojiProperty get_emoji_properties(Char32 codepoint) @nodiscard
 {
-	return data::@get_value("EMOJI_PROPS", codepoint);
+	return data::@get_value("EMOJI_PROPS", codepoint) ?? {};
 }
