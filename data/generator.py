@@ -277,18 +277,8 @@ if __name__ == "__main__":
             .get("Grapheme_Cluster_Break", "OTHER")
             .upper()
         )
-        w: str | None = (
-            r.get("GraphemeBreakProperty.txt", {})
-            .get("Word_Break", "OTHER")
-            .upper()
-        )
-        s: str | None = (
-            r.get("GraphemeBreakProperty.txt", {})
-            .get("Sentence_Break", "OTHER")
-            .upper()
-        )
 
-        val = f"{{.grapheme = {g}, .word = {w}, .sentence = {s}}}"
+        val = f"{{.grapheme = {g}}}"
 
         print(f"\t{val},")
 
