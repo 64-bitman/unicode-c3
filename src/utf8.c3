@@ -189,3 +189,15 @@ fn void test_decode_lossy_invalid() @test
 	}
 	test::eq(pos, input.len);
 }
+
+fn void test_iterator() @test
+{
+	Utf8Iterator iter;
+
+	iter.init("\u1023 \u4032");
+
+	test::eq(iter.next()!!, (Char32)0x1023);
+	test::eq(iter.next()!!, ' ');
+	test::eq(iter.next()!!, (Char32)0x4032);
+	test::@error(iter.next(), NO_MORE_ELEMENT);
+}
