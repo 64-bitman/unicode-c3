@@ -86,32 +86,99 @@ struct UnicodeTextSegment
 struct UnicodeGraphemeIterator
 {
 	UnicodeIterator iter;
+	sz boundary;
+
+	sz ri_offset;
+	sz ri_count;
 }
 
 fn void UnicodeGraphemeIterator.init(&self, UnicodeIterator iter)
 {
 	self.iter = iter;
+	self.boundary = 0;
+	self.ri_offset = 0;
+	self.ri_count = 0;
 }
 
 <*
- Return the next extended grapheme cluster (UAX#29).
+ Return the extended grapheme cluster (UAX#29) next to the current position, in
+ the direction of the underlying iterator.
+
+ FORWARD returns the cluster containing the codepoint after the position and
+ moves to its end. BACKWARD returns the cluster containing the codepoint before
+ the position and moves to its start. The whole cluster is returned even if the
+ position is inside it, for example after a seek.
+
+ The offset of the returned segment is always its start.
 
  @return? UnicodeIterator.peek!
 *>
 fn UnicodeTextSegment? UnicodeGraphemeIterator.next(&self) @nodiscard
 {
-	UnicodeTextSegment gr = { .offset = self.iter.current_offset() };
+	UnicodeDirection dir = self.iter.get_dir();
+	defer self.iter.set_dir(dir);
 
-	UnicodeGraphemeBreak prev = OTHER;
-	bool linked;       // GB9c
-	bool pictographic; // GB11
-	bool emoji_zwj;    // GB11
-	bool odd_ri;       // GB12 & GB13
+	// Going forwards from a known boundary, there is no need to walk back.
+	if (dir == FORWARD && self.iter.current_offset() == self.boundary)
+	{
+		UnicodeTextSegment next_gr = read_cluster(self)!;
+		self.boundary = self.iter.current_offset();
+		return next_gr;
+	}
+
+	// Fail without moving if there is nothing to read.
+	Char32 cp = self.iter.peek(null)!;
+
+	// Put the position just before the codepoint that the result must contain.
+	if (dir == BACKWARD) step_back(self);
+
+	// Walk back to the start of the cluster which contains that codepoint.
+	self.iter.set_dir(FORWARD);
+	CodepointClass right = classify(self.iter.peek(null)!!);
+
+	self.iter.set_dir(BACKWARD);
+	while (true)
+	{
+		Char32? prev_cp = self.iter.peek(null);
+		// Start of the text, or invalid data, both are boundaries.
+		if (catch prev_cp) break;
+
+		CodepointClass left = classify(prev_cp);
+		if (!joined(self, left, right)) break;
+
+		step_back(self);
+		right = left;
+	}
+
+	// Read that cluster forwards to find where it ends.
+	self.iter.set_dir(FORWARD);
+	UnicodeTextSegment gr = read_cluster(self)!!;
+
+	// Going backwards, leave the position at the start of the cluster.
+	if (dir == BACKWARD)
+	{
+		self.iter.set_dir(BACKWARD);
+		while (self.iter.current_offset() > gr.offset)(void)self.iter.next(
+			null
+		)!!;
+	}
+
+	self.boundary = self.iter.current_offset();
+	return gr;
+}
+
+<*
+ Read from a cluster boundary to the next one. The underlying iterator must be
+ set to "FORWARD".
+*>
+fn UnicodeTextSegment? read_cluster(UnicodeGraphemeIterator* iter) @local
+{
+	UnicodeTextSegment gr = { .offset = iter.iter.current_offset() };
+	BreakState state;
 
 	while (true)
 	{
-		sz adv;
-		Char32? next_cp = self.iter.peek(&adv);
+		Char32? next_cp = iter.iter.peek(null);
 
 		if (catch err = next_cp)
 		{
@@ -119,85 +186,238 @@ fn UnicodeTextSegment? UnicodeGraphemeIterator.next(&self) @nodiscard
 			// GB2
 			break;
 		}
-		Char32 cp = next_cp;
-
-		// Noncharacters can occur in text, but the lookups do not accept them.
-		UnicodeGraphemeBreak cur        = OTHER;
-		UnicodeIndicConjunctBreak iconj = NONE;
-		bool ext_pict                   = false;
-
-		if (unicode::codepoint_is_valid(cp))
-		{
-			cur = get_bound_class(cp).grapheme;
-			iconj = property::get_indic_conjunct_break(cp);
-			ext_pict = property::get_emoji_properties(cp).extended_pictographic;
-		}
-		else if (cp >= 0xD800 && cp <= 0xDFFF)
-		{
-			// UTF-16 surrogates are classified as CONTROL
-			cur = CONTROL;
-		}
+		CodepointClass cur = classify(next_cp);
 
 		// GB1
-		if (gr.length > 0)
-		{
-			bool join;
+		if (gr.length > 0 && !state.joins(cur)) break;
 
-			switch
-			{
-				case prev == CR && cur == LF: // GB3
-					join = true;
-				case is_control_grapheme_break(prev): // GB4
-				case is_control_grapheme_break(cur): // GB5
-					join = false;
-				case prev == L
-					&& (cur == L || cur == V || cur == LV || cur == LVT): // GB6
-					join = true;
-				case (prev == LV || prev == V) && (cur == V || cur == T): // GB7
-					join = true;
-				case (prev == LVT || prev == T) && cur == T: // GB8
-					join = true;
-				case cur == EXTEND || cur == ZWJ: // GB9
-					join = true;
-				case cur == SPACINGMARK: // GB9a
-					join = true;
-				case prev == PREPEND: // GB9b
-					join = true;
-				case linked && iconj == CONSONANT: // GB9c
-					join = true;
-				case emoji_zwj && ext_pict: // GB11
-					join = true;
-				case odd_ri && cur == REGIONAL_INDICATOR: // GB12 & GB13
-					join = true;
-					// GB999
-				default:
-					join = false;
-			}
-
-			if (!join) break;
-		}
-
-		prev = cur;
-
-		switch (iconj)
-		{
-			case LINKER:
-				linked = true;
-			case EXTEND:
-				break;
-			default:
-				linked = false;
-		}
-
-		emoji_zwj = pictographic && cur == ZWJ;
-		pictographic = ext_pict || (pictographic && cur == EXTEND);
-		odd_ri = cur == REGIONAL_INDICATOR && !odd_ri;
-
-		(void)self.iter.next(null); // Advance to next codepoint
-		gr.length += adv;
+		state.add(cur);
+		(void)iter.iter.next(null); // Advance to next codepoint
+		gr.length = iter.iter.current_offset() - gr.offset;
 	}
 
 	return gr;
+}
+
+struct CodepointClass @local
+{
+	UnicodeGraphemeBreak gbreak;
+	UnicodeIndicConjunctBreak iconj;
+	bool ext_pict;
+}
+
+fn CodepointClass classify(Char32 cp) @local
+{
+	CodepointClass c = { .gbreak = OTHER, .iconj = NONE };
+
+	// Noncharacters can occur in text, but the lookups do not accept them.
+	if (unicode::codepoint_is_valid(cp))
+	{
+		c.gbreak = get_bound_class(cp).grapheme;
+		c.iconj = property::get_indic_conjunct_break(cp);
+		c.ext_pict = property::get_emoji_properties(cp).extended_pictographic;
+	}
+	else if (cp >= 0xD800 && cp <= 0xDFFF)
+	{
+		// UTF-16 surrogates are classified as CONTROL
+		c.gbreak = CONTROL;
+	}
+
+	return c;
+}
+
+struct BreakState @local
+{
+	UnicodeGraphemeBreak prev;
+	bool linked; // GB9c
+	bool pictographic; // GB11
+	bool emoji_zwj; // GB11
+	bool odd_ri; // GB12 & GB13
+}
+
+// True if "cur" belongs to the same cluster as what came before it.
+fn bool BreakState.joins(&self, CodepointClass cur)
+{
+	UnicodeGraphemeBreak prev = self.prev;
+	UnicodeGraphemeBreak next = cur.gbreak;
+
+	switch
+	{
+		case prev == CR && next == LF: // GB3
+			return true;
+		case is_control_grapheme_break(prev): // GB4
+		case is_control_grapheme_break(next): // GB5
+			return false;
+		case prev == L
+			&& (next == L || next == V || next == LV || next == LVT): // GB6
+			return true;
+		case (prev == LV || prev == V) && (next == V || next == T): // GB7
+			return true;
+		case (prev == LVT || prev == T) && next == T: // GB8
+			return true;
+		case next == EXTEND || next == ZWJ: // GB9
+			return true;
+		case next == SPACINGMARK: // GB9a
+			return true;
+		case prev == PREPEND: // GB9b
+			return true;
+		case self.linked && cur.iconj == CONSONANT: // GB9c
+			return true;
+		case self.emoji_zwj && cur.ext_pict: // GB11
+			return true;
+		case self.odd_ri && next == REGIONAL_INDICATOR: // GB12 & GB13
+			return true;
+		default: // GB999
+			return false;
+	}
+}
+
+fn void BreakState.add(&self, CodepointClass cur)
+{
+	switch (cur.iconj)
+	{
+		case LINKER:
+			self.linked = true;
+		case EXTEND:
+			break;
+		default:
+			self.linked = false;
+	}
+
+	self.prev = cur.gbreak;
+	self.emoji_zwj = self.pictographic && cur.gbreak == ZWJ;
+	self.pictographic
+		= cur.ext_pict || (self.pictographic && cur.gbreak == EXTEND);
+	self.odd_ri = cur.gbreak == REGIONAL_INDICATOR && !self.odd_ri;
+}
+
+<*
+ True if there is no boundary between "left" and "right", where the position is
+ between the two. This looks back only as far as the rules require.
+
+ @param [&inout] iter
+*>
+fn bool joined(
+	UnicodeGraphemeIterator* iter,
+	CodepointClass left,
+	CodepointClass right
+) @local
+{
+	BreakState state = { .prev = left.gbreak };
+
+	if (right.iconj == CONSONANT) state.linked = has_linker_before(iter);
+
+	if (left.gbreak == ZWJ && right.ext_pict)
+	{
+		state.emoji_zwj = has_pictograph_before_zwj(iter);
+	}
+
+	if (left.gbreak == REGIONAL_INDICATOR && right.gbreak == REGIONAL_INDICATOR)
+	{
+		// An odd number of them means that "right" completes a pair
+		state.odd_ri = (count_ri_before(iter) & 1) == 1;
+	}
+
+	return state.joins(right);
+}
+
+<*
+ GB9c: a linker, possibly followed by extending characters
+
+ @param [&inout] iter
+*>
+fn bool has_linker_before(UnicodeGraphemeIterator* iter) @local
+{
+	sz pos = iter.iter.current_offset();
+	defer return_to(iter, pos);
+
+	while (try cp = iter.iter.next(null))
+	{
+		UnicodeIndicConjunctBreak iconj = classify(cp).iconj;
+		if (iconj == LINKER) return true;
+		if (iconj != EXTEND) break;
+	}
+	return false;
+}
+
+<*
+ GB11: a pictograph, then extending characters, then the ZWJ before us
+
+ @param [&inout] iter
+*>
+fn bool has_pictograph_before_zwj(UnicodeGraphemeIterator* iter) @local
+{
+	sz pos = iter.iter.current_offset();
+	defer return_to(iter, pos);
+
+	(void)iter.iter.next(null)!!; // The ZWJ
+
+	while (try cp = iter.iter.next(null))
+	{
+		CodepointClass c = classify(cp);
+		if (c.ext_pict) return true;
+		if (c.gbreak != EXTEND) break;
+	}
+	return false;
+}
+
+<*
+ GB12 & GB13: the number of regional indicators directly before the position
+ .
+ @param [&inout] iter
+*>
+fn sz count_ri_before(UnicodeGraphemeIterator* iter) @local
+{
+	sz pos = iter.iter.current_offset();
+	if (pos == iter.ri_offset) return iter.ri_count;
+
+	sz count = 0;
+	while (try cp = iter.iter.next(null))
+	{
+		if (classify(cp).gbreak != REGIONAL_INDICATOR) break;
+		count++;
+
+		// The rest of the run has been counted already
+		if (iter.iter.current_offset() == iter.ri_offset)
+		{
+			count += iter.ri_count;
+			break;
+		}
+	}
+	return_to(iter, pos);
+
+	iter.ri_offset = pos;
+	iter.ri_count = count;
+	return count;
+}
+
+<*
+ Move back one codepoint, keeping the regional indicator count up to date.
+ .
+ @param [&inout] iter
+*>
+fn void step_back(UnicodeGraphemeIterator* iter) @local
+{
+	sz old    = iter.iter.current_offset();
+	Char32 cp = iter.iter.next(null)!!;
+
+	if (old == iter.ri_offset && classify(cp).gbreak == REGIONAL_INDICATOR)
+	{
+		iter.ri_offset = iter.iter.current_offset();
+		iter.ri_count--;
+	}
+}
+
+<*
+ Move forwards again after looking back.
+ .
+ @param [&inout] iter
+*>
+fn void return_to(UnicodeGraphemeIterator* iter, sz pos) @local
+{
+	iter.iter.set_dir(FORWARD);
+	while (iter.iter.current_offset() < pos) iter.iter.next(null)!!;
+	iter.iter.set_dir(BACKWARD);
 }
 
 macro bool is_control_grapheme_break(UnicodeGraphemeBreak class)
@@ -319,6 +539,31 @@ fn void test_iterator() @test => @pool()
 		}
 
 		test::@error(iter.next(), NO_MORE_ELEMENT);
+
+		iter.iter.set_dir(BACKWARD);
+		foreach_r (gr : grs)
+		{
+			test::eq(iter.next()!!, gr);
+		}
+
+		test::@error(iter.next(), NO_MORE_ELEMENT);
+
+		// Seeking anywhere, including inside a cluster, gives the whole cluster
+		foreach (gr : grs)
+		{
+			for (sz pos = gr.offset; pos < gr.offset + gr.length; pos++)
+			{
+				iter.iter.set_dir(FORWARD);
+				iter.iter.seek(pos)!!;
+				test::eq(iter.next()!!, gr);
+				test::eq(iter.iter.current_offset(), gr.offset + gr.length);
+
+				iter.iter.set_dir(BACKWARD);
+				iter.iter.seek(pos + 1)!!;
+				test::eq(iter.next()!!, gr);
+				test::eq(iter.iter.current_offset(), gr.offset);
+			}
+		}
 
 		cps.clear();
 		grs.clear();
