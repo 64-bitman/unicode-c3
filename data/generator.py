@@ -253,7 +253,7 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const UnicodeBoundClass[] BOUND_CLASSES @feat(UNICODE_GRAPHEMES) = {"
+        "const UnicodeBoundClass[] BOUND_CLASSES @feat(!NO_UNICODE_GRAPHEMES) = {"
     )
     for r in uniq_records:
         val: str | None = r.get("GraphemeBreakProperty.txt", {}).get(
@@ -264,6 +264,24 @@ if __name__ == "__main__":
             val = "OTHER"
         else:
             val = val.upper()
+        print(f"\t{val},")
+
+    print("};")
+    print()
+
+    print(
+        "const UnicodeCoreProperty[] CORE_PROPS @feat(!NO_UNICODE_PROPERTIES) = {"
+    )
+    for r in uniq_records:
+        props: list[str] = r.get("DerivedCoreProperties.txt", {}).get(
+            "Properties"
+        )
+
+        val = "NONE"
+
+        if props is not None and len(props) > 0:
+            val = " | ".join([p.upper() for p in props])
+
         print(f"\t{val},")
 
     print("};")

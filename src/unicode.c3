@@ -8,5 +8,25 @@ const Char32 MAX_CODEPOINT = 0x10FFFF;
 
 constset UnicodeCodepoint : inline Char32
 {
+	CR               = 0xD,    // Carriage return
+	LF               = 0xA,    // Line feed
+	ZWJ              = 0x200D, // Zero width joiner
+	ZWNJ             = 0x200C, // Zero width non joiner
 	REPLACEMENT_CHAR = 0xFFFD
+}
+
+<*
+ Return true if the codepoint is within the Unicode codespace, not a UTF-16
+ surrogate, and is not a "noncharacter".
+*>
+macro bool codepoint_is_valid(Char32 codepoint) @nodiscard
+{
+	switch (codepoint)
+	{
+		case 0xD800..0xDFFF:
+		case 0xFDD0..0xFDEF:
+		case 0x10FFF..Char32::max:
+			return false;
+	}
+	return true;
 }
