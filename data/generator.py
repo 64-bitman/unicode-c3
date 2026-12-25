@@ -146,7 +146,7 @@ class DataFile:
 if __name__ == "__main__":
 
     def get_delta(_, cp, f):
-        return int(f, base=16) - cp if f != "" else None
+        return int(f, base=16) - cp if f != "" else 0
 
     unicode_data = DataFile(
         Path("data/ucd/UnicodeData.txt"),
@@ -209,10 +209,52 @@ if __name__ == "__main__":
         Path("data/ucd/emoji/emoji-data.txt"), {"Property": (1, str)}
     )
 
+    special_casing_table = []
+
+    def handle_codepoint_list(_, _cp, f) -> list[int]:
+        if f == "":
+            return []
+        return [int(h, base=16) for h in f.split(" ")]
+
+    def handle_special_case(res, _cp, f) -> dict[str, int] | None:
+        lower: list[int] = res.get("Lower", [])
+        title: list[int] = res.get("Title", [])
+        upper = handle_codepoint_list(res, _cp, f)
+
+        info = {"index": len(special_casing_table)}
+
+        special_casing_table.extend(upper)
+        special_casing_table.extend(lower)
+        special_casing_table.extend(title)
+
+        info["upper"] = len(upper)
+        info["lower"] = len(lower)
+        info["title"] = len(title)
+
+        return info
+
+    special_casing = DataFile(
+        Path("data/ucd/SpecialCasing.txt"),
+        {
+            "Lower": (1, handle_codepoint_list),
+            "Title": (2, handle_codepoint_list),
+            "Upper": (3, handle_special_case),
+            # We don't use this field, but ignore any non empty instances of it
+            # (those are conditional mappings). Only exception is final sigma
+            # which we handle manually.
+            "Condition": (3, str),
+        },
+    )
+
     # Maps codepoint to all of its properties aggregated over all data files
     records: dict[int, dict[str, Any]] = {}
 
     for cp, fields in unicode_data.read():
+        casing = records.setdefault(cp, {}).setdefault("CASING", {})
+
+        casing["simple_upper"] = fields.pop("Simple_Uppercase_Mapping", 0)
+        casing["simple_lower"] = fields.pop("Simple_Lowercase_Mapping", 0)
+        casing["simple_title"] = fields.pop("Simple_Titlecase_Mapping", 0)
         records.setdefault(cp, {})["UnicodeData.txt"] = fields
 
     for cp, fields in chain(
@@ -245,6 +287,11 @@ if __name__ == "__main__":
         records.setdefault(cp, {}).setdefault("PROPS", {}).setdefault(
             "Emoji", []
         ).append(fields["Property"])
+
+    for cp, fields in special_casing.read():
+        records.setdefault(cp, {}).setdefault("CASING", {}).update(
+            fields["Upper"]
+        )
 
     uniq_records: list[dict[str, Any]] = []
     # Maps record (as JSON) to index in "uniq_records"
@@ -389,6 +436,41 @@ if __name__ == "__main__":
         abbr: str = r.get("UnicodeData.txt", {}).get("General_Category", "Cn")
 
         print(f"\t{CATEGORY_NAMES[abbr]},")
+
+    print("};")
+    print()
+
+    print("const Char32[] CASE_TABLE @feat(!NO_UNICODE_CASING) = {")
+    for r in special_casing_table:
+        print(f"\t0x{r:06x},")
+
+    print("};")
+    print()
+
+    print(
+        "const UnicodeCaseMapping[] CASE_MAPPINGS @feat(!NO_UNICODE_CASING) = {"
+    )
+    for r in uniq_records:
+        info: dict[str, int] | None = r.get("CASING")
+
+        if info is None:
+            print("\t{},")
+            continue
+
+        val = "\t{\n"
+
+        val += f"\t\t.simple_upper = {info['simple_upper']},\n"
+        val += f"\t\t.simple_lower = {info['simple_lower']},\n"
+        val += f"\t\t.simple_title = {info['simple_title']},\n"
+        if "index" in info:
+            val += "\t\t.special = {\n"
+            val += f"\t\t\t.index = {info['index']},\n"
+            val += f"\t\t\t.upper = 0x{info['upper']:06x},\n"
+            val += f"\t\t\t.lower = 0x{info['lower']:06x},\n"
+            val += f"\t\t\t.title = 0x{info['title']:06x},\n"
+            val += "\t\t}\n"
+        val += "\t},"
+        print(val)
 
     print("};")
     print()
