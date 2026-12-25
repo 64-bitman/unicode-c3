@@ -3,6 +3,8 @@ module unicode::property @feat(!NO_UNICODE_PROPERTIES);
 
 $featdef NO_UNICODE_PROPERTIES;
 
+import unicode::data @public;
+
 constset UnicodeCoreProperty : uint
 {
 	NONE                         = 0,
@@ -44,4 +46,41 @@ constset UnicodeEmojiProperty : char
 	MODIFIER_BASE         = 1 << 3,
 	COMPONENT             = 1 << 4,
 	EXTENDED_PICTOGRAPHIC = 1 << 5
+}
+
+<*
+ Return the properties of the codepoint.
+
+ @require unicode::codepoint_is_valid(codepoint)
+ @return? data::@get_value!
+*>
+fn UnicodeCoreProperty? get_properties(Char32 codepoint) @inline @nodiscard
+{
+	return data::@get_value("CORE_PROPS", codepoint);
+}
+
+<*
+ Return the Indic_Conjunct_Break property of the codepoint. See UAX#44 Table 9.
+
+ @require unicode::codepoint_is_valid(codepoint)
+ @return? data::@get_value!
+*>
+fn UnicodeIndicConjunctBreak? get_indic_conjunct_break(
+	Char32 codepoint
+) @inline @nodiscard
+{
+	return data::@get_value("INDIC_CONJ_BRKS", codepoint);
+}
+
+<*
+ Return the emoji properties of the codepoint.
+
+ @require unicode::codepoint_is_valid(codepoint)
+ @return? data::@get_value!
+*>
+fn UnicodeEmojiProperty? get_emoji_properties(
+	Char32 codepoint
+) @inline @nodiscard
+{
+	return data::@get_value("EMOJI_PROPS", codepoint);
 }
