@@ -145,6 +145,27 @@ fn Char32 decode_lossy(char[] p, sz* adv) @nodiscard
 }
 
 <*
+ Given an offset into the char slice, walk back until a valid UTF-8 leading
+ byte is reached, and return the offset to it.
+
+ @return? string::INVALID_UTF8
+*>
+fn sz? find_valid_offset(char[] p, sz offset) @nodiscard
+{
+	for (sz i = offset; i >= 0; i--)
+	{
+		if (is_lead(p[i])) return i;
+	}
+	return string::INVALID_UTF8~;
+}
+
+macro bool is_lead(char c) @nodiscard
+{
+	// ASCII, or the first byte of a 2 to 4 byte sequence
+	return is_ascii(c) || (c >= 0xC2 && c <= 0xF4);
+}
+
+<*
  @require conv::is_cont(c)
 *>
 macro char read_continuation_byte(char c) @nodiscard
@@ -189,6 +210,14 @@ fn void test_decode_lossy_invalid() @test
 		pos += adv;
 	}
 	test::eq(pos, input.len);
+}
+
+fn void test_find_valid_offset() @test
+{
+	String str = "\u1023 \u1033";
+
+	test::eq(find_valid_offset(str, 6)!!, 4);
+	test::eq(find_valid_offset(str, 2)!!, 0);
 }
 
 fn void test_iterator() @test
