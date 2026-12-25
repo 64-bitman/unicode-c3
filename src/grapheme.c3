@@ -435,7 +435,6 @@ const UnicodeBoundClass DEFAULT_BOUND_CLASS @local = {
  Return the bound class of the codepoint.
 
  @require unicode::codepoint_is_valid(codepoint)
- @return? data::@get_value!
 *>
 fn UnicodeBoundClass get_bound_class(Char32 codepoint) @nodiscard
 {

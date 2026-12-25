@@ -49,7 +49,6 @@ enum UnicodeIndicConjunctBreak : char
  Return the properties of the codepoint.
 
  @require unicode::codepoint_is_valid(codepoint)
- @return? data::@get_value!
 *>
 fn UnicodeProperty get_properties(Char32 codepoint) @nodiscard
 {
