@@ -163,11 +163,13 @@ if __name__ == "__main__":
 
     # Codepoints can have several properties at once
     for cp, fields in derived_core_properties.read():
-        records.setdefault(cp, {}).setdefault(
-            "DerivedCoreProperties.txt", {}
-        ).setdefault("Indic_Conjunct_Break", []).append(
-            fields["Indic_Conjuct_Break"]
-        )
+        assert "Indic_Conjuct_Break" not in records.setdefault(
+            cp, {}
+        ).setdefault("DerivedCoreProperties.txt", {})
+
+        records.setdefault(cp, {}).setdefault("DerivedCoreProperties.txt", {})[
+            "Indic_Conjunct_Break"
+        ] = fields["Indic_Conjuct_Break"]
 
         records[cp]["DerivedCoreProperties.txt"].setdefault(
             "Properties", []
@@ -282,6 +284,23 @@ if __name__ == "__main__":
         if props is not None and len(props) > 0:
             val = " | ".join([p.upper() for p in props])
 
+        print(f"\t{val},")
+
+    print("};")
+    print()
+
+    print(
+        "const UnicodeIndicConjunctBreak[] INDIC_CONJ_BRKS @feat(!NO_UNICODE_PROPERTIES) = {"
+    )
+    for r in uniq_records:
+        val: str | None = r.get("DerivedCoreProperties.txt", {}).get(
+            "Indic_Conjunct_Break"
+        )
+
+        if val is None:
+            val = "NONE"
+        else:
+            val = val.upper()
         print(f"\t{val},")
 
     print("};")

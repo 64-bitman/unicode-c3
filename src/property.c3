@@ -26,3 +26,11 @@ constset UnicodeCoreProperty : uint
 	XID_START                    = 1 << 17,
 	XID_CONTINUE                 = 1 << 18
 }
+
+enum UnicodeIndicConjunctBreak : char
+{
+	NONE,
+	LINKER,
+	CONSONANT,
+	EXTEND
+}
