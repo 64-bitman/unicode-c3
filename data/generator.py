@@ -152,6 +152,10 @@ if __name__ == "__main__":
         },
     )
 
+    emoji_data = DataFile(
+        Path("data/ucd/emoji/emoji-data.txt"), {"Property": (1, str)}
+    )
+
     # Maps codepoint to all of its properties aggregated over all data files
     records: dict[int, dict[str, Any]] = {}
 
@@ -174,6 +178,11 @@ if __name__ == "__main__":
         records[cp]["DerivedCoreProperties.txt"].setdefault(
             "Properties", []
         ).append(fields["Property"])
+
+    for cp, fields in emoji_data.read():
+        records.setdefault(cp, {}).setdefault("emoji-data.txt", []).append(
+            fields["Property"]
+        )
 
     uniq_records: list[dict[str, Any]] = []
     # Maps record (as JSON) to index in "uniq_records"
@@ -275,7 +284,7 @@ if __name__ == "__main__":
         "const UnicodeCoreProperty[] CORE_PROPS @feat(!NO_UNICODE_PROPERTIES) = {"
     )
     for r in uniq_records:
-        props: list[str] = r.get("DerivedCoreProperties.txt", {}).get(
+        props: list[str] | None = r.get("DerivedCoreProperties.txt", {}).get(
             "Properties"
         )
 
@@ -301,6 +310,26 @@ if __name__ == "__main__":
             val = "NONE"
         else:
             val = val.upper()
+        print(f"\t{val},")
+
+    print("};")
+    print()
+
+    print(
+        "const UnicodeEmojiProperty[] EMOJI_PROPS @feat(!NO_UNICODE_PROPERTIES) = {"
+    )
+    for r in uniq_records:
+        props: list[str] | None = r.get("emoji-data.txt")
+
+        val = "NONE"
+
+        if props is not None and len(props) > 0:
+            proc = [p.upper() for p in props]
+            for idx, flag in enumerate(proc):
+                if flag != "EMOJI":
+                    proc[idx] = flag.replace("EMOJI_", "")
+            val = " | ".join(proc)
+
         print(f"\t{val},")
 
     print("};")

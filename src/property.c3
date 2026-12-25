@@ -34,3 +34,14 @@ enum UnicodeIndicConjunctBreak : char
 	CONSONANT,
 	EXTEND
 }
+
+constset UnicodeEmojiProperty : char
+{
+	NONE                  = 0,
+	EMOJI                 = 1 << 0,
+	PRESENTATION          = 1 << 1,
+	MODIFIER              = 1 << 2,
+	MODIFIER_BASE         = 1 << 3,
+	COMPONENT             = 1 << 4,
+	EXTENDED_PICTOGRAPHIC = 1 << 5
+}
