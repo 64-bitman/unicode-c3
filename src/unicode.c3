@@ -25,8 +25,10 @@ macro bool codepoint_is_valid(Char32 codepoint) @nodiscard
 	{
 		case 0xD800..0xDFFF:
 		case 0xFDD0..0xFDEF:
-		case 0x10FFF..Char32::max:
+		case N_CODEPOINTS..Char32::max:
 			return false;
 	}
-	return true;
+	// The last two codepoints of every plane (U+nFFFE, U+nFFFF) are
+	// noncharacters.
+	return (codepoint & 0xFFFE) != 0xFFFE;
 }
