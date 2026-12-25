@@ -5,28 +5,27 @@ $featdef NO_UNICODE_PROPERTIES;
 
 import unicode::data @public;
 
-constset UnicodeCoreProperty : uint
+bitstruct UnicodeCoreProperty : uint
 {
-	NONE                         = 0,
-	LOWERCASE                    = 1 << 0,
-	UPPERCASE                    = 1 << 1,
-	CASED                        = 1 << 2,
-	CASE_IGNORABLE               = 1 << 3,
-	CHANGES_WHEN_LOWERCASED      = 1 << 4,
-	CHANGES_WHEN_UPPERCASED      = 1 << 5,
-	CHANGES_WHEN_TITLECASED      = 1 << 6,
-	CHANGES_WHEN_CASEFOLDED      = 1 << 7,
-	CHANGES_WHEN_CASEMAPPED      = 1 << 8,
-	ALPHABETIC                   = 1 << 9,
-	DEFAULT_IGNORABLE_CODE_POINT = 1 << 10,
-	GRAPHEME_BASE                = 1 << 11,
-	GRAPHEME_EXTEND              = 1 << 12,
-	GRAPHEME_LINK                = 1 << 13,
-	MATH                         = 1 << 14,
-	ID_START                     = 1 << 15,
-	ID_CONTINUE                  = 1 << 16,
-	XID_START                    = 1 << 17,
-	XID_CONTINUE                 = 1 << 18
+	bool lowercase : 0;
+	bool uppercase : 1;
+	bool cased : 2;
+	bool case_ignorable : 3;
+	bool changes_when_lowercased : 4;
+	bool changes_when_uppercased : 5;
+	bool changes_when_titlecased : 6;
+	bool changes_when_casefolded : 7;
+	bool changes_when_casemapped : 8;
+	bool alphabetic : 9;
+	bool default_ignorable_code_point : 10;
+	bool grapheme_base : 11;
+	bool grapheme_extend : 12;
+	bool grapheme_link : 13;
+	bool math : 14;
+	bool id_start : 15;
+	bool id_continue : 16;
+	bool xid_start : 17;
+	bool xid_continue : 18;
 }
 
 enum UnicodeIndicConjunctBreak : char
@@ -37,15 +36,14 @@ enum UnicodeIndicConjunctBreak : char
 	EXTEND
 }
 
-constset UnicodeEmojiProperty : char
+bitstruct UnicodeEmojiProperty : char
 {
-	NONE                  = 0,
-	EMOJI                 = 1 << 0,
-	PRESENTATION          = 1 << 1,
-	MODIFIER              = 1 << 2,
-	MODIFIER_BASE         = 1 << 3,
-	COMPONENT             = 1 << 4,
-	EXTENDED_PICTOGRAPHIC = 1 << 5
+	bool emoji : 0;
+	bool presentation : 1;
+	bool modifier : 2;
+	bool modifier_base : 3;
+	bool component : 4;
+	bool extended_pictographic : 5;
 }
 
 <*

@@ -4,6 +4,7 @@ module unicode::grapheme @feat(!NO_UNICODE_GRAPHEMES & !NO_UNICODE_PROPERTIES);
 $featdef NO_UNICODE_GRAPHEMES;
 
 import unicode::encoding;
+import unicode::property;
 import unicode::data @public;
 
 enum UnicodeBoundClass : char

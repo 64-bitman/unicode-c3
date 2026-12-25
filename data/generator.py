@@ -289,12 +289,17 @@ if __name__ == "__main__":
             "Properties"
         )
 
-        val = "NONE"
+        val = "\t{\n"
 
         if props is not None and len(props) > 0:
-            val = " | ".join([p.upper() for p in props])
+            for p in props:
+                val += f"\t\t.{p.lower()} = true,\n"
 
-        print(f"\t{val},")
+        if val[-1] == ",":
+            val = val[:-1]
+        val += "\t}"
+
+        print(f"{val},")
 
     print("};")
     print()
@@ -322,14 +327,18 @@ if __name__ == "__main__":
     for r in uniq_records:
         props: list[str] | None = r.get("emoji-data.txt")
 
-        val = "NONE"
+        val = "{"
 
         if props is not None and len(props) > 0:
-            proc = [p.upper() for p in props]
-            for idx, flag in enumerate(proc):
-                if flag != "EMOJI":
-                    proc[idx] = flag.replace("EMOJI_", "")
-            val = " | ".join(proc)
+            for idx, flag in enumerate(props):
+                flag = flag.lower()
+                if flag != "emoji":
+                    flag = flag.replace("emoji_", "")
+                val += f".{flag} = true, "
+
+        if val[-1] == ",":
+            val = val[:-1]
+        val += "}"
 
         print(f"\t{val},")
 
