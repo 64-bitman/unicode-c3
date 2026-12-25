@@ -144,7 +144,7 @@ if __name__ == "__main__":
     derived_core_properties = DataFile(
         Path("data/ucd/DerivedCoreProperties.txt"),
         {
-            "Property": (1, str),
+            "Property": (1, (lambda _d, _cp, f: None if f == "InCB" else f)),
             "Indic_Conjuct_Break": (
                 2,
                 (lambda _d, _cp, f: None if f is None else str(f)),
@@ -175,9 +175,10 @@ if __name__ == "__main__":
             "Indic_Conjunct_Break"
         ] = fields["Indic_Conjuct_Break"]
 
-        records[cp]["DerivedCoreProperties.txt"].setdefault(
-            "Properties", []
-        ).append(fields["Property"])
+        if fields["Property"] is not None:
+            records[cp]["DerivedCoreProperties.txt"].setdefault(
+                "Properties", []
+            ).append(fields["Property"])
 
     for cp, fields in emoji_data.read():
         records.setdefault(cp, {}).setdefault("emoji-data.txt", []).append(
@@ -335,6 +336,9 @@ if __name__ == "__main__":
     print("};")
     print()
 
+    print("<*")
+    print(" @require unicode::codepoint_is_valid(codepoint)")
+    print("*>")
     print("macro @get_value($table_name, Char32 codepoint) @nodiscard")
     print("{")
     print(
