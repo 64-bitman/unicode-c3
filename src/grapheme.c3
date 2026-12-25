@@ -111,7 +111,7 @@ macro bool is_hangul(UnicodeBoundClass class)
  @require unicode::codepoint_is_valid(codepoint)
  @return? data::@get_value!
 *>
-fn UnicodeBoundClass? get_bound_class(Char32 codepoint) @inline @nodiscard
+fn UnicodeBoundClass? get_bound_class(Char32 codepoint) @nodiscard
 {
 	return data::@get_value("BOUND_CLASSES", codepoint);
 }

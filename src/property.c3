@@ -54,7 +54,7 @@ constset UnicodeEmojiProperty : char
  @require unicode::codepoint_is_valid(codepoint)
  @return? data::@get_value!
 *>
-fn UnicodeCoreProperty? get_properties(Char32 codepoint) @inline @nodiscard
+fn UnicodeCoreProperty? get_properties(Char32 codepoint) @nodiscard
 {
 	return data::@get_value("CORE_PROPS", codepoint);
 }
@@ -67,7 +67,7 @@ fn UnicodeCoreProperty? get_properties(Char32 codepoint) @inline @nodiscard
 *>
 fn UnicodeIndicConjunctBreak? get_indic_conjunct_break(
 	Char32 codepoint
-) @inline @nodiscard
+) @nodiscard
 {
 	return data::@get_value("INDIC_CONJ_BRKS", codepoint);
 }
@@ -78,9 +78,7 @@ fn UnicodeIndicConjunctBreak? get_indic_conjunct_break(
  @require unicode::codepoint_is_valid(codepoint)
  @return? data::@get_value!
 *>
-fn UnicodeEmojiProperty? get_emoji_properties(
-	Char32 codepoint
-) @inline @nodiscard
+fn UnicodeEmojiProperty? get_emoji_properties(Char32 codepoint) @nodiscard
 {
 	return data::@get_value("EMOJI_PROPS", codepoint);
 }
