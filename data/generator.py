@@ -12,6 +12,48 @@ N_CODEPOINTS = 0x110000
 
 BLOCK_SIZE = 1 << 7
 
+# General_Category C3 enum name map
+CATEGORY_NAMES = {
+    "Lu": "UPPERCASE_LETTER",
+    "Ll": "LOWERCASE_LETTER",
+    "Lt": "TITLECASE_LETTER",
+    "LC": "CASED_LETTER",
+    "Lm": "MODIFIER_LETTER",
+    "Lo": "OTHER_LETTER",
+    "L": "LETTER",
+    "Mn": "NONSPACING_MARK",
+    "Mc": "SPACING_MARK",
+    "Me": "ENCLOSING_MARK",
+    "M": "MARK",
+    "Nd": "DECIMAL_NUMBER",
+    "Nl": "LETTER_NUMBER",
+    "No": "OTHER_NUMBER",
+    "N": "NUMBER",
+    "Pc": "CONNECTOR_PUNCTUATION",
+    "Pd": "DASH_PUNCTUATION",
+    "Ps": "OPEN_PUNCTUATION",
+    "Pe": "CLOSE_PUNCTUATION",
+    "Pi": "INITIAL_PUNCTUATION",
+    "Pf": "FINAL_PUNCTUATION",
+    "Po": "OTHER_PUNCTUATION",
+    "P": "PUNCTUATION",
+    "Sm": "MATH_SYMBOL",
+    "Sc": "CURRENCY_SYMBOL",
+    "Sk": "MODIFIER_SYMBOL",
+    "So": "OTHER_SYMBOL",
+    "S": "SYMBOL",
+    "Zs": "SPACE_SEPARATOR",
+    "Zl": "LINE_SEPARATOR",
+    "Zp": "PARAGRAPH_SEPARATOR",
+    "Z": "SEPARATOR",
+    "Cc": "CONTROL",
+    "Cf": "FORMAT",
+    "Cs": "SURROGATE",
+    "Co": "PRIVATE_USE",
+    "Cn": "UNASSIGNED",
+    "C": "OTHER",
+}
+
 
 class DataFile:
     """Represents a file in the UCD database"""
@@ -335,6 +377,18 @@ if __name__ == "__main__":
         val += "\t}"
 
         print(f"{val},")
+
+    print("};")
+    print()
+
+    print(
+        "const UnicodeGeneralCategory[] CATEGORIES @feat(!NO_UNICODE_CATEGORIES) = {"
+    )
+    for r in uniq_records:
+        # "Cn" (unassigned) is used if UnicodeData.txt has no entry
+        abbr: str = r.get("UnicodeData.txt", {}).get("General_Category", "Cn")
+
+        print(f"\t{CATEGORY_NAMES[abbr]},")
 
     print("};")
     print()

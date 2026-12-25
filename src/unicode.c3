@@ -32,3 +32,18 @@ macro bool codepoint_is_valid(Char32 codepoint) @nodiscard
 	// noncharacters.
 	return (codepoint & 0xFFFE) != 0xFFFE;
 }
+
+module unicode @feat(TESTING);
+
+<*
+ 0x110000 total - 2048 surrogates - 66 noncharacters
+*>
+fn void test_valid_count() @test
+{
+	uint count;
+	for (uint cp = 0; cp < 0x110000; cp++)
+	{
+		if (unicode::codepoint_is_valid((Char32)cp)) count++;
+	}
+	test::eq(count, 1111998u);
+}
