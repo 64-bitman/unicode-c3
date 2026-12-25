@@ -31,12 +31,14 @@ fn void Utf8Iterator.reset(&self)
  Return the next codepoint and advance to the next. If iterator is of type
  "LOSSY", then an fault will never be raised.
 
- @return? conv::utf8_to_char32!
+ @return? conv::utf8_to_char32!, NO_MORE_ELEMENT
 *>
 fn Char32? Utf8Iterator.next(&self) @dynamic
 {
 	Char32 cp;
 	sz adv;
+
+	if (self.offset == self.str.len) return NO_MORE_ELEMENT~;
 
 	if (self.type == ERROR)
 	{
