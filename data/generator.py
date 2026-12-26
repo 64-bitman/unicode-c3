@@ -136,7 +136,10 @@ class DataFile:
                             field = fields[t[0]].strip()
 
                         if isinstance(t[1], type):
-                            res[name] = t[1](None if field == "" else field)
+                            if field is None or field == "":
+                                res[name] = None
+                            else:
+                                res[name] = t[1](field)
                         else:
                             res[name] = t[1](res, cp, field)
 
@@ -165,14 +168,13 @@ if __name__ == "__main__":
             # Calculate delta from codepoint instead
             "Simple_Uppercase_Mapping": (12, get_delta),
             "Simple_Lowercase_Mapping": (13, get_delta),
+            # An empty field means "same as uppercase", a delta of 0 does not
             "Simple_Titlecase_Mapping": (
                 14,
-                (
-                    lambda d, cp, f: (
-                        m
-                        if (m := get_delta(0, cp, f))
-                        else d["Simple_Uppercase_Mapping"]
-                    )
+                lambda d, cp, f: (
+                    get_delta(d, cp, f)
+                    if f != ""
+                    else d["Simple_Uppercase_Mapping"]
                 ),
             ),
         },
@@ -216,33 +218,13 @@ if __name__ == "__main__":
             return []
         return [int(h, base=16) for h in f.split(" ")]
 
-    def handle_special_case(res, _cp, f) -> dict[str, int] | None:
-        lower: list[int] = res.get("Lower", [])
-        title: list[int] = res.get("Title", [])
-        upper = handle_codepoint_list(res, _cp, f)
-
-        info = {"index": len(special_casing_table)}
-
-        special_casing_table.extend(upper)
-        special_casing_table.extend(lower)
-        special_casing_table.extend(title)
-
-        info["upper"] = len(upper)
-        info["lower"] = len(lower)
-        info["title"] = len(title)
-
-        return info
-
     special_casing = DataFile(
         Path("data/ucd/SpecialCasing.txt"),
         {
             "Lower": (1, handle_codepoint_list),
             "Title": (2, handle_codepoint_list),
-            "Upper": (3, handle_special_case),
-            # We don't use this field, but ignore any non empty instances of it
-            # (those are conditional mappings). Only exception is final sigma
-            # which we handle manually.
-            "Condition": (3, str),
+            "Upper": (3, handle_codepoint_list),
+            "Condition": (4, str),
         },
     )
 
@@ -289,9 +271,23 @@ if __name__ == "__main__":
         ).append(fields["Property"])
 
     for cp, fields in special_casing.read():
+        # Ignore conditional mappings
+        if fields["Condition"] is not None:
+            continue
+
+        upper: list[int] = fields["Upper"]
+        lower: list[int] = fields["Lower"]
+        title: list[int] = fields["Title"]
+
         records.setdefault(cp, {}).setdefault("CASING", {}).update(
-            fields["Upper"]
+            {
+                "index": len(special_casing_table),
+                "upper": len(upper),
+                "lower": len(lower),
+                "title": len(title),
+            }
         )
+        special_casing_table.extend(upper + lower + title)
 
     uniq_records: list[dict[str, Any]] = []
     # Maps record (as JSON) to index in "uniq_records"
@@ -465,9 +461,9 @@ if __name__ == "__main__":
         if "index" in info:
             val += "\t\t.special = {\n"
             val += f"\t\t\t.index = {info['index']},\n"
-            val += f"\t\t\t.upper = 0x{info['upper']:06x},\n"
-            val += f"\t\t\t.lower = 0x{info['lower']:06x},\n"
-            val += f"\t\t\t.title = 0x{info['title']:06x},\n"
+            val += f"\t\t\t.upper = {info['upper']},\n"
+            val += f"\t\t\t.lower = {info['lower']},\n"
+            val += f"\t\t\t.title = {info['title']},\n"
             val += "\t\t}\n"
         val += "\t},"
         print(val)
