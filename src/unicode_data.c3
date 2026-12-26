@@ -1,7 +1,7 @@
 <* AUTO GENERATED, DO NOT EDIT! *>
 module unicode::data @private;
 
-import unicode;
+import unicode @public;
 
 const ushort NONE_PROP  = ushort::max;
 const ushort BLOCK_SIZE = 128;

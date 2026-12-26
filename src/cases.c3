@@ -12,7 +12,14 @@ import unicode::data @public;
 
 excuse { NO_SPECIAL_CASE }
 
-struct UnicodeCaseMapping
+enum UnicodeCase
+{
+	UPPER,
+	LOWER,
+	TITLE
+}
+
+struct UnicodeCaseMapping @private
 {
 	// These are all deltas to the actual codepoint
 	int simple_upper;
@@ -31,13 +38,6 @@ struct UnicodeCaseMapping
 		ushort lower : 12..13;
 		ushort title : 14..15;
 	}
-}
-
-enum UnicodeCase
-{
-	UPPER,
-	LOWER,
-	TITLE
 }
 
 <*
@@ -262,7 +262,7 @@ fn bool is_unchanged_full(UnicodeCase case_t, Char32 codepoint) @local
 
  @require unicode::codepoint_is_valid(codepoint)
 *>
-fn UnicodeCaseMapping get_case_mapping(Char32 codepoint) @nodiscard
+fn UnicodeCaseMapping get_case_mapping(Char32 codepoint) @local @nodiscard
 {
 	return data::@get_value("CASE_MAPPINGS", codepoint) ?? {};
 }

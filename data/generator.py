@@ -343,7 +343,7 @@ if __name__ == "__main__":
     print("<* AUTO GENERATED, DO NOT EDIT! *>")
     print("module unicode::data @private;")
     print()
-    print("import unicode;")
+    print("import unicode @public;")
     print()
     print("const ushort NONE_PROP = ushort::max;")
     print(f"const ushort BLOCK_SIZE = {BLOCK_SIZE};")
