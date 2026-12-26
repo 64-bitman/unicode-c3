@@ -255,10 +255,10 @@ fn UnicodeTextSegment? read_segment(UnicodeSegmentCursor* cursor) @local
 }
 
 <*
- The number of regional indicators before the position. The underlying iterator
- must be set to "BACKWARD". The position is not changed.
+ The number of regional indicators before the position
 
  @param [&inout] cursor
+ @require cursor.iter.get_dir() == BACKWARD
 *>
 fn sz count_ri_before(UnicodeSegmentCursor* cursor)
 {
@@ -291,6 +291,7 @@ fn sz count_ri_before(UnicodeSegmentCursor* cursor)
  Move back one codepoint, keeping the regional indicator count up to date.
 
  @param [&inout] cursor
+ @require cursor.iter.get_dir() == BACKWARD
 *>
 fn void step_back(UnicodeSegmentCursor* cursor) @local
 {
