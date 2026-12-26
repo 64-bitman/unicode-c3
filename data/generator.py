@@ -1,5 +1,6 @@
 import json
 import re
+import struct
 from collections.abc import Callable, Iterator
 from itertools import chain
 from pathlib import Path
@@ -211,7 +212,7 @@ if __name__ == "__main__":
         Path("data/ucd/emoji/emoji-data.txt"), {"Property": (1, str)}
     )
 
-    special_casing_table = []
+    special_casing_table: list[int] = []
     max_case_map_len = 0
 
     def handle_codepoint_list(_, _cp, f) -> list[int]:
@@ -232,6 +233,8 @@ if __name__ == "__main__":
     # Maps codepoint to all of its properties aggregated over all data files
     records: dict[int, dict[str, Any]] = {}
 
+    decompose_table: list[int] = []
+
     for cp, fields in unicode_data.read():
         casing = records.setdefault(cp, {}).setdefault("CASING", {})
 
@@ -239,6 +242,23 @@ if __name__ == "__main__":
         casing["simple_lower"] = fields.pop("Simple_Lowercase_Mapping", 0)
         casing["simple_title"] = fields.pop("Simple_Titlecase_Mapping", 0)
         records.setdefault(cp, {})["UnicodeData.txt"] = fields
+
+        decompose: tuple[str, list[int]] = fields.pop(
+            "Decomposition_Type/Mapping"
+        )
+        decomp = records.setdefault(cp, {}).setdefault("DECOMPOSE", {})
+
+        # Convert the codepoint into UTF-16-LE (this saves space)
+        ushorts: list[int] = []
+
+        for cp in decompose[1]:
+            raw = chr(cp).encode("utf-16-le")
+            ushorts.extend(struct.unpack(f">{len(raw) // 2}H", raw))
+
+        decomp["index"] = len(decompose_table)
+        decomp["len"] = len(ushorts)
+        decomp["type"] = decompose[0]
+        decompose_table.extend(ushorts)
 
     for cp, fields in chain(
         grapheme_break_property.read(),
@@ -470,6 +490,16 @@ if __name__ == "__main__":
             val += "\t\t}\n"
         val += "\t},"
         print(val)
+
+    print("};")
+    print()
+
+    print(
+        "const ushort[] DECOMPOSE_TABLE @feat(!NO_UNICODE_NORMALIZATION) = {"
+    )
+    for ushort in decompose_table:
+        assert ushort <= USHORT_MAX
+        print(f"\t{ushort},")
 
     print("};")
     print()
