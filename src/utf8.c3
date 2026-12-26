@@ -263,6 +263,8 @@ macro bool is_ascii(char c) @nodiscard
 	return c < 0x80;
 }
 
+module unicode::utf8 @feat(TESTING);
+
 fn void test_decode_lossy() @test
 {
 	for (Char32 cp = 0; cp < unicode::N_CODEPOINTS; cp++)
