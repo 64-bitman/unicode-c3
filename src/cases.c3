@@ -143,6 +143,8 @@ fn Char32[]? to_full_case(UnicodeCase case_t, Char32 codepoint) @nodiscard
 <*
  Check that every codepoint is unchanged by the case mapping. This is a simple
  check.
+
+ @return? check_text!
 *>
 fn bool? check_case_str(UnicodeCase case_t, UnicodeIterator iter) @nodiscard
 {
@@ -151,6 +153,8 @@ fn bool? check_case_str(UnicodeCase case_t, UnicodeIterator iter) @nodiscard
 
 <*
  Same as check_case_str(), but using the full case mappings.
+
+ @return? check_text!
 *>
 fn bool? check_case_str_full(
 	UnicodeCase case_t,
@@ -160,6 +164,9 @@ fn bool? check_case_str_full(
 	return check_text(case_t, iter, true);
 }
 
+<*
+ @return? check_run!, UnicodeWordIterator.next!
+*>
 macro bool? check_text(
 	UnicodeCase case_t,
 	UnicodeIterator iter,
@@ -200,6 +207,7 @@ macro bool? check_text(
  Check codepoints until the offset "end", or the end of the text.
 
  @param [&inout] cased : "Set if a cased codepoint is found"
+ @return? UnicodeIterator.next!
 *>
 macro bool? check_run(
 	UnicodeCase case_t,
@@ -249,8 +257,7 @@ fn bool is_unchanged_full(UnicodeCase case_t, Char32 codepoint) @local
 {
 	if (try seq = to_full_case(case_t, codepoint))
 	{
-		// An empty sequence means there is no full mapping for this case
-		if (seq.len > 0) return seq.len == 1 && seq[0] == codepoint;
+		return seq.len == 1 && seq[0] == codepoint;
 	}
 	return is_unchanged_simple(case_t, codepoint);
 }
