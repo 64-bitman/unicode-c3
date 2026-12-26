@@ -366,7 +366,6 @@ fn void test_iterator() @test => @pool()
 		test::@error(iter.next(), NO_MORE_ELEMENT);
 
 		// Seeking anywhere, including inside a segment, gives the whole segment.
-		// A fresh iterator has no cached count to rely on.
 		foreach (word : words)
 		{
 			for (sz pos = word.offset; pos < word.offset + word.length; pos++)

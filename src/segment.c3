@@ -170,10 +170,7 @@ fn void UnicodeSegmentCursor.reset(&self)
 
 <*
  Return the segment next to the current position, in the direction of the
- underlying iterator. FORWARD returns the segment containing the codepoint after
- the position and moves to its end. BACKWARD returns the segment containing the
- codepoint before the position and moves to its start. The whole segment is
- returned even if the position is inside it.
+ underlying iterator.
 
  @param [&inout] cursor
  @return? UnicodeIterator.peek!
