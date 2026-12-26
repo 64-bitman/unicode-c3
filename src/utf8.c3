@@ -1,7 +1,7 @@
 <* Routines for UTF-8 *>
 module unicode::utf8;
 
-import unicode::encoding;
+import unicode::encoding @public;
 import std::io;
 
 struct Utf8Iterator (UnicodeIterator)
@@ -128,6 +128,11 @@ fn Char32? Utf8Iterator.peek(&self, sz* adv) @dynamic
 
 	self.offset = prev_off;
 	return cp;
+}
+
+fn Char32? Utf8Iterator.peek_at(&self, sz pos) @dynamic
+{
+	return encoding::peek_at_impl(self, pos);
 }
 
 <*
@@ -324,6 +329,11 @@ fn void test_iterator() @test
 	test::eq(iter.prev(null)!!, ' ');
 	test::eq(iter.prev(null)!!, (Char32)0x1023);
 	test::@error(iter.prev(null), NO_MORE_ELEMENT);
+
+	iter.seek(0)!!;
+	test::eq(iter.peek(null)!!, (Char32)0x1023);
+
+	test::eq(iter.peek_at(5)!!, (Char32)0x4032);
 }
 
 fn void test_prev_invalid() @test
