@@ -157,6 +157,13 @@ fn void UnicodeSegmentCursor.init(&self, UnicodeIterator iter)
 	self.ri_count = 0;
 }
 
+fn void UnicodeSegmentCursor.reset(&self)
+{
+	self.boundary = 0;
+	self.ri_offset = 0;
+	self.ri_count = 0;
+}
+
 <*
  Return the segment next to the current position, in the direction of the
  underlying iterator. FORWARD returns the segment containing the codepoint after
@@ -176,7 +183,7 @@ fn UnicodeTextSegment? next_segment(UnicodeSegmentCursor* cursor) @nodiscard
 	// Going forwards from a known boundary, there is no need to walk back.
 	if (dir == FORWARD && iter.current_offset() == cursor.boundary)
 	{
-		UnicodeTextSegment next_seg = read_segment{State}(cursor)!;
+		UnicodeTextSegment next_seg = read_segment(cursor)!;
 		cursor.boundary = iter.current_offset();
 		return next_seg;
 	}
@@ -185,7 +192,7 @@ fn UnicodeTextSegment? next_segment(UnicodeSegmentCursor* cursor) @nodiscard
 	Char32 cp = iter.peek(null)!;
 
 	// Put the position just before the codepoint that the result must contain.
-	if (dir == BACKWARD) step_back{State}(cursor);
+	if (dir == BACKWARD) step_back(cursor);
 
 	// Walk back to the start of the segment which contains that codepoint.
 	iter.set_dir(FORWARD);
@@ -200,13 +207,13 @@ fn UnicodeTextSegment? next_segment(UnicodeSegmentCursor* cursor) @nodiscard
 		if (catch left) break;
 		if (!rules.joined(cursor, left, right)) break;
 
-		step_back{State}(cursor);
+		step_back(cursor);
 		right = left;
 	}
 
 	// Read that segment forwards to find where it ends.
 	iter.set_dir(FORWARD);
-	UnicodeTextSegment seg = read_segment{State}(cursor)!!;
+	UnicodeTextSegment seg = read_segment(cursor)!!;
 
 	// Going backwards, leave the position at the start of the segment.
 	if (dir == BACKWARD) iter.seek(seg.offset)!!;
