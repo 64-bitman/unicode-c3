@@ -46,29 +46,27 @@ fn UnicodeDirection Utf8Iterator.get_dir(&self) @dynamic
  Return the next codepoint and advance to the next. If iterator is of type
  "LOSSY", then an fault will never be raised.
 
- @param [out] adv : "Number of bytes advanced"
  @return? conv::utf8_to_char32!, string::INVALID_UTF8, NO_MORE_ELEMENT
 *>
-fn Char32? Utf8Iterator.next(&self, sz* adv) @dynamic
+fn Char32? Utf8Iterator.next(&self) @dynamic
 {
-	if (self.dir == BACKWARD) return self.prev(adv);
+	if (self.dir == BACKWARD) return self.prev();
 
 	Char32 cp;
-	sz adv2;
+	sz adv;
 
 	if (self.offset == self.str.len) return NO_MORE_ELEMENT~;
 
 	if (self.type == ERROR)
 	{
-		adv2 = self.str.len - self.offset;
-		cp = conv::utf8_to_char32(self.str[self.offset..], &adv2)!;
+		adv = self.str.len - self.offset;
+		cp = conv::utf8_to_char32(self.str[self.offset..], &adv)!;
 	}
 	else
 	{
-		cp = decode_lossy(self.str[self.offset..], &adv2);
+		cp = decode_lossy(self.str[self.offset..], &adv);
 	}
-	self.offset += adv2;
-	if (adv != null) *adv = adv2;
+	self.offset += adv;
 
 	return cp;
 }
@@ -76,10 +74,9 @@ fn Char32? Utf8Iterator.next(&self, sz* adv) @dynamic
 <*
  Same as Utf8Iterator.next(), but iterate backwards.
 
- @param [out] adv : "Number of bytes advanced"
  @return? conv::utf8_to_char32!, string::INVALID_UTF8, NO_MORE_ELEMENT
 *>
-fn Char32? Utf8Iterator.prev(&self, sz* adv)
+fn Char32? Utf8Iterator.prev(&self)
 {
 	if (self.offset == 0) return NO_MORE_ELEMENT~;
 
@@ -91,28 +88,27 @@ fn Char32? Utf8Iterator.prev(&self, sz* adv)
 	// one.
 	sz start = fstart ?? (self.offset - 1);
 	sz len   = self.offset - start;
-	sz adv2  = len;
+	sz adv   = len;
 	Char32 cp;
 
 	if (self.type == ERROR)
 	{
-		cp = conv::utf8_to_char32(self.str[start:len], &adv2)!;
+		cp = conv::utf8_to_char32(self.str[start:len], &adv)!;
 		// The sequence must end exactly at the current position
-		if (adv2 != len) return string::INVALID_UTF8~;
+		if (adv != len) return string::INVALID_UTF8~;
 	}
 	else
 	{
-		cp = decode_lossy(self.str[start:len], &adv2);
-		if (adv2 != len)
+		cp = decode_lossy(self.str[start:len], &adv);
+		if (adv != len)
 		{
 			// The last byte is a stray continuation byte
 			cp = UnicodeCodepoint.REPLACEMENT_CHAR;
-			adv2 = 1;
+			adv = 1;
 		}
 	}
 
-	self.offset -= adv2;
-	if (adv != null) *adv = adv2;
+	self.offset -= adv;
 	return cp;
 }
 
@@ -121,10 +117,10 @@ fn Char32? Utf8Iterator.prev(&self, sz* adv)
 
  @return? Utf8Iterator.next!
 *>
-fn Char32? Utf8Iterator.peek(&self, sz* adv) @dynamic
+fn Char32? Utf8Iterator.peek(&self) @dynamic
 {
 	sz prev_off = self.offset;
-	Char32 cp   = self.next(adv)!;
+	Char32 cp   = self.next()!;
 
 	self.offset = prev_off;
 	return cp;
@@ -320,18 +316,18 @@ fn void test_iterator() @test
 
 	iter.init("\u1023 \u4032");
 
-	test::eq(iter.next(null)!!, (Char32)0x1023);
-	test::eq(iter.next(null)!!, ' ');
-	test::eq(iter.next(null)!!, (Char32)0x4032);
-	test::@error(iter.next(null), NO_MORE_ELEMENT);
+	test::eq(iter.next()!!, (Char32)0x1023);
+	test::eq(iter.next()!!, ' ');
+	test::eq(iter.next()!!, (Char32)0x4032);
+	test::@error(iter.next(), NO_MORE_ELEMENT);
 
-	test::eq(iter.prev(null)!!, (Char32)0x4032);
-	test::eq(iter.prev(null)!!, ' ');
-	test::eq(iter.prev(null)!!, (Char32)0x1023);
-	test::@error(iter.prev(null), NO_MORE_ELEMENT);
+	test::eq(iter.prev()!!, (Char32)0x4032);
+	test::eq(iter.prev()!!, ' ');
+	test::eq(iter.prev()!!, (Char32)0x1023);
+	test::@error(iter.prev(), NO_MORE_ELEMENT);
 
 	iter.seek(0)!!;
-	test::eq(iter.peek(null)!!, (Char32)0x1023);
+	test::eq(iter.peek()!!, (Char32)0x1023);
 
 	test::eq(iter.peek_at(5)!!, (Char32)0x4032);
 }
@@ -343,14 +339,14 @@ fn void test_prev_invalid() @test
 	// A stray continuation byte after ASCII is an error backwards too
 	iter.init("a\x80");
 	iter.seek(2)!!;
-	test::@error(iter.prev(null), string::INVALID_UTF8);
+	test::@error(iter.prev(), string::INVALID_UTF8);
 
 	// Leading stray continuation bytes in LOSSY mode
 	iter.init("\x80\x80", type: LOSSY);
 	iter.seek(2)!!;
-	test::eq(iter.prev(null)!!, (Char32)0xFFFD);
-	test::eq(iter.prev(null)!!, (Char32)0xFFFD);
-	test::@error(iter.prev(null), NO_MORE_ELEMENT);
+	test::eq(iter.prev()!!, (Char32)0xFFFD);
+	test::eq(iter.prev()!!, (Char32)0xFFFD);
+	test::@error(iter.prev(), NO_MORE_ELEMENT);
 }
 
 fn void test_seek_lossy() @test

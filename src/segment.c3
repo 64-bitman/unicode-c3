@@ -190,20 +190,20 @@ fn UnicodeTextSegment? next_segment(UnicodeSegmentCursor* cursor) @nodiscard
 	}
 
 	// Fail without moving if there is nothing to read.
-	Char32 cp = iter.peek(null)!;
+	Char32 cp = iter.peek()!;
 
 	// Put the position just before the codepoint that the result must contain.
 	if (dir == BACKWARD) step_back(cursor);
 
 	// Walk back to the start of the segment which contains that codepoint.
 	iter.set_dir(FORWARD);
-	Char32 right = iter.peek(null)!!;
+	Char32 right = iter.peek()!!;
 
 	State rules;
 	iter.set_dir(BACKWARD);
 	while (true)
 	{
-		Char32? left = iter.peek(null);
+		Char32? left = iter.peek();
 		// Start of the text, or invalid data, both are boundaries.
 		if (catch left) break;
 		if (!rules.joined(cursor, left, right)) break;
@@ -224,10 +224,10 @@ fn UnicodeTextSegment? next_segment(UnicodeSegmentCursor* cursor) @nodiscard
 }
 
 <*
- Read from a boundary to the next one. The underlying iterator must be set to
- "FORWARD".
+ Read from a boundary to the next one.
 
  @param [&inout] cursor
+ @require cursor.iter.get_dir() == FORWARD
 *>
 fn UnicodeTextSegment? read_segment(UnicodeSegmentCursor* cursor) @local
 {
@@ -236,7 +236,7 @@ fn UnicodeTextSegment? read_segment(UnicodeSegmentCursor* cursor) @local
 
 	while (true)
 	{
-		Char32? cp = cursor.iter.peek(null);
+		Char32? cp = cursor.iter.peek();
 
 		if (catch err = cp)
 		{
@@ -247,7 +247,7 @@ fn UnicodeTextSegment? read_segment(UnicodeSegmentCursor* cursor) @local
 
 		if (!state.accept(cursor, cp, seg.length == 0)) break;
 
-		(void)cursor.iter.next(null); // Advance to next codepoint
+		(void)cursor.iter.next(); // Advance to next codepoint
 		seg.length = cursor.iter.current_offset() - seg.offset;
 	}
 
@@ -267,7 +267,7 @@ fn sz count_ri_before(UnicodeSegmentCursor* cursor)
 
 	State rules;
 	sz count = 0;
-	while (try cp = cursor.iter.next(null))
+	while (try cp = cursor.iter.next())
 	{
 		RiType class = rules.ri_class(cp);
 		if (class == OTHER) break;
@@ -295,7 +295,7 @@ fn sz count_ri_before(UnicodeSegmentCursor* cursor)
 fn void step_back(UnicodeSegmentCursor* cursor) @local
 {
 	sz old    = cursor.iter.current_offset();
-	Char32 cp = cursor.iter.next(null)!!;
+	Char32 cp = cursor.iter.next()!!;
 
 	if (old != cursor.ri_offset) return;
 

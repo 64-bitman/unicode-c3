@@ -4,8 +4,8 @@ module unicode::encoding;
 interface UnicodeIterator
 {
 	<* "adv" may be null, (in units of the iterater defined units) *>
-	fn Char32? next(sz* adv);
-	fn Char32? peek(sz* adv);
+	fn Char32? next();
+	fn Char32? peek();
 
 	<* This does not check if the position/index is valid *>
 	fn Char32? peek_at(sz pos);
@@ -68,27 +68,24 @@ fn UnicodeDirection UnicodeCodepointIterator.get_dir(&self) @dynamic
 }
 
 <*
- @param [out] adv : "Number of codepoints (Char32) advanced"
  @return? NO_MORE_ELEMENT
 *>
-fn Char32? UnicodeCodepointIterator.next(&self, sz* adv) @dynamic
+fn Char32? UnicodeCodepointIterator.next(&self) @dynamic
 {
 	bool back = self.dir == BACKWARD;
 
 	if (self.offset == (back ? 0 : self.arr.len)) return NO_MORE_ELEMENT~;
-	if (adv != null) *adv = 1;
 
 	return back ? self.arr[--self.offset] : self.arr[self.offset++];
 }
 
 <*
- @param [out] adv : "Number of codepoints (Char32) advanced"
  @return? NO_MORE_ELEMENT
 *>
-fn Char32? UnicodeCodepointIterator.peek(&self, sz* adv) @dynamic
+fn Char32? UnicodeCodepointIterator.peek(&self) @dynamic
 {
 	sz prev_off = self.offset;
-	Char32 cp   = self.next(adv)!;
+	Char32 cp   = self.next()!;
 
 	self.offset = prev_off;
 	return cp;
@@ -101,7 +98,7 @@ macro Char32? peek_at_impl(UnicodeIterator iter, pos) @private
 {
 	sz prev = iter.current_offset();
 	iter.seek(pos)!;
-	Char32 cp = iter.peek(null)!;
+	Char32 cp = iter.peek()!;
 	iter.seek(prev)!;
 	return cp;
 }

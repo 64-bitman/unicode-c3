@@ -190,7 +190,7 @@ fn bool has_linker_before(UnicodeGraphemeCursor* cursor) @local
 	sz pos = cursor.iter.current_offset();
 	defer cursor.iter.seek(pos)!!;
 
-	while (try cp = cursor.iter.next(null))
+	while (try cp = cursor.iter.next())
 	{
 		UnicodeIndicConjunctBreak iconj = classify(cp).iconj;
 		if (iconj == LINKER) return true;
@@ -209,9 +209,9 @@ fn bool has_pictograph_before_zwj(UnicodeGraphemeCursor* cursor) @local
 	sz pos = cursor.iter.current_offset();
 	defer cursor.iter.seek(pos)!!;
 
-	(void)cursor.iter.next(null)!!; // The ZWJ
+	(void)cursor.iter.next()!!; // The ZWJ
 
-	while (try cp = cursor.iter.next(null))
+	while (try cp = cursor.iter.next())
 	{
 		CodepointClass c = classify(cp);
 		if (c.ext_pict) return true;

@@ -224,7 +224,7 @@ fn bool BreakState.joined(
 *>
 fn UnicodeWordBreak significant_before(UnicodeWordCursor* cursor) @local
 {
-	while (try cp = cursor.iter.next(null))
+	while (try cp = cursor.iter.next())
 	{
 		UnicodeWordBreak wbreak = classify(cp).wbreak;
 		if (!is_ignorable(wbreak)) return wbreak;
@@ -249,9 +249,9 @@ fn UnicodeWordBreak significant_after(UnicodeWordCursor* cursor) @local
 	}
 
 	cursor.iter.set_dir(FORWARD);
-	(void)cursor.iter.next(null)!!; // The codepoint being decided on
+	(void)cursor.iter.next()!!; // The codepoint being decided on
 
-	while (try cp = cursor.iter.next(null))
+	while (try cp = cursor.iter.next())
 	{
 		UnicodeWordBreak wbreak = classify(cp).wbreak;
 		if (!is_ignorable(wbreak)) return wbreak;
