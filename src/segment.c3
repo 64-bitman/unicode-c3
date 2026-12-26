@@ -1,5 +1,9 @@
 module unicode::segment @feat(UNICODE_TEXT_SEGMENTATION);
 
+$featdef NO_UNICODE_TEXT_SEGMENTATION;
+$featdef UNICODE_TEXT_SEGMENTATION = !NO_UNICODE_TEXT_SEGMENTATION
+	& !NO_UNICODE_PROPERTIES;
+
 import unicode::encoding;
 import unicode::utf8;
 import unicode::data @public;
