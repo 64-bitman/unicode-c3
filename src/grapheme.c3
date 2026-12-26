@@ -170,6 +170,8 @@ fn UnicodeTextSegment? UnicodeGraphemeIterator.next(&self) @nodiscard
 <*
  Read from a cluster boundary to the next one. The underlying iterator must be
  set to "FORWARD".
+
+ @param [&inout] iter
 *>
 fn UnicodeTextSegment? read_cluster(UnicodeGraphemeIterator* iter) @local
 {

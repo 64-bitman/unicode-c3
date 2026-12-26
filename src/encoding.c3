@@ -3,7 +3,7 @@ module unicode::encoding;
 
 interface UnicodeIterator
 {
-	<* "adv" may be null *>
+	<* "adv" may be null, (in units of the iterater defined units) *>
 	fn Char32? next(sz* adv);
 	fn Char32? peek(sz* adv);
 	<*
