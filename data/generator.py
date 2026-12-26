@@ -308,7 +308,7 @@ if __name__ == "__main__":
                 "title": len(title),
             }
         )
-        max_case_map_len = max(len(upper), len(lower), len(title))
+        max_case_map_len = max(max_case_map_len, len(upper), len(lower), len(title))
         special_casing_table.extend(upper + lower + title)
 
     uniq_records: list[dict[str, Any]] = []
