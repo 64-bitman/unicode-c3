@@ -2,7 +2,15 @@
 module unicode::cases @feat(!NO_UNICODE_CASING);
 
 $featdef NO_UNICODE_CASING;
+
+import unicode::encoding;
+import unicode::category;
+import unicode::property;
+import unicode::word;
+import unicode::segment;
 import unicode::data @public;
+
+excuse { NO_SPECIAL_CASE }
 
 struct UnicodeCaseMapping
 {
@@ -25,38 +33,228 @@ struct UnicodeCaseMapping
 	}
 }
 
-<*
- Get the special case codepoint sequence of the case mapping, or an empty slice
- if there isn't one.
-*>
-macro Char32[] get_special_case($name, UnicodeCaseMapping* map) @local
+enum UnicodeCase
 {
+	UPPER,
+	LOWER,
+	TITLE
+}
+
+<*
+ Check if the codepoint is the given simple case
+
+ @require unicode::codepoint_is_valid(codepoint)
+*>
+fn bool check_case(UnicodeCase case_t, Char32 codepoint) @nodiscard
+{
+	UnicodeGeneralCategory cat;
+
+	switch (case_t)
+	{
+		case UPPER:
+			cat = UPPERCASE_LETTER;
+		case LOWER:
+			cat = LOWERCASE_LETTER;
+		case TITLE:
+			cat = TITLECASE_LETTER;
+			break;
+	}
+
+	return category::get_category(codepoint) == cat;
+}
+
+<*
+ Find the simple case mapping of the codepoint. If the codepoint does not have
+ a simple mapping, then the codepoint itself is returned.
+
+ @require unicode::codepoint_is_valid(codepoint)
+*>
+fn Char32 to_case(UnicodeCase case_t, Char32 codepoint) @nodiscard
+{
+	UnicodeCaseMapping map = get_case_mapping(codepoint);
+
+	int delta;
+
+	switch (case_t)
+	{
+		case UPPER:
+			delta = map.simple_upper;
+		case LOWER:
+			delta = map.simple_lower;
+		case TITLE:
+			delta = map.simple_title;
+			break;
+	}
+
+	assert((long)codepoint + delta >= 0);
+	return codepoint + (Char32)delta;
+}
+
+<*
+ Check if the codepoint is cased. See Unicode Chapter 3, section 3.13.4
+
+ @require unicode::codepoint_is_valid(codepoint)
+*>
+macro bool is_cased(Char32 codepoint) @nodiscard
+{
+	return property::get_properties(codepoint).cased;
+}
+
+<*
+ Get the codepoint sequence containing the full case codepoint mapping of the
+ codepoint.
+
+ @return? NO_SPECIAL_CASE
+*>
+fn Char32[]? to_full_case(UnicodeCase case_t, Char32 codepoint) @nodiscard
+{
+	UnicodeCaseMapping map = get_case_mapping(codepoint);
+
 	if (map.special.upper == 0 && map.special.lower == 0
 		&& map.special.title == 0)
 	{
 		assert(map.special.index == 0);
-		return {};
+		return NO_SPECIAL_CASE~;
 	}
 
 	sz index = map.special.index;
 	sz len;
 	sz off;
 
-	$if $name == "upper":
+	if (case_t == UPPER)
+	{
 		len = map.special.upper;
 		off = 0;
-	$endif
-	$if $name == "lower":
+	}
+	else if (case_t == LOWER)
+	{
 		len = map.special.lower;
 		off = map.special.upper;
-	$endif
-	$if $name == "title":
+	}
+	else
+	{
 		len = map.special.title;
-		off = map.special.upper + map.special.lower;
-	$endif
+		off = (sz)map.special.upper + map.special.lower;
+	}
 
 	return data::CASE_TABLE[index + off:len];
 }
+
+<*
+ Check that every codepoint is unchanged by the case mapping. This is a simple
+ check.
+*>
+fn bool? check_case_str(UnicodeCase case_t, UnicodeIterator iter) @nodiscard
+{
+	return check_text(case_t, iter, false);
+}
+
+<*
+ Same as check_case_str(), but using the full case mappings.
+*>
+fn bool? check_case_str_full(
+	UnicodeCase case_t,
+	UnicodeIterator iter
+) @nodiscard
+{
+	return check_text(case_t, iter, true);
+}
+
+macro bool? check_text(
+	UnicodeCase case_t,
+	UnicodeIterator iter,
+	bool $full
+) @local
+{
+	bool cased = false;
+
+	if (case_t != TITLE)
+	{
+		return check_run(case_t, iter, sz::max, &cased, $full)! && cased;
+	}
+
+	UnicodeWordIterator witer;
+	witer.cursor.init(iter);
+
+	while (true)
+	{
+		UnicodeTextSegment? seg = witer.next();
+
+		if (catch err = seg)
+		{
+			if (err != NO_MORE_ELEMENT) return err~;
+			break;
+		}
+
+		iter.seek(seg.offset)!!;
+		if (!check_run(TITLE, iter, seg.offset + seg.length, &cased, $full)!)
+		{
+			return false;
+		}
+	}
+
+	return cased;
+}
+
+<*
+ Check codepoints until the offset "end", or the end of the text.
+
+ @param [&inout] cased : "Set if a cased codepoint is found"
+*>
+macro bool? check_run(
+	UnicodeCase case_t,
+	UnicodeIterator iter,
+	sz end,
+	bool* cased,
+	bool $full
+) @local
+{
+	UnicodeCase want = case_t;
+
+	while (iter.current_offset() < end)
+	{
+		Char32? cp = iter.next(null);
+
+		if (catch err = cp)
+		{
+			if (err != NO_MORE_ELEMENT) return err~;
+			break;
+		}
+
+		// Noncharacters have no case, and the lookups do not accept them
+		if (!unicode::codepoint_is_valid(cp)) continue;
+
+		$if $full:
+			if (!is_unchanged_full(want, cp)) return false;
+		$else
+			if (!is_unchanged_simple(want, cp)) return false;
+		$endif
+
+		if (is_cased(cp))
+		{
+			*cased = true;
+			if (case_t == TITLE) want = LOWER;
+		}
+	}
+
+	return true;
+}
+
+macro bool is_unchanged_simple(UnicodeCase case_t, Char32 codepoint) @local
+{
+	return to_case(case_t, codepoint) == codepoint;
+}
+
+fn bool is_unchanged_full(UnicodeCase case_t, Char32 codepoint) @local
+{
+	if (try seq = to_full_case(case_t, codepoint))
+	{
+		// An empty sequence means there is no full mapping for this case
+		if (seq.len > 0) return seq.len == 1 && seq[0] == codepoint;
+	}
+	return is_unchanged_simple(case_t, codepoint);
+}
+
 
 <*
  Return the case mapping info of the codepoint, as is from the Unicode data
@@ -70,3 +268,34 @@ fn UnicodeCaseMapping get_case_mapping(Char32 codepoint) @nodiscard
 }
 
 module unicode::cases @feat(TESTING);
+
+import unicode::utf8;
+
+fn void test_check_case_str() @test
+{
+	test::@check(check(TITLE, "Hello World"));
+	test::@check(check(TITLE, "Don't (Stop)\tMe"));
+	test::@check(!check(TITLE, "HELLO"));
+	test::@check(!check(TITLE, "hello World"));
+	test::@check(check(UPPER, "HELLO, WORLD 1"));
+	test::@check(check(LOWER, "hello, world 1"));
+	test::@check(!check(UPPER, "123"));
+	test::@check(!check(TITLE, ""));
+
+	test::@check(check(UPPER, "STRA\u00DFE"));
+	test::@check(!check_full(UPPER, "STRA\u00DFE"));
+}
+
+fn bool check(UnicodeCase case_t, String str) @local
+{
+	Utf8Iterator iter;
+	iter.init(str);
+	return check_case_str(case_t, &iter)!!;
+}
+
+fn bool check_full(UnicodeCase case_t, String str) @local
+{
+	Utf8Iterator iter;
+	iter.init(str);
+	return check_case_str_full(case_t, &iter)!!;
+}
