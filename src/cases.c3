@@ -19,6 +19,8 @@ enum UnicodeCase
 	TITLE
 }
 
+const char MAX_FULL_MAP_LEN @local = 3;
+
 struct UnicodeCaseMapping @private
 {
 	// These are all deltas to the actual codepoint
@@ -101,12 +103,12 @@ macro bool is_cased(Char32 codepoint) @nodiscard
 }
 
 <*
- Get the codepoint sequence containing the full case codepoint mapping of the
- codepoint.
+ Get the codepoint sequence containing the special case mapping of
+ the codepoint (from SpecialCasing.txt).
 
  @return? NO_SPECIAL_CASE
 *>
-fn Char32[]? to_full_case(UnicodeCase case_t, Char32 codepoint) @nodiscard
+fn Char32[]? to_special_case(UnicodeCase case_t, Char32 codepoint) @nodiscard
 {
 	UnicodeCaseMapping map = get_case_mapping(codepoint);
 
@@ -137,7 +139,81 @@ fn Char32[]? to_full_case(UnicodeCase case_t, Char32 codepoint) @nodiscard
 		off = (sz)map.special.upper + map.special.lower;
 	}
 
+	assert(len <= 3);
 	return data::CASE_TABLE[index + off:len];
+}
+
+<*
+ Return the full case mapping of the codepoint. If there is no case mapping for
+ the codepoint at all, an empty slice is returned.
+
+ @require ptr.len >= MAX_FULL_MAP_LEN
+ @return "Note that returned slice will not always be from 'ptr'"
+*>
+fn Char32[] to_full_case(
+	UnicodeCase case_t,
+	Char32 codepoint,
+	Char32[] ptr
+) @nodiscard
+{
+	if (try seq = to_special_case(case_t, codepoint)) return seq;
+
+	Char32 cp = to_case(case_t, codepoint);
+
+	if (cp == codepoint) return {};
+
+	ptr[0] = cp;
+	return ptr[:1];
+}
+
+<*
+ Wrapper over UnicodeIterator.next(), that automatically maps the codepoint to
+ the given case. This will handle context dependent behaviour such as final
+ sigma. Same behaviour as to_full_case().
+
+ @require ptr.len >= MAX_FULL_MAP_LEN
+ @return "Note that returned slice will not always be from 'ptr'"
+ @return? UnicodeIterator.next!, UnicodeIterator.peek!
+*>
+fn Char32[]? case_next_codepoint(
+	UnicodeCase case_t,
+	UnicodeIterator iter,
+	Char32[] ptr
+) @nodiscard
+{
+	if (case_t != LOWER) return to_full_case(case_t, iter.next()!, ptr);
+
+	Char32 cp                 = iter.next()!;
+	UnicodeDirection orig_dir = iter.get_dir();
+
+	if (cp == 0x03A3)
+	{
+		// Only convert to final sigma if:
+		// There is a cased letter before it.
+		// There is no cased letter after it.
+		bool prev_cased   = true;
+		bool next_uncased = true;
+
+		if (iter.current_offset() > 0)
+		{
+			iter.set_dir(BACKWARD);
+			prev_cased = is_cased(iter.peek()!);
+			iter.set_dir(orig_dir);
+		}
+
+		Char32? next_cp = iter.peek();
+
+		if (catch err = next_cp) if (err != NO_MORE_ELEMENT) return err~;
+		next_uncased = !is_cased(next_cp!!);
+
+		if (prev_cased && next_uncased)
+		{
+			ptr[0] = 0x03C2;
+			return ptr[:1];
+		}
+	}
+
+	return to_full_case(case_t, cp, ptr);
 }
 
 <*
@@ -221,7 +297,7 @@ macro bool? check_run(
 
 	while (iter.current_offset() < end)
 	{
-		Char32? cp = iter.next(null);
+		Char32? cp = iter.next();
 
 		if (catch err = cp)
 		{
@@ -255,7 +331,7 @@ macro bool is_unchanged_simple(UnicodeCase case_t, Char32 codepoint) @local
 
 fn bool is_unchanged_full(UnicodeCase case_t, Char32 codepoint) @local
 {
-	if (try seq = to_full_case(case_t, codepoint))
+	if (try seq = to_special_case(case_t, codepoint))
 	{
 		return seq.len == 1 && seq[0] == codepoint;
 	}
