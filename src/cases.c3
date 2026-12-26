@@ -19,7 +19,7 @@ enum UnicodeCase
 	TITLE
 }
 
-const char MAX_MAP_LEN = 3;
+const char MAX_MAP_LEN = data::MAX_CASE_MAP_LEN;
 
 struct UnicodeCaseMapping @private
 {
@@ -224,7 +224,7 @@ fn Char32[]? case_next_codepoint(
  @param [&inout] dstr
  @return? case_next_codepoint!
 *>
-fn void? to_full_case_strd(
+fn void? to_full_case_dstr(
 	UnicodeCase case_t,
 	UnicodeIterator iter,
 	DString* dstr
@@ -257,7 +257,7 @@ fn String? to_full_case_str(
 {
 	DString dstr;
 
-	to_full_case_strd(case_t, iter, &dstr)!;
+	to_full_case_dstr(case_t, iter, &dstr)!;
 	return dstr.copy_str(allocator);
 }
 
@@ -402,6 +402,7 @@ fn UnicodeCaseMapping get_case_mapping(Char32 codepoint) @local @nodiscard
 module unicode::cases @feat(TESTING);
 
 import unicode::utf8;
+import unicode::encoding;
 
 fn void test_check_case_str() @test
 {
@@ -418,14 +419,141 @@ fn void test_check_case_str() @test
 	test::@check(!check_full(UPPER, "STRA\u00DFE"));
 }
 
-fn bool check(UnicodeCase case_t, String str) @local
+fn void test_check_case() @test
+{
+	test::@check(check_case(UPPER, 'A'));
+	test::@check(!check_case(LOWER, 'A'));
+	test::@check(!check_case(TITLE, 'A'));
+
+	test::@check(check_case(LOWER, 'z'));
+	test::@check(!check_case(UPPER, 'z'));
+	test::@check(!check_case(TITLE, 'z'));
+
+	// Titlecase Dz with caron (U+01C5)
+	test::@check(check_case(TITLE, 0x01C5));
+	test::@check(!check_case(UPPER, 0x01C5));
+	test::@check(!check_case(LOWER, 0x01C5));
+
+	// Non-letter / caseless codepoints
+	test::@check(!check_case(UPPER, '0'));
+	test::@check(!check_case(LOWER, '0'));
+	test::@check(!check_case(TITLE, '0'));
+	test::@check(!check_case(UPPER, ' '));
+	test::@check(!check_case(LOWER, ' '));
+	test::@check(!check_case(TITLE, ' '));
+}
+
+fn void test_to_case() @test
+{
+	test::eq(to_case(UPPER, 'a'), (Char32)'A');
+	test::eq(to_case(LOWER, 'A'), (Char32)'a');
+	test::eq(to_case(TITLE, 'a'), (Char32)'A');
+
+	// Titlecase ligature Ǆ (U+01C4) -> ǅ (U+01C5), ǆ (U+01C6) -> ǅ (U+01C5)
+	test::eq(to_case(TITLE, 0x01C4), (Char32)0x01C5);
+	test::eq(to_case(TITLE, 0x01C6), (Char32)0x01C5);
+	test::eq(to_case(UPPER, 0x01C6), (Char32)0x01C4);
+	test::eq(to_case(LOWER, 0x01C4), (Char32)0x01C6);
+
+	// Unchanged codepoints return themselves
+	test::eq(to_case(UPPER, '5'), (Char32)'5');
+	test::eq(to_case(LOWER, '5'), (Char32)'5');
+	test::eq(to_case(TITLE, '5'), (Char32)'5');
+	test::eq(to_case(UPPER, 0x4E00), (Char32)0x4E00);
+}
+
+fn void test_is_cased() @test
+{
+	test::@check(is_cased('A'));
+	test::@check(is_cased('a'));
+	test::@check(is_cased(0x00DF)); // Sharp s
+	test::@check(is_cased(0x01C5)); // Titlecase Dz
+	test::@check(!is_cased('0'));
+	test::@check(!is_cased(' '));
+	test::@check(!is_cased(0x4E00)); // CJK ideograph
+}
+
+fn void test_to_full_case() @test
+{
+	Char32[MAX_MAP_LEN] buf;
+
+	test::@error(to_special_case(UPPER, 'a'), NO_SPECIAL_CASE);
+	Char32[] upper_a = to_full_case(UPPER, 'a', buf[..]);
+	test::eq(upper_a, (Char32[]){ 'A' });
+
+	// German sharp s (U+00DF) is "SS"
+	Char32[] full_eszett = to_full_case(UPPER, 0x00DF, buf[..]);
+	test::eq(full_eszett, (Char32[]){ 'S', 'S' });
+}
+
+fn void test_case_next_codepoint_final_sigma() @test => @pool()
+{
+	Char32[MAX_MAP_LEN] buf;
+
+	Utf8Iterator iter_end;
+	iter_end.init("A\u03A3");
+	Char32[] cp0 = case_next_codepoint(LOWER, &iter_end, buf[..])!!;
+	test::eq(cp0, (Char32[]){ 'a' });
+	Char32[] cp1 = case_next_codepoint(LOWER, &iter_end, buf[..])!!;
+	test::eq(cp1, (Char32[]){ 0x03C2 });
+	test::@error(
+		case_next_codepoint(LOWER, &iter_end, buf[..]),
+		NO_MORE_ELEMENT
+	);
+
+	Utf8Iterator iter_punct;
+	iter_punct.init("A\u03A3.");
+	(void)case_next_codepoint(LOWER, &iter_punct, buf[..])!!;
+	test::eq(
+		case_next_codepoint(LOWER, &iter_punct, buf[..])!!,
+		(Char32[]){ 0x03C2 }
+	);
+	test::eq(
+		case_next_codepoint(LOWER, &iter_punct, buf[..])!!,
+		(Char32[]){ '.' }
+	);
+
+	Utf8Iterator iter_mid;
+	iter_mid.init("A\u03A3B");
+	(void)case_next_codepoint(LOWER, &iter_mid, buf[..])!!;
+	test::eq(
+		case_next_codepoint(LOWER, &iter_mid, buf[..])!!,
+		(Char32[]){ 0x03C3 }
+	);
+	test::eq(
+		case_next_codepoint(LOWER, &iter_mid, buf[..])!!,
+		(Char32[]){ 'b' }
+	);
+}
+
+fn void test_to_full_case_str_and_strd() @test => @pool()
+{
+	Utf8Iterator iter;
+	iter.init("Straße");
+	String upper = to_full_case_str(tmem, UPPER, &iter)!!;
+	test::eq(upper, "STRASSE");
+
+	Utf8Iterator iter_sigma;
+	iter_sigma.init("ΛΟΓΟΣ");
+	DString dstr;
+	dstr.init(tmem);
+	to_full_case_dstr(LOWER, &iter_sigma, &dstr)!!;
+	test::eq(dstr.str_view(), "λογο\u03C2");
+
+	Utf8Iterator iter_final;
+	iter_final.init("ΛΟΓΟ\u03A3");
+	String lower_final = to_full_case_str(tmem, LOWER, &iter_final)!!;
+	test::eq(lower_final, "λογο\u03C2");
+}
+
+macro bool check(UnicodeCase case_t, String str) @local
 {
 	Utf8Iterator iter;
 	iter.init(str);
 	return check_case_str(case_t, &iter)!!;
 }
 
-fn bool check_full(UnicodeCase case_t, String str) @local
+macro bool check_full(UnicodeCase case_t, String str) @local
 {
 	Utf8Iterator iter;
 	iter.init(str);

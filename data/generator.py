@@ -212,6 +212,7 @@ if __name__ == "__main__":
     )
 
     special_casing_table = []
+    max_case_map_len = 0
 
     def handle_codepoint_list(_, _cp, f) -> list[int]:
         if f == "":
@@ -287,6 +288,7 @@ if __name__ == "__main__":
                 "title": len(title),
             }
         )
+        max_case_map_len = max(len(upper), len(lower), len(title))
         special_casing_table.extend(upper + lower + title)
 
     uniq_records: list[dict[str, Any]] = []
@@ -347,6 +349,7 @@ if __name__ == "__main__":
     print()
     print("const ushort NONE_PROP = ushort::max;")
     print(f"const ushort BLOCK_SIZE = {BLOCK_SIZE};")
+    print(f"const char MAX_CASE_MAP_LEN = {max_case_map_len};")
     print("// c3fmt off")
     print()
 

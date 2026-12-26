@@ -3,8 +3,9 @@ module unicode::data @private;
 
 import unicode @public;
 
-const ushort NONE_PROP  = ushort::max;
-const ushort BLOCK_SIZE = 128;
+const ushort NONE_PROP      = ushort::max;
+const ushort BLOCK_SIZE     = 128;
+const char MAX_CASE_MAP_LEN = 3;
 // c3fmt off
 
 const ushort[] STAGE1 = {
