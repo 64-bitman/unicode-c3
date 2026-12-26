@@ -7,12 +7,9 @@ interface UnicodeIterator
 	fn Char32? next();
 	fn Char32? peek();
 
-	<* This does not check if the position/index is valid *>
-	fn Char32? peek_at(sz pos);
-
 	<*
 	 Seek to the given position in the slice. Return the actual position seeked
-	 to. This should not validate if the position is within the slice.
+	 to. This does not validate if the position is valid.
 
 	 @require pos >= 0
 	*>
@@ -89,23 +86,6 @@ fn Char32? UnicodeCodepointIterator.peek(&self) @dynamic
 
 	self.offset = prev_off;
 	return cp;
-}
-
-<*
- @param [&inout] iter
-*>
-macro Char32? peek_at_impl(UnicodeIterator iter, pos) @private
-{
-	sz prev = iter.current_offset();
-	iter.seek(pos)!;
-	Char32 cp = iter.peek()!;
-	iter.seek(prev)!;
-	return cp;
-}
-
-fn Char32? UnicodeCodepointIterator.peek_at(&self, sz pos) @dynamic
-{
-	return peek_at_impl(self, pos);
 }
 
 <*

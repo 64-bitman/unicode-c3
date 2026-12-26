@@ -126,11 +126,6 @@ fn Char32? Utf8Iterator.peek(&self) @dynamic
 	return cp;
 }
 
-fn Char32? Utf8Iterator.peek_at(&self, sz pos) @dynamic
-{
-	return encoding::peek_at_impl(self, pos);
-}
-
 <*
  @require pos <= self.str.len
  @return? find_valid_offset!
@@ -328,8 +323,6 @@ fn void test_iterator() @test
 
 	iter.seek(0)!!;
 	test::eq(iter.peek()!!, (Char32)0x1023);
-
-	test::eq(iter.peek_at(5)!!, (Char32)0x4032);
 }
 
 fn void test_prev_invalid() @test
