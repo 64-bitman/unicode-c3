@@ -145,7 +145,7 @@ fn Char32[]? to_special_case(UnicodeCase case_t, Char32 codepoint) @nodiscard
 
 <*
  Return the full case mapping of the codepoint. If there is no case mapping for
- the codepoint at all, an empty slice is returned.
+ the codepoint at all, a slice containing the codepoint itself is returned.
 
  @require ptr.len >= MAX_MAP_LEN
  @return "Note that returned slice will not always be from 'ptr'"
@@ -160,8 +160,6 @@ fn Char32[] to_full_case(
 
 	Char32 cp = to_case(case_t, codepoint);
 
-	if (cp == codepoint) return {};
-
 	ptr[0] = cp;
 	return ptr[:1];
 }
@@ -169,7 +167,7 @@ fn Char32[] to_full_case(
 <*
  Wrapper over UnicodeIterator.next(), that automatically maps the codepoint to
  the given case. This will handle context dependent behaviour such as final
- sigma. Same behaviour as to_full_case().
+ sigma.
 
  @param [&inout] iter
  @require ptr.len >= MAX_MAP_LEN
@@ -257,7 +255,7 @@ fn String? to_full_case_str(
 	UnicodeIterator iter
 ) @nodiscard
 {
-	DString dstr = dstr.init(tmem);
+	DString dstr;
 
 	to_full_case_strd(case_t, iter, &dstr)!;
 	return dstr.copy_str(allocator);
