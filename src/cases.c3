@@ -19,7 +19,7 @@ enum UnicodeCase
 	TITLE
 }
 
-const char MAX_FULL_MAP_LEN @local = 3;
+const char MAX_MAP_LEN = 3;
 
 struct UnicodeCaseMapping @private
 {
@@ -147,7 +147,7 @@ fn Char32[]? to_special_case(UnicodeCase case_t, Char32 codepoint) @nodiscard
  Return the full case mapping of the codepoint. If there is no case mapping for
  the codepoint at all, an empty slice is returned.
 
- @require ptr.len >= MAX_FULL_MAP_LEN
+ @require ptr.len >= MAX_MAP_LEN
  @return "Note that returned slice will not always be from 'ptr'"
 *>
 fn Char32[] to_full_case(
@@ -171,7 +171,8 @@ fn Char32[] to_full_case(
  the given case. This will handle context dependent behaviour such as final
  sigma. Same behaviour as to_full_case().
 
- @require ptr.len >= MAX_FULL_MAP_LEN
+ @param [&inout] iter
+ @require ptr.len >= MAX_MAP_LEN
  @return "Note that returned slice will not always be from 'ptr'"
  @return? UnicodeIterator.next!, UnicodeIterator.peek!
 *>
@@ -201,10 +202,12 @@ fn Char32[]? case_next_codepoint(
 			iter.set_dir(orig_dir);
 		}
 
-		Char32? next_cp = iter.peek();
+		Char32 next_cp;
 
-		if (catch err = next_cp) if (err != NO_MORE_ELEMENT) return err~;
-		next_uncased = !is_cased(next_cp!!);
+		if (!@try_catch(next_cp, iter.peek(), NO_MORE_ELEMENT)!)
+		{
+			next_uncased = !is_cased(next_cp);
+		}
 
 		if (prev_cased && next_uncased)
 		{
@@ -217,9 +220,54 @@ fn Char32[]? case_next_codepoint(
 }
 
 <*
+ Append the string to the DString, using UTF-8 encoding.
+
+ @param [&inout] iter
+ @param [&inout] dstr
+ @return? case_next_codepoint!
+*>
+fn void? to_full_case_strd(
+	UnicodeCase case_t,
+	UnicodeIterator iter,
+	DString* dstr
+) @maydiscard
+{
+	Char32[MAX_MAP_LEN] buf;
+	Char32[] seq;
+
+	while (!@try_catch(
+		seq,
+		case_next_codepoint(case_t, iter, buf[..]),
+		NO_MORE_ELEMENT
+	)!)
+	{
+		dstr.append_utf32(seq);
+	}
+}
+
+<*
+ Convert the string to the given case in a newly allocated string. This will
+ implicitly use the temp allocator.
+
+ @param [&inout] allocator
+*>
+fn String? to_full_case_str(
+	Allocator allocator,
+	UnicodeCase case_t,
+	UnicodeIterator iter
+) @nodiscard
+{
+	DString dstr = dstr.init(tmem);
+
+	to_full_case_strd(case_t, iter, &dstr)!;
+	return dstr.copy_str(allocator);
+}
+
+<*
  Check that every codepoint is unchanged by the case mapping. This is a simple
  check.
 
+ @param [&inout] iter
  @return? check_text!
 *>
 fn bool? check_case_str(UnicodeCase case_t, UnicodeIterator iter) @nodiscard
@@ -230,6 +278,7 @@ fn bool? check_case_str(UnicodeCase case_t, UnicodeIterator iter) @nodiscard
 <*
  Same as check_case_str(), but using the full case mappings.
 
+ @param [&inout] iter
  @return? check_text!
 *>
 fn bool? check_case_str_full(
@@ -241,6 +290,7 @@ fn bool? check_case_str_full(
 }
 
 <*
+ @param [&inout] iter
  @return? check_run!, UnicodeWordIterator.next!
 *>
 macro bool? check_text(
@@ -282,6 +332,7 @@ macro bool? check_text(
 <*
  Check codepoints until the offset "end", or the end of the text.
 
+ @param [&inout] iter
  @param [&inout] cased : "Set if a cased codepoint is found"
  @return? UnicodeIterator.next!
 *>

@@ -153,6 +153,9 @@ struct UnicodeSegmentCursor
 	sz ri_count;
 }
 
+<*
+ @param [&inout] iter
+*>
 fn void UnicodeSegmentCursor.init(&self, UnicodeIterator iter)
 {
 	self.iter = iter;
