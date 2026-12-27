@@ -147,6 +147,79 @@ class DataFile:
                     yield (cp, res)
 
 
+def build_stages(
+    records: dict[int, dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[int], list[list[int]]]:
+    """
+    Deduplicate `records` and build the two stage lookup tables for them.
+    Returns (unique records, stage1, stage2)
+    """
+    uniq_records: list[dict[str, Any]] = []
+    # Maps record (as JSON) to index in "uniq_records"
+    record_index: dict[str, int] = {}
+    # Maps codepoint to index in "uniq_records"
+    rmap: dict[int, int] = {}
+
+    for cp, r in records.items():
+        # Convert to JSON so its hashable
+        key = json.dumps(r, sort_keys=True)
+        idx = record_index.get(key)
+
+        if idx is None:
+            idx = len(uniq_records)
+            record_index[key] = idx
+            uniq_records.append(r)
+
+        rmap[cp] = idx
+
+    assert len(uniq_records) < USHORT_MAX
+
+    stage1: list[int] = []
+    stage2: list[list[int]] = []
+
+    assert N_CODEPOINTS % BLOCK_SIZE == 0
+
+    for b_idx in range(N_CODEPOINTS // BLOCK_SIZE):
+        start = b_idx * BLOCK_SIZE
+        block = [
+            rmap.get(cp, USHORT_MAX) for cp in range(start, start + BLOCK_SIZE)
+        ]
+
+        # Check if block has not been seen before
+        if block not in stage2:
+            idx = len(stage2)
+            assert idx < UINT_MAX
+            stage2.append(block)
+        else:
+            idx = stage2.index(block)
+
+        stage1.append(idx)
+
+    return uniq_records, stage1, stage2
+
+
+def print_stages(
+    prefix: str, stage1: list[int], stage2: list[list[int]], attr: str = ""
+):
+    print(f"const ushort[] {prefix}STAGE1{attr} = {{")
+    for b_idx in stage1:
+        # Pre-multiply so we don't have to do it at runtime
+        assert b_idx * BLOCK_SIZE <= USHORT_MAX
+        print(f"\t{b_idx * BLOCK_SIZE},")
+    print("};")
+    print()
+
+    print(f"const ushort[] {prefix}STAGE2{attr} = {{")
+    for b in stage2:
+        for i in b:
+            if i == USHORT_MAX:
+                print("\tNONE_PROP,")
+            else:
+                print(f"\t{i},")
+    print("};")
+    print()
+
+
 if __name__ == "__main__":
 
     def get_delta(_, cp, f):
@@ -201,7 +274,7 @@ if __name__ == "__main__":
         Path("data/ucd/DerivedCoreProperties.txt"),
         {
             "Property": (1, (lambda _d, _cp, f: None if f == "InCB" else f)),
-            "Indic_Conjuct_Break": (
+            "Indic_Conjunct_Break": (
                 2,
                 (lambda _d, _cp, f: None if f is None else str(f)),
             ),
@@ -234,6 +307,11 @@ if __name__ == "__main__":
     records: dict[int, dict[str, Any]] = {}
 
     decompose_table: list[int] = []
+    # Maps codepoint to its normalization data (kept separate from "records")
+    decompositions: dict[int, dict[str, Any]] = {}
+    no_decomposition = {"type": None, "index": 0, "len": 0, "ccc": 0}
+
+    max_decompose_len = 0 # In codepoints
 
     for cp, fields in unicode_data.read():
         casing = records.setdefault(cp, {}).setdefault("CASING", {})
@@ -246,18 +324,24 @@ if __name__ == "__main__":
         decompose: tuple[str, list[int]] = fields.pop(
             "Decomposition_Type/Mapping"
         )
-        decomp = records.setdefault(cp, {}).setdefault("DECOMPOSE", {})
+
+        max_decompose_len = max(max_decompose_len, len(decompose[1]))
 
         # Convert the codepoint into UTF-16-LE (this saves space)
         ushorts: list[int] = []
 
-        for cp in decompose[1]:
-            raw = chr(cp).encode("utf-16-le")
-            ushorts.extend(struct.unpack(f">{len(raw) // 2}H", raw))
+        for mapped in decompose[1]:
+            raw = chr(mapped).encode("utf-16-le")
+            ushorts.extend(struct.unpack(f"<{len(raw) // 2}H", raw))
 
-        decomp["index"] = len(decompose_table)
-        decomp["len"] = len(ushorts)
-        decomp["type"] = decompose[0]
+        decompositions[cp] = {
+            "type": decompose[0],
+            # Only meaningful if there is a sequence. Using 0 otherwise lets
+            # identical records be deduplicated
+            "index": len(decompose_table) if ushorts else 0,
+            "len": len(ushorts),
+            "ccc": fields.pop("Canonical_Combining_Class"),
+        }
         decompose_table.extend(ushorts)
 
     for cp, fields in chain(
@@ -271,13 +355,13 @@ if __name__ == "__main__":
 
     # Codepoints can have several core properties at once
     for cp, fields in derived_core_properties.read():
-        assert "Indic_Conjuct_Break" not in records.setdefault(
+        assert "Indic_Conjunct_Break" not in records.setdefault(
             cp, {}
         ).setdefault("PROPS", {})
 
         records.setdefault(cp, {}).setdefault("PROPS", {})[
             "Indic_Conjunct_Break"
-        ] = fields["Indic_Conjuct_Break"]
+        ] = fields["Indic_Conjunct_Break"]
 
         if fields["Property"] is not None:
             records[cp]["PROPS"].setdefault("Properties", []).append(
@@ -308,59 +392,18 @@ if __name__ == "__main__":
                 "title": len(title),
             }
         )
-        max_case_map_len = max(max_case_map_len, len(upper), len(lower), len(title))
+        max_case_map_len = max(
+            max_case_map_len, len(upper), len(lower), len(title)
+        )
         special_casing_table.extend(upper + lower + title)
 
-    uniq_records: list[dict[str, Any]] = []
-    # Maps record (as JSON) to index in "uniq_records"
-    record_index: dict[str, int] = {}
-    # Maps codepoint to index in "uniq_records"
-    rmap: dict[int, int] = {}
+    uniq_records, stage1, stage2 = build_stages(records)
 
-    for cp, r in records.items():
-        # Convert to JSON so its hashable
-        key = json.dumps(r, sort_keys=True)
-        idx = record_index.get(key)
-
-        if idx is None:
-            idx = len(uniq_records)
-            record_index[key] = idx
-            uniq_records.append(r)
-
-        rmap[cp] = idx
-
-    stage1: list[int] = []
-    stage2: list[list[int]] = []
-
-    assert N_CODEPOINTS % BLOCK_SIZE == 0
-
-    for b_idx in range(N_CODEPOINTS // BLOCK_SIZE):
-        block: list[int] = []
-
-        for i in range(BLOCK_SIZE):
-            cp = b_idx * BLOCK_SIZE + i
-
-            assert cp < N_CODEPOINTS
-
-            if cp in rmap:
-                assert rmap[cp] < USHORT_MAX
-                block.append(rmap[cp])
-            else:
-                block.append(USHORT_MAX)
-
-        assert len(block) == BLOCK_SIZE
-
-        idx: int
-
-        # Check if block has not been seen before
-        if block not in stage2:
-            idx = len(stage2)
-            assert idx < UINT_MAX
-            stage2.append(block)
-        else:
-            idx = stage2.index(block)
-
-        stage1.append(idx)
+    # Cover the same codepoints as the main tables, so that a lookup is
+    # unavailable for exactly the same codepoints in both
+    uniq_norms, norm_stage1, norm_stage2 = build_stages(
+        {cp: decompositions.get(cp, no_decomposition) for cp in records}
+    )
 
     print("<* AUTO GENERATED, DO NOT EDIT! *>")
     print("module unicode::data @private;")
@@ -370,26 +413,17 @@ if __name__ == "__main__":
     print("const ushort NONE_PROP = ushort::max;")
     print(f"const ushort BLOCK_SIZE = {BLOCK_SIZE};")
     print(f"const char MAX_CASE_MAP_LEN = {max_case_map_len};")
+    print(f"const char MAX_DECOMPOSE_LEN = {max_decompose_len};")
     print("// c3fmt off")
     print()
 
-    print("const ushort[] STAGE1 = {")
-    for b_idx in stage1:
-        # Pre-multiply so we don't have to do it at runtime
-        assert b_idx * BLOCK_SIZE <= USHORT_MAX
-        print(f"\t{b_idx * BLOCK_SIZE},")
-    print("};")
-    print()
-
-    print("const ushort[] STAGE2 = {")
-    for b in stage2:
-        for i in b:
-            if i == USHORT_MAX:
-                print("\tNONE_PROP,")
-            else:
-                print(f"\t{i},")
-    print("};")
-    print()
+    print_stages("", stage1, stage2)
+    print_stages(
+        "NORM_",
+        norm_stage1,
+        norm_stage2,
+        " @feat(!NO_UNICODE_NORMALIZATION)",
+    )
 
     print(
         "const UnicodeBoundClass[] BOUND_CLASSES @feat(!NO_UNICODE_TEXT_SEGMENTATION) = {"
@@ -495,11 +529,29 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const ushort[] DECOMPOSE_TABLE @feat(!NO_UNICODE_NORMALIZATION) = {"
+        "const Char16[] DECOMPOSE_TABLE @feat(!NO_UNICODE_NORMALIZATION) = {"
     )
     for ushort in decompose_table:
         assert ushort <= USHORT_MAX
         print(f"\t{ushort},")
+
+    print("};")
+    print()
+
+    print(
+        "const UnicodeNormalization[] NORM_MAPPINGS @feat(!NO_UNICODE_NORMALIZATION) = {"
+    )
+    for r in uniq_norms:
+        t: str = r["type"] or "NONE"
+
+        val = "\t{\n"
+        val += f"\t\t.ccc = {r['ccc']},\n"
+        val += f"\t\t.tag = {t.upper()},\n"
+        val += f"\t\t.index = {r['index']},\n"
+        val += f"\t\t.len = {r['len']},\n"
+        val += "\t},"
+
+        print(val)
 
     print("};")
     print()
@@ -513,8 +565,13 @@ if __name__ == "__main__":
         "	$assert((BLOCK_SIZE > 0) && ((BLOCK_SIZE & (BLOCK_SIZE - 1)) == 0));"
     )
     print()
-    print("	ushort s1 = STAGE1[codepoint / BLOCK_SIZE];")
-    print("	ushort s2 = STAGE2[s1 + codepoint % BLOCK_SIZE];")
+    print('	$if $table_name == "NORM_MAPPINGS":')
+    print("		ushort s1 = NORM_STAGE1[codepoint / BLOCK_SIZE];")
+    print("		ushort s2 = NORM_STAGE2[s1 + codepoint % BLOCK_SIZE];")
+    print("	$else")
+    print("		ushort s1 = STAGE1[codepoint / BLOCK_SIZE];")
+    print("		ushort s2 = STAGE2[s1 + codepoint % BLOCK_SIZE];")
+    print("	$endif")
     print()
     print(
         "	if (@unlikely(s2 == NONE_PROP)) return unicode::UNAVAILABLE_PROPERTY~;"
