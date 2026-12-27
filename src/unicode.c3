@@ -8,11 +8,13 @@ const Char32 MAX_CODEPOINT = 0x10FFFF;
 
 constset UnicodeCodepoint : inline Char32
 {
+
 	CR               = 0xD,    // Carriage return
 	LF               = 0xA,    // Line feed
 	ZWJ              = 0x200D, // Zero width joiner
 	ZWNJ             = 0x200C, // Zero width non joiner
-	REPLACEMENT_CHAR = 0xFFFD
+	CGJ              = 0x34F,  // Combining grapheme joiner
+	REPLACEMENT_CHAR = 0xFFFD  // Replacement character
 }
 
 <*
