@@ -38,8 +38,23 @@ enum UnicodeDecomposeTag : char
 const char MAX_DECOMPOSE_LEN = data::MAX_DECOMPOSE_LEN;
 
 <*
+ Hangul syllables are decomposed using arithmetic (Unicode section 3.12)
+*>
+const Char32 S_BASE @local  = 0xAC00;
+const Char32 L_BASE @local  = 0x1100;
+const Char32 V_BASE @local  = 0x1161;
+const Char32 T_BASE @local  = 0x11A7;
+const Char32 L_COUNT @local = 19;
+const Char32 V_COUNT @local = 21;
+const Char32 T_COUNT @local = 28; // Including "no trailing consonant"
+const Char32 S_COUNT @local = L_COUNT * V_COUNT * T_COUNT;
+
+<*
  Return the raw UTF-16-LE decomposition sequence for the codepoint. If there is
  no decomposition mapping for the codepoint, an empty slice is returned.
+
+ This only looks up the table, so it is also empty for Hangul syllables. Use
+ decompose() for those.
 
  @require unicode::codepoint_is_valid(codepoint)
 *>
@@ -67,6 +82,26 @@ fn Char16[] decompose_raw(Char32 codepoint)
 *>
 fn Char32[] decompose(Char32 codepoint, Char32[] ptr)
 {
+	if (codepoint >= S_BASE && codepoint < S_BASE + S_COUNT)
+	{
+		Char32 i        = codepoint - S_BASE;
+		Char32 trailing = i % T_COUNT;
+
+		if (trailing != 0)
+		{
+			// LVT -> LV + T
+			ptr[0] = codepoint - trailing;
+			ptr[1] = T_BASE + trailing;
+		}
+		else
+		{
+			// LV -> L + V
+			ptr[0] = L_BASE + i / (V_COUNT * T_COUNT);
+			ptr[1] = V_BASE + i % (V_COUNT * T_COUNT) / T_COUNT;
+		}
+		return ptr[:2];
+	}
+
 	// Should always be valid UTF-16
 	return utf16::decode_slice(decompose_raw(codepoint), LE, ptr)!!;
 }
@@ -157,6 +192,22 @@ fn void test_decompose_unmapped() @test
 	{
 		test::eq(decompose_raw(cp), (Char16[]){});
 	}
+}
+
+fn void test_decompose_hangul() @test
+{
+	Char32[MAX_DECOMPOSE_LEN] buf;
+
+	// First and last syllable, with and without a trailing consonant
+	test::eq(decompose(0xAC00, buf[..]), (Char32[]){ 0x1100, 0x1161 });
+	test::eq(decompose(0xAC01, buf[..]), (Char32[]){ 0xAC00, 0x11A8 });
+	test::eq(decompose(0xD7A3, buf[..]), (Char32[]){ 0xD788, 0x11C2 });
+
+	// Just outside the syllable block
+	test::eq(decompose(0xABFF, buf[..]), (Char32[]){});
+	test::eq(decompose(0xD7A4, buf[..]), (Char32[]){});
+
+	test::eq(get_tag(0xAC00), UnicodeDecomposeTag.NONE);
 }
 
 fn void test_get_tag_mapped() @test
