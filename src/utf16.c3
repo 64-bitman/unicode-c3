@@ -23,7 +23,7 @@ struct Utf16Iterator (UnicodeIterator)
 fn void Utf16Iterator.init(
 	&self,
 	Char16[] str,
-	Utf16Endianness endian = NATIVE,
+	Utf16Endianness endian,
 	UnicodeInvalidStrategy type = ERROR
 )
 {
