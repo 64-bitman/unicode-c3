@@ -318,6 +318,9 @@ if __name__ == "__main__":
 
     max_decompose_len = 0  # In codepoints
 
+    # Maps composite to the two codepoints it canonically decomposes into
+    canonical_pairs: dict[int, list[int]] = {}
+
     for cp, fields in unicode_data.read():
         casing = records.setdefault(cp, {}).setdefault("CASING", {})
 
@@ -326,11 +329,15 @@ if __name__ == "__main__":
         casing["simple_title"] = fields.pop("Simple_Titlecase_Mapping", 0)
         records.setdefault(cp, {})["UnicodeData.txt"] = fields
 
-        decompose: tuple[str, list[int]] = fields.pop(
+        decompose: tuple[str | None, list[int]] = fields.pop(
             "Decomposition_Type/Mapping"
         )
 
         max_decompose_len = max(max_decompose_len, len(decompose[1]))
+
+        # Only canonical (untagged) pairs can be composed again
+        if decompose[0] is None and len(decompose[1]) == 2:
+            canonical_pairs[cp] = decompose[1]
 
         # Convert the codepoint into UTF-16-LE (this saves space)
         ushorts: list[int] = []
@@ -348,6 +355,49 @@ if __name__ == "__main__":
             "ccc": fields.pop("Canonical_Combining_Class"),
         }
         decompose_table.extend(ushorts)
+
+    for cp, fields in derived_normalization_props.read():
+        prop: str | None = fields["Property"]
+        val: str | None = fields["Value"]
+
+        if prop is None:
+            continue
+
+        info = normalizations.setdefault(cp, {})
+
+        if prop == "Full_Composition_Exclusion":
+            info["exclusion"] = True
+            continue
+
+        if prop.endswith("_QC"):
+            info[prop] = val
+            continue
+
+    # Invert the canonical pairs: rows[first][second] = composite
+    rows: dict[int, dict[int, int]] = {}
+
+    for composite, (first, second) in canonical_pairs.items():
+        if normalizations[composite].get("exclusion"):
+            continue
+
+        rows.setdefault(first, {})[second] = composite
+
+    # Flatten the rows into CSR form. Each first codepoint stores where its row
+    # starts and how long it is
+    comb_second: list[int] = []
+    comb_combined: list[int] = []
+
+    for first, row in sorted(rows.items()):
+        normalizations[first]["comb_index"] = len(comb_second)
+        normalizations[first]["comb_len"] = len(row)
+
+        for second, composite in sorted(row.items()):
+            normalizations[second]["comb_is_second"] = True
+            comb_second.append(second)
+            comb_combined.append(composite)
+
+    assert len(comb_second) <= USHORT_MAX
+
 
     for cp, fields in chain(
         grapheme_break_property.read(),
@@ -423,9 +473,6 @@ if __name__ == "__main__":
             max_case_map_len, len(upper), len(lower), len(title)
         )
         special_casing_table.extend(upper + lower + title)
-
-    for cp, fields in derived_normalization_props.read():
-        pass
 
     uniq_records, stage1, stage2 = build_stages(records)
 
@@ -572,18 +619,53 @@ if __name__ == "__main__":
         "const UnicodeDecomposeProperty[] DECOMPOSE_PROPS @feat(!NO_UNICODE_NORMALIZATION) = {"
     )
     for r in uniq_norms:
-        t: str = r["type"] or "NONE"
+        t: str = r.get("type") or "NONE"
 
         val = "\t{\n"
         val += f"\t\t.tag = {t.upper()},\n"
-        val += f"\t\t.index = {r['index']},\n"
-        val += f"\t\t.len = {r['len']},\n"
+        val += f"\t\t.index = {r.get('index') or 0},\n"
+        val += f"\t\t.len = {r.get('len') or 0},\n"
         val += "\t},"
 
         print(val)
 
     print("};")
     print()
+
+    print(
+        "const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(!NO_UNICODE_NORMALIZATION) = {"
+    )
+    for r in uniq_norms:
+        index: int = r.get("comb_index", 0)
+        length: int = r.get("comb_len", 0)
+        # Must fit in the bitstruct fields (10 and 5 bits)
+        assert index < (1 << 10) and length < (1 << 5)
+
+        val = "\t{\n"
+        val += f"\t\t.ccc = (UnicodeCCC){r.get('ccc') or 0},\n"
+        val += f"\t\t.index = {index},\n"
+        val += f"\t\t.len = {length},\n"
+        if r.get("comb_is_second"):
+            val += "\t\t.is_second = true,\n"
+        if r.get("exclusion"):
+            val += "\t\t.exclusion = true,\n"
+        val += "\t},"
+
+        print(val)
+
+    print("};")
+    print()
+
+    for name, table in (
+        ("COMB_SECOND", comb_second),
+        ("COMB_COMBINED", comb_combined),
+    ):
+        print(f"const Char32[*] {name} @feat(!NO_UNICODE_NORMALIZATION) = {{")
+        for c in table:
+            print(f"\t{c},")
+
+        print("};")
+        print()
 
     print("<*")
     print(" @require unicode::codepoint_is_valid(codepoint)")
@@ -594,7 +676,9 @@ if __name__ == "__main__":
         "	$assert((BLOCK_SIZE > 0) && ((BLOCK_SIZE & (BLOCK_SIZE - 1)) == 0));"
     )
     print()
-    print('	$if $table_name == "DECOMPOSE_PROPS":')
+    print(
+        '	$if $table_name == "DECOMPOSE_PROPS" || $table_name == "COMPOSE_PROPS":'
+    )
     print("		ushort s1 = NORM_STAGE1[codepoint / BLOCK_SIZE];")
     print("		ushort s2 = NORM_STAGE2[s1 + codepoint % BLOCK_SIZE];")
     print("	$else")

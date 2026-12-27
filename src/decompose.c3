@@ -47,7 +47,7 @@ const Char32 V_BASE @private  = 0x1161;
 const Char32 T_BASE @private  = 0x11A7;
 const Char32 L_COUNT @private = 19;
 const Char32 V_COUNT @private = 21;
-const Char32 T_COUNT @private = 28; // Including "no trailing consonant"
+const Char32 T_COUNT @private = 28;
 const Char32 S_COUNT @private = L_COUNT * V_COUNT * T_COUNT;
 
 <*
