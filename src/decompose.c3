@@ -5,7 +5,14 @@ import unicode::utf16;
 import unicode::normalize @public;
 import unicode::data @public;
 
-const char MAX_DECOMPOSE_LEN = data::MAX_DECOMPOSE_LEN;
+bitstruct UnicodeDecomposeProperty : uint @private
+{
+	UnicodeDecomposeTag tag : 0..4;
+	// Index and length into decomposition table
+	ushort index : 5..20;
+	ushort len : 21..31;
+}
+
 
 enum UnicodeDecomposeTag : char
 {
@@ -28,6 +35,8 @@ enum UnicodeDecomposeTag : char
 	COMPAT
 }
 
+const char MAX_DECOMPOSE_LEN = data::MAX_DECOMPOSE_LEN;
+
 <*
  Return the raw UTF-16-LE decomposition sequence for the codepoint. If there is
  no decomposition mapping for the codepoint, an empty slice is returned.
@@ -36,10 +45,15 @@ enum UnicodeDecomposeTag : char
 *>
 fn Char16[] decompose_raw(Char32 codepoint)
 {
-	if (try norm = data::@get_value("NORM_MAPPINGS", codepoint))
+	if (try decomp = data::@get_value("DECOMPOSE_PROPS", codepoint))
 	{
-		assert((sz)norm.index + norm.len <= data::DECOMPOSE_TABLE.len);
-		return data::DECOMPOSE_TABLE[norm.index:norm.len];
+		if (decomp.len == 0)
+		{
+			assert(decomp.index == 0);
+			return {};
+		}
+		assert((sz)decomp.index + decomp.len <= data::DECOMPOSE_TABLE.len);
+		return data::DECOMPOSE_TABLE[decomp.index:decomp.len];
 	}
 	return {};
 }
@@ -65,7 +79,7 @@ fn Char32[] decompose(Char32 codepoint, Char32[] ptr)
 *>
 fn UnicodeDecomposeTag get_tag(Char32 codepoint) @nodiscard
 {
-	return data::@get_value("NORM_MAPPINGS", codepoint).tag ?? NONE;
+	return data::@get_value("DECOMPOSE_PROPS", codepoint).tag ?? NONE;
 }
 
 module unicode::decompose @feat(TESTING);
@@ -109,7 +123,7 @@ const Char32[] LONGEST @local = {
 	0x0639, 0x0644, 0x064A, 0x0647, 0x0020, 0x0648, 0x0633, 0x0644, 0x0645
 };
 
-fn void test_decompose_mapped()
+fn void test_decompose_mapped() @test
 {
 	Char32[MAX_DECOMPOSE_LEN] buf;
 

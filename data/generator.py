@@ -303,13 +303,18 @@ if __name__ == "__main__":
         },
     )
 
+    derived_normalization_props = DataFile(
+        Path("data/ucd/DerivedNormalizationProps.txt"),
+        {"Property": (1, str), "Value": (2, str)},
+    )
+
     # Maps codepoint to all of its properties aggregated over all data files
     records: dict[int, dict[str, Any]] = {}
 
     decompose_table: list[int] = []
     # Maps codepoint to its normalization data (kept separate from "records")
-    decompositions: dict[int, dict[str, Any]] = {}
-    no_decomposition = {"type": None, "index": 0, "len": 0, "ccc": 0}
+    normalizations: dict[int, dict[str, Any]] = {}
+    no_normalization = {"type": None, "index": 0, "len": 0, "ccc": 0}
 
     max_decompose_len = 0  # In codepoints
 
@@ -334,7 +339,7 @@ if __name__ == "__main__":
             raw = chr(mapped).encode("utf-16-le")
             ushorts.extend(struct.unpack(f"<{len(raw) // 2}H", raw))
 
-        decompositions[cp] = {
+        normalizations[cp] = {
             "type": decompose[0],
             # Only meaningful if there is a sequence. Using 0 otherwise lets
             # identical records be deduplicated
@@ -419,12 +424,15 @@ if __name__ == "__main__":
         )
         special_casing_table.extend(upper + lower + title)
 
+    for cp, fields in derived_normalization_props.read():
+        pass
+
     uniq_records, stage1, stage2 = build_stages(records)
 
     # Cover the same codepoints as the main tables, so that a lookup is
     # unavailable for exactly the same codepoints in both
     uniq_norms, norm_stage1, norm_stage2 = build_stages(
-        {cp: decompositions.get(cp, no_decomposition) for cp in records}
+        {cp: normalizations.get(cp, no_normalization) for cp in records}
     )
 
     print("<* AUTO GENERATED, DO NOT EDIT! *>")
@@ -432,9 +440,9 @@ if __name__ == "__main__":
     print()
     print("import unicode @public;")
     print()
-    print("const ushort NONE_PROP = ushort::max;")
-    print(f"const ushort BLOCK_SIZE = {BLOCK_SIZE};")
-    print(f"const char MAX_CASE_MAP_LEN = {max_case_map_len};")
+    print("const ushort NONE_PROP       = ushort::max;")
+    print(f"const ushort BLOCK_SIZE      = {BLOCK_SIZE};")
+    print(f"const char MAX_CASE_MAP_LEN  = {max_case_map_len};")
     print(f"const char MAX_DECOMPOSE_LEN = {max_decompose_len};")
     print("// c3fmt off")
     print()
@@ -561,13 +569,12 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const UnicodeNormalization[] NORM_MAPPINGS @feat(!NO_UNICODE_NORMALIZATION) = {"
+        "const UnicodeDecomposeProperty[] DECOMPOSE_PROPS @feat(!NO_UNICODE_NORMALIZATION) = {"
     )
     for r in uniq_norms:
         t: str = r["type"] or "NONE"
 
         val = "\t{\n"
-        val += f"\t\t.ccc = {r['ccc']},\n"
         val += f"\t\t.tag = {t.upper()},\n"
         val += f"\t\t.index = {r['index']},\n"
         val += f"\t\t.len = {r['len']},\n"
@@ -587,7 +594,7 @@ if __name__ == "__main__":
         "	$assert((BLOCK_SIZE > 0) && ((BLOCK_SIZE & (BLOCK_SIZE - 1)) == 0));"
     )
     print()
-    print('	$if $table_name == "NORM_MAPPINGS":')
+    print('	$if $table_name == "DECOMPOSE_PROPS":')
     print("		ushort s1 = NORM_STAGE1[codepoint / BLOCK_SIZE];")
     print("		ushort s2 = NORM_STAGE2[s1 + codepoint % BLOCK_SIZE];")
     print("	$else")
@@ -604,4 +611,3 @@ if __name__ == "__main__":
     print("	assert(s2 < $table.len);")
     print("	return $table[s2];")
     print("}")
-    print()
