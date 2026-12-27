@@ -58,7 +58,7 @@ const Char32 S_COUNT @private = L_COUNT * V_COUNT * T_COUNT;
 
  @require unicode::codepoint_is_valid(codepoint)
 *>
-fn Char16[] decompose_raw(Char32 codepoint)
+fn Char16[] decompose_raw(Char32 codepoint) @nodiscard
 {
 	if (try decomp = data::@get_value("DECOMPOSE_PROPS", codepoint))
 	{
@@ -80,7 +80,7 @@ fn Char16[] decompose_raw(Char32 codepoint)
  @require ptr.len >= MAX_DECOMPOSE_LEN
  @require unicode::codepoint_is_valid(codepoint)
 *>
-fn Char32[] decompose(Char32 codepoint, Char32[] ptr)
+fn Char32[] decompose(Char32 codepoint, Char32[] ptr) @nodiscard
 {
 	if (codepoint >= S_BASE && codepoint < S_BASE + S_COUNT)
 	{

@@ -177,7 +177,9 @@ fn void UnicodeSegmentCursor.reset(&self)
  @param [&inout] cursor
  @return? UnicodeIterator.peek!
 *>
-fn UnicodeTextSegment? next_segment(UnicodeSegmentCursor* cursor) @nodiscard
+fn UnicodeTextSegment? next_segment(
+	UnicodeSegmentCursor* cursor
+) @private @nodiscard
 {
 	UnicodeIterator iter = cursor.iter;
 	UnicodeDirection dir = iter.get_dir();
@@ -262,7 +264,7 @@ fn UnicodeTextSegment? read_segment(UnicodeSegmentCursor* cursor) @local
  @param [&inout] cursor
  @require cursor.iter.get_dir() == BACKWARD
 *>
-fn sz count_ri_before(UnicodeSegmentCursor* cursor)
+fn sz count_ri_before(UnicodeSegmentCursor* cursor) @private
 {
 	sz pos = cursor.iter.current_offset();
 	if (pos == cursor.ri_offset) return cursor.ri_count;
