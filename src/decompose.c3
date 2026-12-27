@@ -7,7 +7,7 @@ import unicode::data @public;
 
 const char MAX_DECOMPOSE_LEN = data::MAX_DECOMPOSE_LEN;
 
-enum UnicodeDecomposeTag
+enum UnicodeDecomposeTag : char
 {
 	NONE,
 	FONT,

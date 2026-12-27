@@ -12,7 +12,7 @@ import unicode::data @public;
 
 excuse { NO_SPECIAL_CASE }
 
-enum UnicodeCase
+enum UnicodeCase : char
 {
 	UPPER,
 	LOWER,

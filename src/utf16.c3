@@ -4,7 +4,7 @@ module unicode::utf16;
 import unicode::encoding @public;
 import std::bits;
 
-enum Utf16Endianness
+enum Utf16Endianness : char
 {
 	NATIVE,
 	LE,

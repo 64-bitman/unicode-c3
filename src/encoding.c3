@@ -22,13 +22,13 @@ interface UnicodeIterator
 	fn UnicodeDirection get_dir();
 }
 
-enum UnicodeDirection
+enum UnicodeDirection : char
 {
 	FORWARD,
 	BACKWARD
 }
 
-enum UnicodeInvalidStrategy
+enum UnicodeInvalidStrategy : char
 {
 	ERROR, // Raise a fault
 	LOSSY  // Return 0xFFFD (Replacement Character)
