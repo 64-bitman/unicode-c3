@@ -166,8 +166,6 @@ fn sz Utf16Iterator.current_offset(&self) @dynamic
 <*
  Decode the first codepoint of the UTF-16 data.
 
- @param p : "Slice to read from, must not be empty"
- @param endian : "Byte order of p"
  @param [&inout] adv : "Set to number of code units consumed"
  @require p.len > 0
  @return "Decoded codepoint"
@@ -216,7 +214,7 @@ fn Char32[]? decode_slice(Char16[] s, Utf16Endianness endian, Char32[] ptr)
 	{
 		sz adv2;
 		Char32 cp = utf16::decode(s[adv..], endian, &adv2)!;
-		assert(i < s.len);
+		assert(i < ptr.len);
 		ptr[i++] = cp;
 		adv += adv2;
 	}
@@ -228,8 +226,6 @@ fn Char32[]? decode_slice(Char16[] s, Utf16Endianness endian, Char32[] ptr)
  Same as decode(), but an unpaired surrogate gives U+FFFD and consumes
  one code unit.
 
- @param p : "Slice to read from, must not be empty"
- @param endian : "Byte order of p"
  @param [&inout] adv : "Set to number of code units consumed"
  @require p.len > 0
  @return "Decoded codepoint"
@@ -246,13 +242,35 @@ fn Char32 decode_lossy(Char16[] p, Utf16Endianness endian, sz* adv) @nodiscard
 }
 
 <*
+ Encode one codepoint as UTF-16.
+
+ @require p.len >= 2 || (p.len == 1 && cp < conv::UTF16_SURROGATE_OFFSET)
+ @return "Number of code units written (1 or 2)"
+ @return? string::INVALID_UTF16 : "If cp is a surrogate or above U+10FFFF"
+*>
+fn Char16[]? encode(Char32 cp, Utf16Endianness endian, Char16[] p)
+{
+	// Surrogate values are reserved, and pairs can't reach past U+10FFFF
+	if (cp >= unicode::N_CODEPOINTS || (cp >= 0xD800 && cp <= 0xDFFF))
+	{
+		return string::INVALID_UTF16~;
+	}
+
+	Char16[2] units;
+	Char16* end = &units;
+	conv::char32_to_utf16_unsafe(cp, &end);
+	sz len = cp < conv::UTF16_SURROGATE_OFFSET ? 1 : 2;
+
+	for (sz i = 0; i < len; i++) p[i] = read_unit(units[i], endian);
+
+	return p[:len];
+}
+
+<*
  Given an offset into the UTF-16 data, return the offset where the codepoint
  covering it starts. This is the offset itself, or the one before it if the
  offset is at the second half of a surrogate pair.
 
- @param p : "The UTF-16 data"
- @param offset : "Offset in code units"
- @param endian : "Byte order of p"
  @require offset >= 0 && offset < p.len
  @return? string::INVALID_UTF16 : "If the unit is an unpaired low surrogate"
 *>
@@ -405,4 +423,38 @@ fn void test_find_valid_offset() @test
 	test::eq(find_valid_offset(str, 1, NATIVE)!!, 1);
 	test::eq(find_valid_offset(str, 2, NATIVE)!!, 1);
 	test::@error(find_valid_offset(str, 3, NATIVE), string::INVALID_UTF16);
+}
+
+fn void test_encode() @test
+{
+	foreach (endian : Utf16Endianness::values)
+	{
+		for (Char32 cp = 0; cp < unicode::N_CODEPOINTS; cp++)
+		{
+			// Skip surrogates
+			if (cp >= 0xD800 && cp <= 0xDFFF) continue;
+
+			Char16[2] buf;
+			Char16[] res = encode(cp, endian, buf[..])!!;
+			test::eq(res.len, cp < conv::UTF16_SURROGATE_OFFSET ? 1 : 2);
+
+			sz adv;
+			test::eq(decode(buf[:res.len], endian, &adv)!!, cp);
+			test::eq(adv, res.len);
+		}
+
+		Char16[2] buf;
+		test::@error(encode(0xD800, endian, buf[..]), string::INVALID_UTF16);
+		test::@error(encode(0xDFFF, endian, buf[..]), string::INVALID_UTF16);
+		test::@error(encode(0x110000, endian, buf[..]), string::INVALID_UTF16);
+
+		// Check the byte order itself, not just the round trip
+		if (endian != NATIVE)
+		{
+			encode(0x1F600, endian, buf[..])!!;
+			char* b = (char*)&buf;
+			test::eq(b[0], endian == BE ? 0xD8 : 0x3D);
+			test::eq(b[1], endian == BE ? 0x3D : 0xD8);
+		}
+	}
 }
