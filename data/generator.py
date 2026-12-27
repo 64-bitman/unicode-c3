@@ -201,7 +201,7 @@ def build_stages(
 def print_stages(
     prefix: str, stage1: list[int], stage2: list[list[int]], attr: str = ""
 ):
-    print(f"const ushort[] {prefix}STAGE1{attr} = {{")
+    print(f"const ushort[*] {prefix}STAGE1{attr} = {{")
     for b_idx in stage1:
         # Pre-multiply so we don't have to do it at runtime
         assert b_idx * BLOCK_SIZE <= USHORT_MAX
@@ -209,7 +209,7 @@ def print_stages(
     print("};")
     print()
 
-    print(f"const ushort[] {prefix}STAGE2{attr} = {{")
+    print(f"const ushort[*] {prefix}STAGE2{attr} = {{")
     for b in stage2:
         for i in b:
             if i == USHORT_MAX:
@@ -503,7 +503,7 @@ if __name__ == "__main__":
     )
 
     print(
-        "const UnicodeBoundClass[] BOUND_CLASSES @feat(!NO_UNICODE_TEXT_SEGMENTATION) = {"
+        "const UnicodeBoundClass[*] BOUND_CLASSES @feat(!NO_UNICODE_TEXT_SEGMENTATION) = {"
     )
     for r in uniq_records:
         g: str | None = (
@@ -525,7 +525,7 @@ if __name__ == "__main__":
     print("};")
     print()
 
-    print("const UnicodeProperty[] PROPS @feat(!NO_UNICODE_PROPERTIES) = {")
+    print("const UnicodeProperty[*] PROPS @feat(!NO_UNICODE_PROPERTIES) = {")
     for r in uniq_records:
         props: list[str] | None = r.get("PROPS", {}).get("Properties")
         indic: str | None = r.get("PROPS", {}).get("Indic_Conjunct_Break")
@@ -559,7 +559,7 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const UnicodeGeneralCategory[] CATEGORIES @feat(!NO_UNICODE_CATEGORIES) = {"
+        "const UnicodeGeneralCategory[*] CATEGORIES @feat(!NO_UNICODE_CATEGORIES) = {"
     )
     for r in uniq_records:
         # "Cn" (unassigned) is used if UnicodeData.txt has no entry
@@ -570,7 +570,7 @@ if __name__ == "__main__":
     print("};")
     print()
 
-    print("const Char16[] CASE_TABLE @feat(!NO_UNICODE_CASING) = {")
+    print("const Char16[*] CASE_TABLE @feat(!NO_UNICODE_CASING) = {")
     for r in special_casing_table:
         print(f"\t{r},")
 
@@ -578,7 +578,7 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const UnicodeCaseMapping[] CASE_MAPPINGS @feat(!NO_UNICODE_CASING) = {"
+        "const UnicodeCaseMapping[*] CASE_MAPPINGS @feat(!NO_UNICODE_CASING) = {"
     )
     for r in uniq_records:
         info: dict[str, int] | None = r.get("CASING")
@@ -606,7 +606,7 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const Char16[] DECOMPOSE_TABLE @feat(!NO_UNICODE_NORMALIZATION) = {"
+        "const Char16[*] DECOMPOSE_TABLE @feat(!NO_UNICODE_NORMALIZATION) = {"
     )
     for ushort in decompose_table:
         assert ushort <= USHORT_MAX
@@ -616,7 +616,7 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const UnicodeDecomposeProperty[] DECOMPOSE_PROPS @feat(!NO_UNICODE_NORMALIZATION) = {"
+        "const UnicodeDecomposeProperty[*] DECOMPOSE_PROPS @feat(!NO_UNICODE_NORMALIZATION) = {"
     )
     for r in uniq_norms:
         t: str = r.get("type") or "NONE"

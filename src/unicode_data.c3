@@ -9,7 +9,7 @@ const char MAX_CASE_MAP_LEN  = 3;
 const char MAX_DECOMPOSE_LEN = 18;
 // c3fmt off
 
-const ushort[] STAGE1 = {
+const ushort[*] STAGE1 = {
 	0,
 	128,
 	256,
@@ -8716,7 +8716,7 @@ const ushort[] STAGE1 = {
 	38400,
 };
 
-const ushort[] STAGE2 = {
+const ushort[*] STAGE2 = {
 	0,
 	0,
 	0,
@@ -47247,7 +47247,7 @@ const ushort[] STAGE2 = {
 	NONE_PROP,
 };
 
-const ushort[] NORM_STAGE1 @feat(!NO_UNICODE_NORMALIZATION) = {
+const ushort[*] NORM_STAGE1 @feat(!NO_UNICODE_NORMALIZATION) = {
 	0,
 	128,
 	256,
@@ -55954,7 +55954,7 @@ const ushort[] NORM_STAGE1 @feat(!NO_UNICODE_NORMALIZATION) = {
 	30720,
 };
 
-const ushort[] NORM_STAGE2 @feat(!NO_UNICODE_NORMALIZATION) = {
+const ushort[*] NORM_STAGE2 @feat(!NO_UNICODE_NORMALIZATION) = {
 	0,
 	0,
 	0,
@@ -88853,7 +88853,7 @@ const ushort[] NORM_STAGE2 @feat(!NO_UNICODE_NORMALIZATION) = {
 	6297,
 };
 
-const UnicodeBoundClass[] BOUND_CLASSES @feat(!NO_UNICODE_TEXT_SEGMENTATION) = {
+const UnicodeBoundClass[*] BOUND_CLASSES @feat(!NO_UNICODE_TEXT_SEGMENTATION) = {
 	{.grapheme = CONTROL, .word = OTHER, .sentence = OTHER},
 	{.grapheme = CONTROL, .word = OTHER, .sentence = SP},
 	{.grapheme = LF, .word = LF, .sentence = LF},
@@ -89373,7 +89373,7 @@ const UnicodeBoundClass[] BOUND_CLASSES @feat(!NO_UNICODE_TEXT_SEGMENTATION) = {
 	{.grapheme = OTHER, .word = OTHER, .sentence = OTHER},
 };
 
-const UnicodeProperty[] PROPS @feat(!NO_UNICODE_PROPERTIES) = {
+const UnicodeProperty[*] PROPS @feat(!NO_UNICODE_PROPERTIES) = {
 	{
 		.indic_conjunct_break = NONE,
 	},
@@ -94929,7 +94929,7 @@ const UnicodeProperty[] PROPS @feat(!NO_UNICODE_PROPERTIES) = {
 	},
 };
 
-const UnicodeGeneralCategory[] CATEGORIES @feat(!NO_UNICODE_CATEGORIES) = {
+const UnicodeGeneralCategory[*] CATEGORIES @feat(!NO_UNICODE_CATEGORIES) = {
 	CONTROL,
 	CONTROL,
 	CONTROL,
@@ -95449,7 +95449,7 @@ const UnicodeGeneralCategory[] CATEGORIES @feat(!NO_UNICODE_CATEGORIES) = {
 	UNASSIGNED,
 };
 
-const Char16[] CASE_TABLE @feat(!NO_UNICODE_CASING) = {
+const Char16[*] CASE_TABLE @feat(!NO_UNICODE_CASING) = {
 	83,
 	83,
 	223,
@@ -95950,7 +95950,7 @@ const Char16[] CASE_TABLE @feat(!NO_UNICODE_CASING) = {
 	837,
 };
 
-const UnicodeCaseMapping[] CASE_MAPPINGS @feat(!NO_UNICODE_CASING) = {
+const UnicodeCaseMapping[*] CASE_MAPPINGS @feat(!NO_UNICODE_CASING) = {
 	{
 		.simple_upper = 0,
 		.simple_lower = 0,
@@ -99154,7 +99154,7 @@ const UnicodeCaseMapping[] CASE_MAPPINGS @feat(!NO_UNICODE_CASING) = {
 	{},
 };
 
-const Char16[] DECOMPOSE_TABLE @feat(!NO_UNICODE_NORMALIZATION) = {
+const Char16[*] DECOMPOSE_TABLE @feat(!NO_UNICODE_NORMALIZATION) = {
 	32,
 	32,
 	776,
@@ -108190,7 +108190,7 @@ const Char16[] DECOMPOSE_TABLE @feat(!NO_UNICODE_NORMALIZATION) = {
 	56832,
 };
 
-const UnicodeDecomposeProperty[] DECOMPOSE_PROPS @feat(!NO_UNICODE_NORMALIZATION) = {
+const UnicodeDecomposeProperty[*] DECOMPOSE_PROPS @feat(!NO_UNICODE_NORMALIZATION) = {
 	{
 		.tag = NONE,
 		.index = 0,
