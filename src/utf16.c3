@@ -197,6 +197,34 @@ fn Char32? decode(Char16[] p, Utf16Endianness endian, sz* adv)
 }
 
 <*
+ Decode the entire UTF-16 slice (not lossy). This does not validate if "ptr" is
+ big enough.
+
+ @param ptr : "Must be big enough to store entire codepoint sequence"
+ @require s.len >= 0
+ @require ptr.len > 0
+ @return? decode!, string::INVALID_UTF16
+*>
+fn Char32[]? decode_slice(Char16[] s, Utf16Endianness endian, Char32[] ptr)
+{
+	if (s.len == 0) return {};
+
+	sz adv = 0;
+	sz i   = 0;
+
+	while (adv < s.len)
+	{
+		sz adv2;
+		Char32 cp = utf16::decode(s[adv..], endian, &adv2)!;
+		assert(i < s.len);
+		ptr[i++] = cp;
+		adv += adv2;
+	}
+
+	return ptr[:i];
+}
+
+<*
  Same as decode(), but an unpaired surrogate gives U+FFFD and consumes
  one code unit.
 

@@ -286,7 +286,7 @@ if __name__ == "__main__":
     )
 
     special_casing_table: list[int] = []
-    max_case_map_len = 0
+    max_case_map_len = 0  # In codepoints
 
     def handle_codepoint_list(_, _cp, f) -> list[int]:
         if f == "":
@@ -311,7 +311,7 @@ if __name__ == "__main__":
     decompositions: dict[int, dict[str, Any]] = {}
     no_decomposition = {"type": None, "index": 0, "len": 0, "ccc": 0}
 
-    max_decompose_len = 0 # In codepoints
+    max_decompose_len = 0  # In codepoints
 
     for cp, fields in unicode_data.read():
         casing = records.setdefault(cp, {}).setdefault("CASING", {})
@@ -355,9 +355,16 @@ if __name__ == "__main__":
 
     # Codepoints can have several core properties at once
     for cp, fields in derived_core_properties.read():
-        assert "Indic_Conjunct_Break" not in records.setdefault(
-            cp, {}
-        ).setdefault("PROPS", {})
+        # Indic_Conjunct_Break is a enum, so one codepoint can only have it at
+        # once. However codepoints that do not have it still add it as "None".
+        assert (
+            "Indic_Conjunct_Break"
+            not in records.setdefault(cp, {}).setdefault("PROPS", {})
+            or records.setdefault(cp, {}).setdefault("PROPS", {})[
+                "Indic_Conjunct_Break"
+            ]
+            is None
+        )
 
         records.setdefault(cp, {}).setdefault("PROPS", {})[
             "Indic_Conjunct_Break"
@@ -380,9 +387,24 @@ if __name__ == "__main__":
         if fields["Condition"] is not None:
             continue
 
-        upper: list[int] = fields["Upper"]
-        lower: list[int] = fields["Lower"]
-        title: list[int] = fields["Title"]
+        upper_cps: list[int] = fields["Upper"]
+        lower_cps: list[int] = fields["Lower"]
+        title_cps: list[int] = fields["Title"]
+
+        upper: list[int] = []
+        lower: list[int] = []
+        title: list[int] = []
+
+        # Encode in UTF-16 to save space
+        for mapped in upper_cps:
+            raw = chr(mapped).encode("utf-16-le")
+            upper.extend(struct.unpack(f"<{len(raw) // 2}H", raw))
+        for mapped in lower_cps:
+            raw = chr(mapped).encode("utf-16-le")
+            lower.extend(struct.unpack(f"<{len(raw) // 2}H", raw))
+        for mapped in title_cps:
+            raw = chr(mapped).encode("utf-16-le")
+            title.extend(struct.unpack(f"<{len(raw) // 2}H", raw))
 
         records.setdefault(cp, {}).setdefault("CASING", {}).update(
             {
@@ -493,9 +515,9 @@ if __name__ == "__main__":
     print("};")
     print()
 
-    print("const Char32[] CASE_TABLE @feat(!NO_UNICODE_CASING) = {")
+    print("const Char16[] CASE_TABLE @feat(!NO_UNICODE_CASING) = {")
     for r in special_casing_table:
-        print(f"\t0x{r:06x},")
+        print(f"\t{r},")
 
     print("};")
     print()

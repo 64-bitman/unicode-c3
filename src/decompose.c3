@@ -53,24 +53,8 @@ fn Char16[] decompose_raw(Char32 codepoint)
 *>
 fn Char32[] decompose(Char32 codepoint, Char32[] ptr)
 {
-	Char16[] raw = decompose_raw(codepoint);
-
-	if (raw == {}) return {};
-
-	sz adv = 0;
-	sz i   = 0;
-
-	while (adv < raw.len)
-	{
-		sz adv2;
-		// Should always be valid UTF-16
-		Char32 cp = utf16::decode(raw[adv..], LE, &adv2)!!;
-		assert(i < ptr.len);
-		ptr[i++] = cp;
-		adv += adv2;
-	}
-
-	return ptr[:i];
+	// Should always be valid UTF-16
+	return utf16::decode_slice(decompose_raw(codepoint), LE, ptr)!!;
 }
 
 <*
