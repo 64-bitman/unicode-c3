@@ -245,12 +245,10 @@ fn Char32 decode_lossy(Char16[] p, Utf16Endianness endian, sz* adv) @nodiscard
  Encode one codepoint as UTF-16.
 
  @require p.len >= 2 || (p.len == 1 && cp < conv::UTF16_SURROGATE_OFFSET)
- @return "Number of code units written (1 or 2)"
  @return? string::INVALID_UTF16 : "If cp is a surrogate or above U+10FFFF"
 *>
 fn Char16[]? encode(Char32 cp, Utf16Endianness endian, Char16[] p)
 {
-	// Surrogate values are reserved, and pairs can't reach past U+10FFFF
 	if (cp >= unicode::N_CODEPOINTS || (cp >= 0xD800 && cp <= 0xDFFF))
 	{
 		return string::INVALID_UTF16~;
