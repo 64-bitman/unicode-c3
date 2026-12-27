@@ -5,6 +5,7 @@ $featdef NO_UNICODE_NORMALIZATION;
 import unicode::encoding;
 import unicode::decompose @public;
 import unicode::data @public;
+import std::collections::list;
 
 excuse { DOES_NOT_COMPOSE }
 
@@ -21,7 +22,15 @@ bitstruct UnicodeComposeProperty : uint @private
 	bool exclusion : 27;
 }
 
-enum UnicodeNormalizationForm
+bitstruct UnicodeNormalizeQCProperty : char
+{
+	UnicodeNormalizeQC nfc : 0..1;
+	UnicodeNormalizeQC nfd : 2..3;
+	UnicodeNormalizeQC nfkc : 4..5;
+	UnicodeNormalizeQC nfkd : 6..7;
+}
+
+enum UnicodeNormalizationForm : char
 {
 	NFC,
 	NFD,
@@ -29,17 +38,30 @@ enum UnicodeNormalizationForm
 	NFKD
 }
 
-const UnicodeCCC STARTER   = (UnicodeCCC)0;
-const char STREAM_SAFE_MAX = 30;
+enum UnicodeNormalizeAlgorithm : char
+{
+	EXACT,
+	STREAM_SAFE
+}
+
+enum UnicodeNormalizeQC : char
+{
+	YES,
+	NO,
+	MAYBE
+}
+
+const UnicodeCCC CCC_STARTER = (UnicodeCCC)0;
+const char STREAM_SAFE_MAX   = 30;
 
 <*
- The primary composite of two codepoints.
+ The primary combined codepoint of two codepoints.
 
  @require unicode::codepoint_is_valid(first)
  @require unicode::codepoint_is_valid(second)
  @return? DOES_NOT_COMPOSE
 *>
-fn Char32? get_composite(Char32 first, Char32 second) @private
+fn Char32? get_combined(Char32 first, Char32 second) @private
 {
 	// Handle hangul codepoints (they are done arithmetically). Uses unsigned
 	// integer overflow wrapping
@@ -85,6 +107,20 @@ fn Char32? get_composite(Char32 first, Char32 second) @private
 fn UnicodeCCC get_ccc(Char32 codepoint)
 {
 	return get_compose_property(codepoint).ccc;
+}
+
+const UnicodeNormalizeQCProperty DEFAULT_QC @local = {
+	.nfc = YES, .nfd = YES, .nfkc = YES, .nfkd = YES
+};
+
+<*
+ Get the quick check property for the codepoint.
+
+ @require unicode::codepoint_is_valid(codepoint)
+*>
+fn UnicodeNormalizeQCProperty get_qc(Char32 codepoint)
+{
+	return data::@get_value("QC_PROPS", codepoint) ?? DEFAULT_QC;
 }
 
 <*

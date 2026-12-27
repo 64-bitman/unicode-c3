@@ -369,8 +369,10 @@ if __name__ == "__main__":
             info["exclusion"] = True
             continue
 
+        valmap = {"Y": "YES", "N": "NO", "M": "MAYBE"}
+
         if prop.endswith("_QC"):
-            info[prop] = val
+            info[prop] = valmap[val or "Y"]
             continue
 
     # Invert the canonical pairs: rows[first][second] = composite
@@ -397,7 +399,6 @@ if __name__ == "__main__":
             comb_combined.append(composite)
 
     assert len(comb_second) <= USHORT_MAX
-
 
     for cp, fields in chain(
         grapheme_break_property.read(),
@@ -656,6 +657,21 @@ if __name__ == "__main__":
     print("};")
     print()
 
+    print(
+        "const UnicodeNormalizeQCProperty[*] QC_PROPS @feat(!NO_UNICODE_NORMALIZATION) = {"
+    )
+    for r in uniq_norms:
+        val = "\t{\n"
+        val += f"\t\t.nfc = {r.get('NFC_QC', 'YES')},\n"
+        val += f"\t\t.nfd = {r.get('NFD_QC', 'YES')},\n"
+        val += f"\t\t.nfkc = {r.get('NFKC_QC', 'YES')},\n"
+        val += f"\t\t.nfkd = {r.get('NFKD_QC', 'YES')},\n"
+        val += "\t},"
+        print(val)
+
+    print("};")
+    print()
+
     for name, table in (
         ("COMB_SECOND", comb_second),
         ("COMB_COMBINED", comb_combined),
@@ -677,7 +693,7 @@ if __name__ == "__main__":
     )
     print()
     print(
-        '	$if $table_name == "DECOMPOSE_PROPS" || $table_name == "COMPOSE_PROPS":'
+        '	$if $table_name == "DECOMPOSE_PROPS" || $table_name == "COMPOSE_PROPS" || $table_name == "QC_PROPS":'
     )
     print("		ushort s1 = NORM_STAGE1[codepoint / BLOCK_SIZE];")
     print("		ushort s2 = NORM_STAGE2[s1 + codepoint % BLOCK_SIZE];")
