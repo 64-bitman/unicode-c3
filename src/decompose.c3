@@ -41,14 +41,14 @@ const char MAX_DECOMPOSE_LEN = @max(data::MAX_DECOMPOSE_LEN, 2);
 <*
  Hangul syllables are decomposed using arithmetic (Unicode section 3.12)
 *>
-const Char32 S_BASE @local  = 0xAC00;
-const Char32 L_BASE @local  = 0x1100;
-const Char32 V_BASE @local  = 0x1161;
-const Char32 T_BASE @local  = 0x11A7;
-const Char32 L_COUNT @local = 19;
-const Char32 V_COUNT @local = 21;
-const Char32 T_COUNT @local = 28; // Including "no trailing consonant"
-const Char32 S_COUNT @local = L_COUNT * V_COUNT * T_COUNT;
+const Char32 S_BASE @private  = 0xAC00;
+const Char32 L_BASE @private  = 0x1100;
+const Char32 V_BASE @private  = 0x1161;
+const Char32 T_BASE @private  = 0x11A7;
+const Char32 L_COUNT @private = 19;
+const Char32 V_COUNT @private = 21;
+const Char32 T_COUNT @private = 28; // Including "no trailing consonant"
+const Char32 S_COUNT @private = L_COUNT * V_COUNT * T_COUNT;
 
 <*
  Return the raw UTF-16-LE decomposition sequence for the codepoint. If there is
