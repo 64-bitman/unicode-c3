@@ -75,7 +75,6 @@ bitstruct UnicodeBoundClass : ushort
 	UnicodeSentenceBreak sentence : 9..12;
 }
 
-
 struct UnicodeTextSegment
 {
 	sz length; // Length in units of the iterator defined units

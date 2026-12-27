@@ -1,3 +1,4 @@
 align_string_concat: true
 max_line_length: 80
 newline_at_eof: true
+max_blank_line_between_statements: 1

@@ -13,7 +13,6 @@ bitstruct UnicodeDecomposeProperty : uint @private
 	ushort len : 21..31;
 }
 
-
 enum UnicodeDecomposeTag : char
 {
 	NONE,

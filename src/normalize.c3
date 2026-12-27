@@ -45,6 +45,7 @@ fn Char32? get_composite(Char32 first, Char32 second) @private
 	// integer overflow wrapping
 	uint l = (uint)first - decompose::L_BASE;
 	uint v = (uint)second - decompose::V_BASE;
+
 	if (l < decompose::L_COUNT && v < decompose::V_COUNT)
 	{
 		return (Char32)(decompose::S_BASE

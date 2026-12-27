@@ -331,7 +331,6 @@ fn void set_unit(Char16* unit, Char16 value, Utf16Endianness endian) @local
 	bytes[endian == LE ? 1 : 0] = (char)(value >> 8);
 }
 
-
 fn void test_decode() @test
 {
 	foreach (endian : Utf16Endianness::values)

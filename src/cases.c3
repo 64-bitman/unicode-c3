@@ -412,7 +412,6 @@ fn bool is_unchanged_full(UnicodeCase case_t, Char32 codepoint) @local
 	return is_unchanged_simple(case_t, codepoint);
 }
 
-
 <*
  Return the case mapping info of the codepoint, as is from the Unicode data
  files.
