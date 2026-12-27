@@ -55,6 +55,62 @@ const UnicodeCCC CCC_STARTER = (UnicodeCCC)0;
 const char STREAM_SAFE_MAX   = 30;
 
 <*
+ Check if the string is in the given form, using the Quick Check algorithm
+ defined in UAX#15, section 9. If MAYBE is returned, everything before
+ "last_starter" is guaranteed to be normalized.
+
+ @param [&inout] last_starter : "The index (in iterator units) of the last "
+                                "starter seen before the first MAYBE "
+                                "character, only valid if MAYBE is returned"
+ @return? UnicodeIterator.next!
+*>
+fn UnicodeNormalizeQC? check_form(
+	UnicodeIterator iter,
+	UnicodeNormalizationForm form,
+	sz* last_starter
+)
+{
+	UnicodeNormalizeQC overall = YES;
+	UnicodeCCC prev_ccc        = CCC_STARTER;
+
+	sz last_starter_idx = 0;
+	sz i                = 0;
+	Char32 cp;
+
+	while (@try_catch(cp, iter.next(), NO_MORE_ELEMENT)!)
+	{
+		UnicodeCCC ccc = get_ccc(cp);
+
+		if (prev_ccc > ccc && ccc > CCC_STARTER)
+		{
+			// Out of canonical order
+			return NO;
+		}
+
+		UnicodeNormalizeQC qc = get_qc(cp, form);
+
+		switch (qc)
+		{
+			case YES:
+				if (overall == YES && ccc == CCC_STARTER)
+				{
+					last_starter_idx = i;
+				}
+				break;
+			case NO:
+				return NO;
+			case MAYBE:
+				overall = MAYBE;
+		}
+		prev_ccc = ccc;
+		i++;
+	}
+
+	*last_starter = last_starter_idx;
+	return overall;
+}
+
+<*
  The primary combined codepoint of two codepoints.
 
  @require unicode::codepoint_is_valid(first)
@@ -104,8 +160,10 @@ fn Char32? get_combined(Char32 first, Char32 second) @private
 
  @require unicode::codepoint_is_valid(codepoint)
 *>
-fn UnicodeCCC get_ccc(Char32 codepoint)
+fn UnicodeCCC get_ccc(Char32 codepoint) @nodiscard
 {
+	// ASCII fast path
+	if ((codepoint & 0x80) == 0) return CCC_STARTER;
 	return get_compose_property(codepoint).ccc;
 }
 
@@ -118,15 +176,44 @@ const UnicodeNormalizeQCProperty DEFAULT_QC @local = {
 
  @require unicode::codepoint_is_valid(codepoint)
 *>
-fn UnicodeNormalizeQCProperty get_qc(Char32 codepoint)
+fn UnicodeNormalizeQCProperty get_qc_prop(Char32 codepoint) @nodiscard
 {
+	// ASCII fast path
+	if ((codepoint & 0x80) == 0) return DEFAULT_QC;
 	return data::@get_value("QC_PROPS", codepoint) ?? DEFAULT_QC;
+}
+
+<*
+ Return the quick check value of the given normalization form.
+
+ @require unicode::codepoint_is_valid(codepoint)
+*>
+fn UnicodeNormalizeQC get_qc(
+	Char32 codepoint,
+	UnicodeNormalizationForm form
+) @nodiscard
+{
+	UnicodeNormalizeQCProperty prop = get_qc_prop(codepoint);
+
+	switch (form)
+	{
+		case NFC:
+			return prop.nfc;
+		case NFD:
+			return prop.nfd;
+		case NFKC:
+			return prop.nfkc;
+		case NFKD:
+			return prop.nfkd;
+	}
 }
 
 <*
  @require unicode::codepoint_is_valid(codepoint)
 *>
-fn UnicodeComposeProperty get_compose_property(Char32 codepoint) @local
+fn UnicodeComposeProperty get_compose_property(
+	Char32 codepoint
+) @local @nodiscard
 {
 	return data::@get_value("COMPOSE_PROPS", codepoint) ?? {};
 }
