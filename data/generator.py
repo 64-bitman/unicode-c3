@@ -662,7 +662,7 @@ if __name__ == "__main__":
     ):
         print(f"const Char32[*] {name} @feat(!NO_UNICODE_NORMALIZATION) = {{")
         for c in table:
-            print(f"\t{c},")
+            print(f"\t0x{c:06x},")
 
         print("};")
         print()
