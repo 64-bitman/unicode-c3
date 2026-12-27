@@ -1,13 +1,12 @@
 # Unicode text processing library for C3
 
 This library provides Unicode text processing, currently it supports:
-- A lossy UTF-8 implementation (alongside the existing c3 stdlib)
+- A lossy UTF-8/UTF-16 implementation (alongside the existing c3 stdlib)
 - Accessing several properties and general category of codepoints
 - Grapheme and word segmentation (possibly sentence also?)
 - Case conversion and detection (both simple and full)
 
 Planned features:
-- UTF-16 support
 - Normalization
 - Case folding/caseless matching
 - Getting display width (for terminal programs)
