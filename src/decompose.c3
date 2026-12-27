@@ -35,7 +35,8 @@ enum UnicodeDecomposeTag : char
 	COMPAT
 }
 
-const char MAX_DECOMPOSE_LEN = data::MAX_DECOMPOSE_LEN;
+<* Hangul codepoints decomposes to a length of two *>
+const char MAX_DECOMPOSE_LEN = @max(data::MAX_DECOMPOSE_LEN, 2);
 
 <*
  Hangul syllables are decomposed using arithmetic (Unicode section 3.12)
