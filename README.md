@@ -5,9 +5,9 @@ This library provides Unicode text processing, currently it supports:
 - Accessing several properties and general category of codepoints
 - Grapheme and word segmentation (possibly sentence also?)
 - Case conversion and detection (both simple and full)
+- Normalization
 
 Planned features:
-- Normalization
 - Case folding/caseless matching
 - Getting display width (for terminal programs)
 
