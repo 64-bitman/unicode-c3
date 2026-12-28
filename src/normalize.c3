@@ -60,8 +60,9 @@ fn UnicodeNormalizeQC? check_form(
 	UnicodeNormalizeQC overall = YES;
 	UnicodeCCC prev_ccc        = compose::CCC_STARTER;
 
-	sz last_starter_idx = 0;
-	sz i                = 0;
+	sz last_starter_idx =  0;
+	sz i                =  0;
+	sz maybe_idx        = -1;
 	Char32 cp;
 
 	while (@try_catch(cp, iter.next(), NO_MORE_ELEMENT)!)
@@ -79,21 +80,36 @@ fn UnicodeNormalizeQC? check_form(
 		switch (qc)
 		{
 			case YES:
-				if (overall == YES && ccc == compose::CCC_STARTER)
+				if (ccc == compose::CCC_STARTER)
 				{
-					last_starter_idx = i;
+					if (maybe_idx != -1)
+					{
+						maybe_idx = i;
+					}
+					else
+					{
+						last_starter_idx = i;
+					}
 				}
-				break;
 			case NO:
+				if (maybe_idx != -1)
+				{
+					if (last_starter != null) *last_starter = last_starter_idx;
+					return MAYBE;
+				}
 				return NO;
 			case MAYBE:
-				overall = MAYBE;
+				if (maybe_idx == -1)
+				{
+					overall = MAYBE;
+				}
+				maybe_idx = i;
 		}
 		prev_ccc = ccc;
 		i++;
 	}
 
-	*last_starter = last_starter_idx;
+	*last_starter = maybe_idx != -1 ? last_starter_idx : last_starter_idx;
 	return overall;
 }
 
