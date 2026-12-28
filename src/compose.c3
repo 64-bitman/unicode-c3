@@ -243,7 +243,7 @@ import unicode::encoding;
 import unicode::decompose;
 import unicode::normalize;
 
-fn void test_get_ccc_unicode_18() @test
+fn void test_get_ccc() @test
 {
 	// ASCII fast path
 	test::eq(get_ccc(0x0000), CCC_STARTER);

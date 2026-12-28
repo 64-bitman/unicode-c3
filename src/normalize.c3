@@ -47,6 +47,7 @@ struct UnicodeNormalizer <UnicodeNormalizeType TYPE>
 	UnicodeNormalizationForm form;
 	UnicodeDecomposer{TYPE} decomp;
 	UnicodeComposer{TYPE} comp;
+	sz normalized_len;
 }
 
 const char STREAM_SAFE_MAX = 30;
@@ -67,7 +68,7 @@ fn bool? UnicodeNormalizer.init(
 )
 {
 	sz last_starter;
-	UnicodeNormalizeQC qc;
+	UnicodeNormalizeQC qc = NO;
 
 	if (quick_check)
 	{
@@ -75,7 +76,7 @@ fn bool? UnicodeNormalizer.init(
 		if (qc == YES) return true;
 	}
 
-	if (qc == MAYBE) iter.seek(last_starter)!;
+	if (qc == MAYBE) self.normalized_len = last_starter;
 	self.decomp.init(allocator, iter, form);
 	self.form = form;
 	if (form_is_compose(form))
@@ -100,6 +101,11 @@ fn void UnicodeNormalizer.release(&self)
 fn Char32? UnicodeNormalizer.next(&self)
 {
 	Char32 cp;
+
+	if (self.decomp.iter.current_offset() < self.normalized_len)
+	{
+		return self.decomp.iter.next()!;
+	}
 
 	if (form_is_compose(self.form))
 	{
@@ -154,11 +160,13 @@ fn bool? UnicodeCodepointNormalizer.init(
  defined in UAX#15, section 9. If MAYBE is returned, everything before
  "last_starter" is guaranteed to be normalized.
 
+ This will reset the iterator back to its original position when finished.
+
  @param [&inout] iter
  @param [&inout] last_starter : "The index (in iterator units) of the last "
                                 "starter seen before the first MAYBE "
                                 "character, only valid if MAYBE is returned"
- @return? UnicodeIterator.next!
+ @return? UnicodeIterator.next!, UnicodeIterator.seek!
 *>
 fn UnicodeNormalizeQC? check_form(
 	UnicodeIterator iter,
@@ -166,60 +174,53 @@ fn UnicodeNormalizeQC? check_form(
 	sz* last_starter
 )
 {
-	UnicodeNormalizeQC overall = YES;
-	UnicodeCCC prev_ccc        = compose::CCC_STARTER;
-
-	sz last_starter_idx =  0;
-	sz i                =  0;
-	sz maybe_idx        = -1;
+	sz prev_pos         = iter.current_offset();
+	sz last_starter_idx = prev_pos;
+	UnicodeCCC prev_ccc = compose::CCC_STARTER;
+	bool maybe_seen     = false;
 	Char32 cp;
 
-	while (@try_catch(cp, iter.next(), NO_MORE_ELEMENT)!)
+	while (true)
 	{
-		UnicodeCCC ccc = compose::get_ccc(cp);
+		// Record the iterator position before consuming this codepoint.
+		sz cp_pos = iter.current_offset();
 
-		if (prev_ccc > ccc && ccc > compose::CCC_STARTER)
+		if (@try_catch(cp, iter.next(), NO_MORE_ELEMENT)!) break;
+
+		UnicodeCCC ccc        = compose::get_ccc(cp);
+		UnicodeNormalizeQC qc = get_qc(cp, form);
+		bool out_of_order     = prev_ccc > ccc && ccc > compose::CCC_STARTER;
+
+		if (out_of_order || qc == NO)
 		{
-			// Out of canonical order
+			iter.seek(prev_pos)!;
+			if (maybe_seen)
+			{
+				if (last_starter != null) *last_starter = last_starter_idx;
+				return MAYBE;
+			}
 			return NO;
 		}
 
-		UnicodeNormalizeQC qc = get_qc(cp, form);
-
-		switch (qc)
+		if (qc == MAYBE)
 		{
-			case YES:
-				if (ccc == compose::CCC_STARTER)
-				{
-					if (maybe_idx != -1)
-					{
-						maybe_idx = i;
-					}
-					else
-					{
-						last_starter_idx = i;
-					}
-				}
-			case NO:
-				if (maybe_idx != -1)
-				{
-					if (last_starter != null) *last_starter = last_starter_idx;
-					return MAYBE;
-				}
-				return NO;
-			case MAYBE:
-				if (maybe_idx == -1)
-				{
-					overall = MAYBE;
-				}
-				maybe_idx = i;
+			maybe_seen = true;
 		}
+		else if (!maybe_seen && ccc == compose::CCC_STARTER)
+		{
+			last_starter_idx = cp_pos;
+		}
+
 		prev_ccc = ccc;
-		i++;
 	}
 
-	*last_starter = maybe_idx != -1 ? last_starter_idx : last_starter_idx;
-	return overall;
+	iter.seek(prev_pos)!;
+	if (maybe_seen)
+	{
+		if (last_starter != null) *last_starter = last_starter_idx;
+		return MAYBE;
+	}
+	return YES;
 }
 
 <*
