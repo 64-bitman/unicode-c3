@@ -51,6 +51,9 @@ const Char32 V_COUNT @private = 21;
 const Char32 T_COUNT @private = 28;
 const Char32 S_COUNT @private = L_COUNT * V_COUNT * T_COUNT;
 
+typedef UnicodeExactDecomposer = inline UnicodeDecomposer{EXACT};
+typedef UnicodeSSDecomposer = inline UnicodeDecomposer{STREAM_SAFE};
+
 module unicode::decompose <UnicodeNormalizeAlgorithm ALGORITHM> @feat(!NO_UNICODE_NORMALIZATION);
 
 import unicode::encoding;
@@ -73,9 +76,6 @@ struct UnicodeDecomposer
 
 	sz non_starters @if(ALGORITHM == STREAM_SAFE);
 }
-
-typedef UnicodeExactDecomposer = inline UnicodeDecomposer{EXACT};
-typedef UnicodeSSDecomposer = inline UnicodeDecomposer{STREAM_SAFE};
 
 fn void UnicodeDecomposer.init(
 	&self,
@@ -122,26 +122,27 @@ fn void push(UnicodeDecomposer* iter, Char32 cp) @local @inline
 
 	$if ALGORITHM == STREAM_SAFE:
 		{
-			Char32[] seq = decompose_full(cp, iter.form, out[..]);
+			// Compatibility mappings are used to count
+			Char32[] seq = decompose_full(cp, NFKD, out[..]);
 
 			sz lead = 0;
 
 			// Get length of start and combining marks
-			foreach (cp : seq)
+			foreach (cp2 : seq)
 			{
-				if (normalize::get_ccc(cp) == normalize::CCC_STARTER) break;
+				if (normalize::get_ccc(cp2) == normalize::CCC_STARTER) break;
 				lead++;
 			}
 
 			if (iter.non_starters + lead > normalize::STREAM_SAFE_MAX)
 			{
-				iter.append(UnicodeCodepoint.CGJ);
+				append(iter, UnicodeCodepoint.CGJ);
 				iter.non_starters = 0;
 			}
 
-			foreach (cp : seq)
+			foreach (cp2 : seq)
 			{
-				if (normalize::get_ccc(cp) == normalize::CCC_STARTER)
+				if (normalize::get_ccc(cp2) == normalize::CCC_STARTER)
 				{
 					iter.non_starters = 0;
 					continue;
@@ -153,7 +154,7 @@ fn void push(UnicodeDecomposer* iter, Char32 cp) @local @inline
 
 	Char32[] seq = decompose_full(cp, iter.form, out[..]);
 
-	foreach (cp : seq) append(iter, cp);
+	foreach (cp2 : seq) append(iter, cp2);
 }
 
 fn void append(UnicodeDecomposer* iter, Char32 cp) @local
@@ -162,18 +163,22 @@ fn void append(UnicodeDecomposer* iter, Char32 cp) @local
 
 	if (ccc == normalize::CCC_STARTER)
 	{
-		iter.ready_len = i;
+		iter.ready_len = iter.buf.len();
+		iter.buf.push(cp);
 		return;
 	}
+
+	sz pos = 0;
 
 	foreach_r (idx, cp2 : iter.buf)
 	{
 		if (normalize::get_ccc(cp2) <= ccc)
 		{
-			iter.buf.insert_at(idx, cp);
+			pos = idx + 1;
 			break;
 		}
 	}
+	iter.buf.insert_at(pos, cp);
 }
 
 module unicode::decompose @feat(!NO_UNICODE_NORMALIZATION);
@@ -254,25 +259,29 @@ fn Char32[] decompose_full(
 ) @nodiscard
 {
 	Char32[MAX_DECOMPOSE_LEN] tmp;
-	Char32[] seq = {};
+	Char32[MAX_DECOMPOSE_LEN] stack;
 
-	if (normalize::form_is_compat(form) || get_tag(codepoint) == NONE)
+	stack[0] = codepoint;
+	sz top = 1;
+	sz n   = 0;
+
+	while (top > 0)
 	{
-		seq = decompose(codepoint, tmp[..]);
-	}
+		Char32 c     = stack[--top];
+		Char32[] seq = {};
 
-	if (seq.len == 0)
-	{
-		out[0] = codepoint;
-		return out[:1];
-	}
+		if (normalize::form_is_compat(form) || get_tag(c) == NONE)
+		{
+			seq = decompose(c, tmp[..]);
+		}
 
-	sz n = 0;
+		if (seq.len == 0)
+		{
+			out[n++] = c;
+			continue;
+		}
 
-	foreach (c : seq)
-	{
-		Char32[] seq2 = decompose_full(c, form, out[n..]);
-		n += seq2.len;
+		foreach_r (c2 : seq) stack[top++] = c2;
 	}
 	return out[:n];
 }
@@ -289,6 +298,9 @@ fn UnicodeDecomposeTag get_tag(Char32 codepoint) @nodiscard
 }
 
 module unicode::decompose @feat(TESTING);
+
+import unicode::encoding;
+import unicode::normalize;
 
 struct DecomposeCase @local
 {
@@ -395,4 +407,188 @@ fn void test_get_tag_unmapped() @test
 	{
 		test::eq(get_tag(cp), UnicodeDecomposeTag.NONE);
 	}
+}
+
+fn void test_decompose_full() @test
+{
+	Char32[MAX_DECOMPOSE_LEN] buf;
+
+	test::eq(
+		decompose_full(0x1E09, NFD, buf[..]),
+		(Char32[]){ 0x0063, 0x0327, 0x0301 }
+	);
+	test::eq(
+		decompose_full(0xAC01, NFD, buf[..]),
+		(Char32[]){ 0x1100, 0x1161, 0x11A8 }
+	);
+	test::eq(decompose_full(0x0041, NFD, buf[..]), (Char32[]){ 0x0041 });
+	test::eq(decompose_full(0x00BD, NFD, buf[..]), (Char32[]){ 0x00BD });
+	test::eq(
+		decompose_full(0x00BD, NFKD, buf[..]),
+		(Char32[]){ 0x0031, 0x2044, 0x0032 }
+	);
+	test::eq(decompose_full(0xFDFA, NFKD, buf[..]), LONGEST);
+}
+
+macro check_iterator(
+	$Decomposer,
+	Char32[] cps,
+	UnicodeNormalizationForm form,
+	Char32[] cmp
+) @local
+{
+	$Decomposer d;
+	UnicodeCodepointIterator iter;
+
+	iter.init(cps);
+	d.init(mem, &iter, form);
+	defer d.release();
+
+	foreach (cp : cmp) test::eq(d.next()!!, cp);
+
+	// Must be finished, and stay finished
+	for (int i = 0; i < 2; i++)
+	{
+		Char32? end = d.next();
+		test::@error(d.next(), NO_MORE_ELEMENT);
+	}
+}
+
+fn void test_iterator_basic() @test
+{
+	check_iterator(
+		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		{},
+		NFD,
+		{}
+	);
+	check_iterator(
+		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		{ 'a', 'b' },
+		NFD,
+		{ 'a', 'b' }
+	);
+	check_iterator(
+		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		{ 0x00C5, 'x' },
+		NFD,
+		{ 0x0041, 0x030A, 'x' }
+	);
+	check_iterator(
+		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		{ 0x00B2 },
+		NFD,
+		{ 0x00B2 }
+	);
+	check_iterator(
+		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		{ 0x00B2 },
+		NFKD,
+		{ '2' }
+	);
+}
+
+fn void test_iterator_ordering() @test
+{
+	// Acute (CCC 230) must move after dot below (CCC 220)
+	check_iterator(
+		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		{ 'e', 0x0301, 0x0323 },
+		NFD,
+		{ 'e', 0x0323, 0x0301 }
+	);
+	// ...Also when the acute comes from a decomposition
+	check_iterator(
+		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		{ 0x00E9, 0x0323 },
+		NFD,
+		{ 'e', 0x0323, 0x0301 }
+	);
+	// Equal CCC keeps the input order
+	check_iterator(
+		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		{ 'a', 0x0301, 0x0300 },
+		NFD,
+		{ 'a', 0x0301, 0x0300 }
+	);
+	// Input that starts with marks
+	check_iterator(
+		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		{ 0x0301, 0x0323 },
+		NFD,
+		{ 0x0323, 0x0301 }
+	);
+	// Marks never cross a starter
+	check_iterator(
+		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		{ 'a', 0x0301, 'b', 0x0323 },
+		NFD,
+		{ 'a', 0x0301, 'b', 0x0323 }
+	);
+}
+
+fn void test_iterator_stream_safe() @test
+{
+	// 'a' followed by 31 acute accents
+	Char32[32] input;
+	input[0] = 'a';
+	foreach (&c : input[1..]) *c = 0x0301;
+
+	// 30 non-starters are allowed
+	check_iterator(
+		UnicodeDecomposer{UnicodeNormalizeAlgorithm.STREAM_SAFE},
+		input[:31],
+		NFD,
+		input[:31]
+	);
+
+	// The 31st needs a CGJ in front of it
+	Char32[33] want;
+	want[:31] = input[:31];
+	want[31] = UnicodeCodepoint.CGJ;
+	want[32] = 0x0301;
+	check_iterator(
+		UnicodeDecomposer{UnicodeNormalizeAlgorithm.STREAM_SAFE},
+		input[..],
+		NFD,
+		want[..]
+	);
+
+	check_iterator(
+		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		input[..],
+		NFD,
+		input[..]
+	);
+
+	Char32[62] two_runs;
+	two_runs[:31] = input[:31];
+	two_runs[31..] = input[:31];
+	check_iterator(
+		UnicodeDecomposer{UnicodeNormalizeAlgorithm.STREAM_SAFE},
+		two_runs[..],
+		NFD,
+		two_runs[..]
+	);
+}
+
+fn void test_iterator_stream_safe_counts_nfkd() @test
+{
+	// U+FF9E is a starter, but its NFKD form (U+3099) is not. UAX #15 counts
+	// the NFKD form, so a CGJ is needed even when the output form is NFD.
+	Char32[32] input;
+	input[0] = 'a';
+	foreach (&c : input[1..30]) *c = 0x0301;
+	input[31] = 0xFF9E;
+
+	Char32[33] want;
+	want[:31] = input[:31];
+	want[31] = UnicodeCodepoint.CGJ;
+	want[32] = 0xFF9E;
+	check_iterator(
+		UnicodeDecomposer{UnicodeNormalizeAlgorithm.STREAM_SAFE},
+		input[..],
+		NFD,
+		want[..]
+	);
 }
