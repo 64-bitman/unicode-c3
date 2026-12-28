@@ -9,6 +9,7 @@ This library provides Unicode text processing, currently it supports:
 
 Planned features:
 - Case folding/caseless matching
+- Line break detection
 - Getting display width (for terminal programs)
 
 Custom defined features are used to allow you to only include the Unicode data
