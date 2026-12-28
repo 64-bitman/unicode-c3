@@ -57,6 +57,7 @@ typedef UnicodeSSDecomposer = inline UnicodeDecomposer{STREAM_SAFE};
 module unicode::decompose <UnicodeNormalizeAlgorithm ALGORITHM> @feat(!NO_UNICODE_NORMALIZATION);
 
 import unicode::encoding;
+import unicode::compose @public;
 import unicode::normalize @public;
 import std::collections::list;
 
@@ -130,7 +131,7 @@ fn void push(UnicodeDecomposer* iter, Char32 cp) @local @inline
 			// Get length of start and combining marks
 			foreach (cp2 : seq)
 			{
-				if (normalize::get_ccc(cp2) == normalize::CCC_STARTER) break;
+				if (compose::get_ccc(cp2) == compose::CCC_STARTER) break;
 				lead++;
 			}
 
@@ -142,7 +143,7 @@ fn void push(UnicodeDecomposer* iter, Char32 cp) @local @inline
 
 			foreach (cp2 : seq)
 			{
-				if (normalize::get_ccc(cp2) == normalize::CCC_STARTER)
+				if (compose::get_ccc(cp2) == compose::CCC_STARTER)
 				{
 					iter.non_starters = 0;
 					continue;
@@ -159,9 +160,9 @@ fn void push(UnicodeDecomposer* iter, Char32 cp) @local @inline
 
 fn void append(UnicodeDecomposer* iter, Char32 cp) @local
 {
-	UnicodeCCC ccc = normalize::get_ccc(cp);
+	UnicodeCCC ccc = compose::get_ccc(cp);
 
-	if (ccc == normalize::CCC_STARTER)
+	if (ccc == compose::CCC_STARTER)
 	{
 		iter.ready_len = iter.buf.len();
 		iter.buf.push(cp);
@@ -172,7 +173,7 @@ fn void append(UnicodeDecomposer* iter, Char32 cp) @local
 
 	foreach_r (idx, cp2 : iter.buf)
 	{
-		if (normalize::get_ccc(cp2) <= ccc)
+		if (compose::get_ccc(cp2) <= ccc)
 		{
 			pos = idx + 1;
 			break;
