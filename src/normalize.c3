@@ -45,6 +45,7 @@ const char STREAM_SAFE_MAX = 30;
  defined in UAX#15, section 9. If MAYBE is returned, everything before
  "last_starter" is guaranteed to be normalized.
 
+ @param [&inout] iter
  @param [&inout] last_starter : "The index (in iterator units) of the last "
                                 "starter seen before the first MAYBE "
                                 "character, only valid if MAYBE is returned"

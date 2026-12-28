@@ -78,6 +78,9 @@ struct UnicodeDecomposer
 	sz non_starters @if(TYPE == STREAM_SAFE);
 }
 
+<*
+ @param [&inout] iter
+*>
 fn void UnicodeDecomposer.init(
 	&self,
 	Allocator allocator,
@@ -100,6 +103,7 @@ fn void UnicodeDecomposer.release(&self)
  Return the next codepoint
 
  @return? UnicodeIterator.next!
+ @ensure unicode::codepoint_is_valid(return)
 *>
 fn Char32? UnicodeDecomposer.next(&self) @nodiscard
 {
@@ -122,6 +126,10 @@ fn Char32? UnicodeDecomposer.next(&self) @nodiscard
 	return self.buf.get(self.idx++);
 }
 
+<*
+ @param [&inout] iter
+ @require unicode::codepoint_is_valid(cp)
+*>
 fn void push(UnicodeDecomposer* iter, Char32 cp) @local @inline
 {
 	Char32[MAX_DECOMPOSE_LEN] out;
@@ -163,6 +171,10 @@ fn void push(UnicodeDecomposer* iter, Char32 cp) @local @inline
 	foreach (cp2 : seq) append(iter, cp2);
 }
 
+<*
+ @param [&inout] iter
+ @require unicode::codepoint_is_valid(cp)
+*>
 fn void append(UnicodeDecomposer* iter, Char32 cp) @local
 {
 	UnicodeCCC ccc = compose::get_ccc(cp);
