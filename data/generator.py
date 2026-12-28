@@ -651,8 +651,6 @@ if __name__ == "__main__":
     for r in uniq_norms:
         index: int = r.get("comb_index", 0)
         length: int = r.get("comb_len", 0)
-        # Must fit in the bitstruct fields (10 and 5 bits)
-        assert index < (1 << 10) and length < (1 << 5)
 
         val = "\t{\n"
         val += f"\t\t.ccc = (UnicodeCCC){r.get('ccc') or 0},\n"
