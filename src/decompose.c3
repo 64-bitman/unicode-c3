@@ -1,8 +1,6 @@
 <* Routines for decomposing Unicode text *>
 module unicode::decompose @feat(!NO_UNICODE_NORMALIZATION);
 
-import unicode::encoding;
-import unicode::utf16;
 import unicode::normalize @public;
 import unicode::data @public;
 import std::collections::list;
@@ -206,30 +204,6 @@ import unicode::normalize;
 import unicode::data @public;
 
 <*
- Return the raw UTF-16-LE decomposition sequence for the codepoint. If there is
- no decomposition mapping for the codepoint, an empty slice is returned.
-
- This only looks up the table, so it is also empty for Hangul syllables. Use
- decompose() for those.
-
- @require unicode::codepoint_is_valid(codepoint)
-*>
-fn Char16[] decompose_raw(Char32 codepoint) @nodiscard
-{
-	if (try decomp = data::@get_value("DECOMPOSE_PROPS", codepoint))
-	{
-		if (decomp.len == 0)
-		{
-			assert(decomp.index == 0);
-			return {};
-		}
-		assert((sz)decomp.index + decomp.len <= data::DECOMPOSE_TABLE.len);
-		return data::DECOMPOSE_TABLE[decomp.index:decomp.len];
-	}
-	return {};
-}
-
-<*
  Return the decomposition sequence for the codepoint. If there is no
  decomposition mapping for the codepoint, an empty slice is returned.
 
@@ -258,8 +232,18 @@ fn Char32[] decompose(Char32 codepoint, Char32[] ptr) @nodiscard
 		return ptr[:2];
 	}
 
-	// Should always be valid UTF-16
-	return utf16::decode_slice(decompose_raw(codepoint), LE, ptr)!!;
+	if (try decomp = data::@get_value("DECOMPOSE_PROPS", codepoint))
+	{
+		if (decomp.len == 0)
+		{
+			assert(decomp.index == 0);
+			return {};
+		}
+		assert((sz)decomp.index + decomp.len <= data::DECOMPOSE_TABLE.len);
+		return data::DECOMPOSE_TABLE[decomp.index:decomp.len];
+	}
+
+	return {};
 }
 
 <*
@@ -369,13 +353,6 @@ fn void test_decompose_mapped() @test
 	}
 
 	test::eq(decompose(0xFDFA, buf[..]), LONGEST);
-	test::eq(decompose_raw(0x00C5), (Char16[]){ 0x0041, 0x030A });
-
-	// U+1D15E -> U+1D157 U+1D165, so two code points take four code units
-	test::eq(
-		decompose_raw(0x1D15E),
-		(Char16[]){ 0xD834, 0xDD57, 0xD834, 0xDD65 }
-	);
 }
 
 fn void test_decompose_unmapped() @test
@@ -388,11 +365,6 @@ fn void test_decompose_unmapped() @test
 		test::eq(decompose(cp, buf[..]), (Char32[]){});
 	}
 	foreach (b : buf) test::eq(b, Char32::max);
-
-	foreach (cp : UNMAPPED)
-	{
-		test::eq(decompose_raw(cp), (Char16[]){});
-	}
 }
 
 fn void test_decompose_hangul() @test

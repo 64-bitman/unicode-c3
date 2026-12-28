@@ -342,22 +342,17 @@ if __name__ == "__main__":
         if decompose[0] is None and len(decompose[1]) == 2:
             canonical_pairs[cp] = decompose[1]
 
-        # Convert the codepoint into UTF-16-LE (this saves space)
-        ushorts: list[int] = []
-
-        for mapped in decompose[1]:
-            raw = chr(mapped).encode("utf-16-le")
-            ushorts.extend(struct.unpack(f"<{len(raw) // 2}H", raw))
+        cps = decompose[1]
 
         normalizations[cp] = {
             "type": decompose[0],
             # Only meaningful if there is a sequence. Using 0 otherwise lets
             # identical records be deduplicated
-            "index": len(decompose_table) if ushorts else 0,
-            "len": len(ushorts),
+            "index": len(decompose_table) if len(cps) > 0 else 0,
+            "len": len(cps),
             "ccc": fields.pop("Canonical_Combining_Class"),
         }
-        decompose_table.extend(ushorts)
+        decompose_table.extend(cps)
 
     # Determines the max number of codepoints a codepoint can decompose to fully
     def full_len(cp: int) -> int:
@@ -455,24 +450,9 @@ if __name__ == "__main__":
         if fields["Condition"] is not None:
             continue
 
-        upper_cps: list[int] = fields["Upper"]
-        lower_cps: list[int] = fields["Lower"]
-        title_cps: list[int] = fields["Title"]
-
-        upper: list[int] = []
-        lower: list[int] = []
-        title: list[int] = []
-
-        # Encode in UTF-16 to save space
-        for mapped in upper_cps:
-            raw = chr(mapped).encode("utf-16-le")
-            upper.extend(struct.unpack(f"<{len(raw) // 2}H", raw))
-        for mapped in lower_cps:
-            raw = chr(mapped).encode("utf-16-le")
-            lower.extend(struct.unpack(f"<{len(raw) // 2}H", raw))
-        for mapped in title_cps:
-            raw = chr(mapped).encode("utf-16-le")
-            title.extend(struct.unpack(f"<{len(raw) // 2}H", raw))
+        upper: list[int] = fields["Upper"]
+        lower: list[int] = fields["Lower"]
+        title: list[int] = fields["Title"]
 
         records.setdefault(cp, {}).setdefault("CASING", {}).update(
             {
@@ -583,9 +563,9 @@ if __name__ == "__main__":
     print("};")
     print()
 
-    print("const Char16[*] CASE_TABLE @feat(!NO_UNICODE_CASING) = {")
+    print("const Char32[*] CASE_TABLE @feat(!NO_UNICODE_CASING) = {")
     for r in special_casing_table:
-        print(f"\t{r},")
+        print(f"\t0x{r:04x},")
 
     print("};")
     print()
@@ -619,11 +599,11 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const Char16[*] DECOMPOSE_TABLE @feat(!NO_UNICODE_NORMALIZATION) = {"
+        "const Char32[*] DECOMPOSE_TABLE @feat(!NO_UNICODE_NORMALIZATION) = {"
     )
-    for ushort in decompose_table:
-        assert ushort <= USHORT_MAX
-        print(f"\t{ushort},")
+    for cp in decompose_table:
+        assert cp <= UINT_MAX
+        print(f"\t0x{cp:04x},")
 
     print("};")
     print()

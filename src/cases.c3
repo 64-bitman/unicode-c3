@@ -3,7 +3,6 @@ module unicode::cases @feat(!NO_UNICODE_CASING);
 
 $featdef NO_UNICODE_CASING;
 
-import unicode::utf16;
 import unicode::encoding;
 import unicode::category;
 import unicode::property;
@@ -104,15 +103,11 @@ macro bool is_cased(Char32 codepoint) @nodiscard
 }
 
 <*
- Get the raw UTF-16-LE sequence containing the special case mapping of the
- codepoint (from SpecialCasing.txt).
+ Get the special case mapping of the codepoint (from SpecialCasing.txt).
 
  @return? NO_SPECIAL_CASE
 *>
-fn Char16[]? to_special_case_raw(
-	UnicodeCase case_t,
-	Char32 codepoint
-) @nodiscard
+fn Char32[]? to_special_case(UnicodeCase case_t, Char32 codepoint) @nodiscard
 {
 	UnicodeCaseMapping map = get_case_mapping(codepoint);
 
@@ -149,25 +144,6 @@ fn Char16[]? to_special_case_raw(
 }
 
 <*
- Same as to_special_case_raw, but decode it to a codepoint sequence.
-
- @require ptr.len >= MAX_MAP_LEN
- @return? to_special_case_raw!
-*>
-fn Char32[]? to_special_case(
-	UnicodeCase case_t,
-	Char32 codepoint,
-	Char32[] ptr
-) @nodiscard
-{
-	return utf16::decode_slice(
-		to_special_case_raw(case_t, codepoint)!,
-		LE,
-		ptr
-	)!!;
-}
-
-<*
  Return the full case mapping of the codepoint. If there is no case mapping for
  the codepoint at all, a slice containing the codepoint itself is returned.
 
@@ -180,7 +156,7 @@ fn Char32[] to_full_case(
 	Char32[] ptr
 ) @nodiscard
 {
-	if (try seq = to_special_case(case_t, codepoint, ptr)) return seq;
+	if (try seq = to_special_case(case_t, codepoint)) return seq;
 
 	Char32 cp = to_case(case_t, codepoint);
 
@@ -405,7 +381,7 @@ macro bool is_unchanged_simple(UnicodeCase case_t, Char32 codepoint) @local
 fn bool is_unchanged_full(UnicodeCase case_t, Char32 codepoint) @local
 {
 	Char32[3] buf;
-	if (try seq = to_special_case(case_t, codepoint, buf[..]))
+	if (try seq = to_special_case(case_t, codepoint))
 	{
 		return seq.len == 1 && seq[0] == codepoint;
 	}
@@ -500,10 +476,6 @@ fn void test_is_cased() @test
 fn void test_to_full_case() @test
 {
 	Char32[MAX_MAP_LEN] buf;
-
-	test::@error(to_special_case(UPPER, 'a', buf[..]), NO_SPECIAL_CASE);
-	Char32[] upper_a = to_full_case(UPPER, 'a', buf[..]);
-	test::eq(upper_a, (Char32[]){ 'A' });
 
 	// German sharp s (U+00DF) is "SS"
 	Char32[] full_eszett = to_full_case(UPPER, 0x00DF, buf[..]);
