@@ -14,7 +14,7 @@ Planned features:
 Custom defined features are used to allow you to only include the Unicode data
 tables that are needed.
 
-C3 version 0.8.7 is required, due to the use of `$featdef`
+C3 version 0.8.8 is required
 
 # Getting started
 
