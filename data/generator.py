@@ -1,6 +1,5 @@
 import json
 import re
-import struct
 from collections.abc import Callable, Iterator
 from itertools import chain
 from pathlib import Path
@@ -308,6 +307,17 @@ if __name__ == "__main__":
         {"Property": (1, str), "Value": (2, str)},
     )
 
+    case_folding = DataFile(
+        Path("data/ucd/CaseFolding.txt"),
+        {
+            "Status": (1, str),
+            "Mapping": (
+                2,
+                (lambda _d, _cp, f: [int(x, 16) for x in f.split()]),
+            ),
+        },
+    )
+
     # Maps codepoint to all of its properties aggregated over all data files
     records: dict[int, dict[str, Any]] = {}
 
@@ -321,7 +331,7 @@ if __name__ == "__main__":
     # Maps composite to the two codepoints it canonically decomposes into
     canonical_pairs: dict[int, list[int]] = {}
 
-    decompositions: dict[int, list[int]] = {}   # before the unicode_data loop
+    decompositions: dict[int, list[int]] = {}  # before the unicode_data loop
 
     for cp, fields in unicode_data.read():
         casing = records.setdefault(cp, {}).setdefault("CASING", {})
@@ -357,7 +367,7 @@ if __name__ == "__main__":
     # Determines the max number of codepoints a codepoint can decompose to fully
     def full_len(cp: int) -> int:
         mapping = decompositions.get(cp)
-        if not mapping:          # can't be decomposed, so it counts as 1
+        if not mapping:  # can't be decomposed, so it counts as 1
             return 1
         return sum(full_len(c) for c in mapping)
 
@@ -467,6 +477,42 @@ if __name__ == "__main__":
         )
         special_casing_table.extend(upper + lower + title)
 
+    simple_case_folding_table: list[int] = []
+    full_case_folding_table: list[int] = []
+    max_case_fold_len = 0
+
+    for cp, fields in case_folding.read():
+        status: str = fields["Status"]
+        cps: list[int] = fields["Mapping"]
+        idx: int | None = None
+
+        if status == "F":
+            assert len(cps) > 1
+            idx = len(full_case_folding_table)
+            full_case_folding_table.extend(cps)
+        elif status == "C" or status == "S":
+            assert len(cps) == 1
+
+            # Check if simple mapping is the same in UnicodeData.txt. If so,
+            # don't add it to the table.
+            casing = records.setdefault(cp, {}).setdefault("CASING", {})
+
+            # Is a delta
+            if cp + casing.get("simple_lower") != cps[0]:
+                idx = len(simple_case_folding_table)
+                simple_case_folding_table.extend(cps)
+        else:
+            # Turkish
+            continue
+
+        clen = len(cps) if idx is not None else 0
+        max_case_fold_len = max(max_case_fold_len, clen)
+        cmap = {"C": "COMMON", "F": "FULL", "S": "SIMPLE", "T": "TURKIC"}
+
+        records.setdefault(cp, {}).setdefault("CaseFolding.txt", {}).update(
+            {"status": cmap[fields["Status"]], "index": idx or 0, "len": clen}
+        )
+
     uniq_records, stage1, stage2 = build_stages(records)
 
     # Cover the same codepoints as the main tables, so that a lookup is
@@ -484,6 +530,7 @@ if __name__ == "__main__":
     print(f"const ushort BLOCK_SIZE      = {BLOCK_SIZE};")
     print(f"const char MAX_CASE_MAP_LEN  = {max_case_map_len};")
     print(f"const char MAX_DECOMPOSE_LEN = {max_decompose_len};")
+    print(f"const char MAX_FOLD_LEN      = {max_case_fold_len};")
     print("// c3fmt off")
     print()
 
@@ -672,6 +719,41 @@ if __name__ == "__main__":
 
         print("};")
         print()
+
+    print(
+        "const Char32[*] SIMPLE_FOLD_TABLE @feat(!NO_UNICODE_CASE_FOLDING) = {"
+    )
+    for cp in simple_case_folding_table:
+        print(f"\t0x{cp:04x},")
+
+    print("};")
+    print()
+
+    print(
+        "const Char32[*] FULL_FOLD_TABLE @feat(!NO_UNICODE_CASE_FOLDING) = {"
+    )
+    for cp in full_case_folding_table:
+        print(f"\t0x{cp:04x},")
+
+    print("};")
+    print()
+
+    print(
+        "const UnicodeCaseFoldProperty[*] FOLD_PROPS @feat(!NO_UNICODE_CASE_FOLDING) = {"
+    )
+    for r in uniq_records:
+        info: dict[str, Any] | None = r.get("CaseFolding.txt")
+
+        if info is None:
+            print("\t{.status = NONE},")
+            continue
+
+        print(
+            f"\t{{.status = {info['status']}, .index = {info['index']}, .len = {info['len']}}},"
+        )
+
+    print("};")
+    print()
 
     print("<*")
     print(" @require unicode::codepoint_is_valid(codepoint)")
