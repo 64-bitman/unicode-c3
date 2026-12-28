@@ -96,6 +96,11 @@ fn void UnicodeDecomposer.release(&self)
 	self.buf.free();
 }
 
+<*
+ Return the next codepoint
+
+ @return? UnicodeIterator.next!
+*>
 fn Char32? UnicodeDecomposer.next(&self) @nodiscard
 {
 	while (self.idx == self.ready_len)
@@ -458,30 +463,15 @@ macro check_iterator(
 fn void test_iterator_basic() @test
 {
 	check_iterator(UnicodeDecomposer{EXACT}, {}, NFD, {});
-	check_iterator(
-		UnicodeDecomposer{EXACT},
-		{ 'a', 'b' },
-		NFD,
-		{ 'a', 'b' }
-	);
+	check_iterator(UnicodeDecomposer{EXACT}, { 'a', 'b' }, NFD, { 'a', 'b' });
 	check_iterator(
 		UnicodeDecomposer{EXACT},
 		{ 0x00C5, 'x' },
 		NFD,
 		{ 0x0041, 0x030A, 'x' }
 	);
-	check_iterator(
-		UnicodeDecomposer{EXACT},
-		{ 0x00B2 },
-		NFD,
-		{ 0x00B2 }
-	);
-	check_iterator(
-		UnicodeDecomposer{EXACT},
-		{ 0x00B2 },
-		NFKD,
-		{ '2' }
-	);
+	check_iterator(UnicodeDecomposer{EXACT}, { 0x00B2 }, NFD, { 0x00B2 });
+	check_iterator(UnicodeDecomposer{EXACT}, { 0x00B2 }, NFKD, { '2' });
 }
 
 fn void test_iterator_ordering() @test
@@ -531,31 +521,16 @@ fn void test_iterator_stream_safe() @test
 	foreach (&c : input[1..]) *c = 0x0301;
 
 	// 30 non-starters are allowed
-	check_iterator(
-		UnicodeDecomposer{STREAM_SAFE},
-		input[:31],
-		NFD,
-		input[:31]
-	);
+	check_iterator(UnicodeDecomposer{STREAM_SAFE}, input[:31], NFD, input[:31]);
 
 	// The 31st needs a CGJ in front of it
 	Char32[33] want;
 	want[:31] = input[:31];
 	want[31] = UnicodeCodepoint.CGJ;
 	want[32] = 0x0301;
-	check_iterator(
-		UnicodeDecomposer{STREAM_SAFE},
-		input[..],
-		NFD,
-		want[..]
-	);
+	check_iterator(UnicodeDecomposer{STREAM_SAFE}, input[..], NFD, want[..]);
 
-	check_iterator(
-		UnicodeDecomposer{EXACT},
-		input[..],
-		NFD,
-		input[..]
-	);
+	check_iterator(UnicodeDecomposer{EXACT}, input[..], NFD, input[..]);
 
 	Char32[62] two_runs;
 	two_runs[:31] = input[:31];
@@ -581,10 +556,5 @@ fn void test_iterator_stream_safe_counts_nfkd() @test
 	want[:31] = input[:31];
 	want[31] = UnicodeCodepoint.CGJ;
 	want[32] = 0xFF9E;
-	check_iterator(
-		UnicodeDecomposer{STREAM_SAFE},
-		input[..],
-		NFD,
-		want[..]
-	);
+	check_iterator(UnicodeDecomposer{STREAM_SAFE}, input[..], NFD, want[..]);
 }
