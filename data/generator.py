@@ -1,3 +1,4 @@
+from matplotlib.pylab import isin
 import json
 import re
 from collections.abc import Callable, Iterator
@@ -484,7 +485,7 @@ if __name__ == "__main__":
     for cp, fields in case_folding.read():
         status: str = fields["Status"]
         cps: list[int] = fields["Mapping"]
-        idx: int | None = None
+        idx: int | None | tuple[int, int] = None
 
         if status == "F":
             assert len(cps) > 1
@@ -505,13 +506,33 @@ if __name__ == "__main__":
             # Turkish
             continue
 
-        clen = len(cps) if idx is not None else 0
+        clen: int | tuple[int, int] = len(cps) if idx is not None else 0
         max_case_fold_len = max(max_case_fold_len, clen)
         cmap = {"C": "COMMON", "F": "FULL", "S": "SIMPLE", "T": "TURKIC"}
 
-        records.setdefault(cp, {}).setdefault("CaseFolding.txt", {}).update(
-            {"status": cmap[fields["Status"]], "index": idx or 0, "len": clen}
-        )
+        info = records.setdefault(cp, {}).setdefault("CaseFolding.txt", {})
+
+        if info.get("status"):
+            # Both full and simple
+            assert info["status"] == "FULL" or info["status"] == "SIMPLE"
+            existing_status: str = info["status"]
+            existing_idx: int = info["index"]
+            existing_len: int = info["len"]
+
+            # Order is always: (simple, full)
+            if existing_status == "SIMPLE":
+                assert status == "F"
+                idx = (existing_idx, idx or 0)
+                clen = (existing_len, clen or 0)
+            else:
+                assert status == "S"
+                idx = (idx or 0, existing_idx)
+                clen = (clen or 0, existing_len)
+            status = "FULL_SIMPLE"
+        else:
+            status = cmap[status]
+
+        info.update({"status": status, "index": idx or 0, "len": clen})
 
     uniq_records, stage1, stage2 = build_stages(records)
 
@@ -748,9 +769,15 @@ if __name__ == "__main__":
             print("\t{.status = NONE},")
             continue
 
-        print(
-            f"\t{{.status = {info['status']}, .index = {info['index']}, .len = {info['len']}}},"
-        )
+        if isinstance(info["index"], tuple):
+            assert isinstance(info["len"], tuple)
+            val = f"\t{{.status = {info['status']}, .index = {info['index'][0]}, .len = {info['len'][0]}"
+            val += f", .index2 = {info['index'][1]}, .len2 = {info['len'][1]}"
+            print(f"{val}}},")
+        else:
+            print(
+                f"\t{{.status = {info['status']}, .index = {info['index']}, .len = {info['len']}}},"
+            )
 
     print("};")
     print()

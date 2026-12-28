@@ -6,19 +6,25 @@ import unicode::encoding;
 import unicode::cases;
 import unicode::data @public;
 
-bitstruct UnicodeCaseFoldProperty : uint @private
+bitstruct UnicodeCaseFoldProperty : char[3] @private
 {
-	UnicodeCaseFoldStatus status : 0..1;
-	ushort index : 2..12;
-	char len : 13..15; // If zero, then use lowercase mapping
+	UnicodeCaseFoldStatus status : 0..2;
+	char index : 3..10;
+	char len : 11..12; // If zero, then use lowercase mapping
+
+	// Only used when "status" is FULL_SIMPLE. If so "index" is simple,
+	// "index2" is full.
+	char index2 : 13..20;
+	char len2 : 21..22;
 }
 
 enum UnicodeCaseFoldStatus : char
 {
-	NONE, // Maps to itself
+	NONE,        // Maps to itself
 	COMMON,
 	FULL,
 	SIMPLE,
+	FULL_SIMPLE, // Both full and simple
 }
 
 const char MAX_FOLD_LEN = data::MAX_FOLD_LEN;
@@ -28,9 +34,10 @@ const char MAX_FOLD_LEN = data::MAX_FOLD_LEN;
  next codepoint.
 
  @param [&inout] iter
- @require type != NONE && type != COMMON
+ @require type == FULL || type == SIMPLE
  @require ptr.len >= MAX_FOLD_LEN
  @return "Note that returned slice will not always be from 'ptr'"
+ @return? UnicodeIterator.next!
 *>
 fn Char32[]? fold_next_codepoint(
 	UnicodeCaseFoldStatus type,
@@ -68,6 +75,11 @@ fn Char32[] get_full_fold(Char32 codepoint, Char32[] ptr) @nodiscard
 		assert(prop.len > 1);
 		return data::FULL_FOLD_TABLE[prop.index:prop.len];
 	}
+	else if (prop.status == FULL_SIMPLE)
+	{
+		assert(prop.len2 > 1);
+		return data::FULL_FOLD_TABLE[prop.index2:prop.len2];
+	}
 
 	Char32 cp;
 
@@ -96,7 +108,11 @@ fn Char32 get_simple_fold(Char32 codepoint) @nodiscard
 	UnicodeCaseFoldProperty prop = get_property(codepoint);
 
 	if (prop.status == NONE) return codepoint;
-	if (prop.status != SIMPLE && prop.status != COMMON) return codepoint;
+	if (prop.status != SIMPLE && prop.status != COMMON
+		&& prop.status != FULL_SIMPLE)
+	{
+		return codepoint;
+	}
 
 	if (prop.len == 0)
 	{
@@ -128,3 +144,34 @@ fn UnicodeCaseFoldProperty get_property(Char32 codepoint) @local @nodiscard
 }
 
 module unicode::casefolding @feat(TESTING);
+
+import unicode::utf8;
+
+fn void test_status() @test
+{
+	test::eq(get_status(0x0130), UnicodeCaseFoldStatus.FULL);
+	test::eq(get_status(0x16EA6), UnicodeCaseFoldStatus.COMMON);
+	test::eq(get_status(0x1DF95), UnicodeCaseFoldStatus.FULL_SIMPLE);
+}
+
+fn void test_simple() @test
+{
+	test::eq(get_simple_fold(0x1CA2), (Char32)0x10E2);
+	test::eq(get_simple_fold(0xFB05), (Char32)0xFB06);
+	test::eq(get_simple_fold(0xFB00), (Char32)0xFB00); // Full mapping
+	test::eq(get_simple_fold(0x0121), (Char32)0x0121); // Does not have one
+}
+
+fn void test_full() @test
+{
+	Char32[MAX_FOLD_LEN] buf;
+	test::eq(get_full_fold(0x0130, buf[..]), (Char32[]){ 0x0069, 0x0307 });
+	test::eq(
+		get_full_fold(0x1F56, buf[..]),
+		(Char32[]){ 0x03C5, 0x0313, 0x0342 }
+	);
+
+	// Has both full and simple
+	test::eq(get_full_fold(0x1DF95, buf[..]), (Char32[]){ 0x0073, 0x0073 });
+	test::eq(get_simple_fold(0x1DF95), (Char32)0x00DF);
+}
