@@ -107,6 +107,44 @@ fn Char32[] decompose(Char32 codepoint, Char32[] ptr) @nodiscard
 }
 
 <*
+ Apply decompose() repeatedly until it is fully decomposed.
+
+ @param form : "If NFKC or NFKD, then the decomposition will be lossy"
+ @require unicode::codepoint_is_valid(codepoint)
+ @require out.len >= MAX_DECOMPOSE_LEN
+ @ensure return.len > 0
+*>
+fn Char32[] decompose_full(
+	Char32 codepoint,
+	UnicodeNormalizationForm form,
+	Char32[] out
+) @nodiscard
+{
+	Char32[MAX_DECOMPOSE_LEN] tmp;
+	Char32[] seq = {};
+
+	if (normalize::form_is_compat(form) || get_tag(codepoint) == NONE)
+	{
+		seq = decompose(codepoint, tmp[..]);
+	}
+
+	if (seq.len == 0)
+	{
+		out[0] = codepoint;
+		return out[:1];
+	}
+
+	sz n = 0;
+
+	foreach (c : seq)
+	{
+		Char32[] seq2 = decompose_full(c, form, out[n..]);
+		n += seq2.len;
+	}
+	return out[:n];
+}
+
+<*
  Return the compatbility tag of the codepoint. "NONE" is returned if its
  canonical.
 
