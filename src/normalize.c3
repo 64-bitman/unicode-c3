@@ -163,7 +163,7 @@ fn Char32? get_combined(Char32 first, Char32 second) @private
 fn UnicodeCCC get_ccc(Char32 codepoint) @nodiscard
 {
 	// ASCII fast path
-	if ((codepoint & 0x80) == 0) return CCC_STARTER;
+	if (codepoint < 0x80) return CCC_STARTER;
 	return get_compose_property(codepoint).ccc;
 }
 
@@ -179,7 +179,7 @@ const UnicodeNormalizeQCProperty DEFAULT_QC @local = {
 fn UnicodeNormalizeQCProperty get_qc_prop(Char32 codepoint) @nodiscard
 {
 	// ASCII fast path
-	if ((codepoint & 0x80) == 0) return DEFAULT_QC;
+	if (codepoint < 0x80) return DEFAULT_QC;
 	return data::@get_value("QC_PROPS", codepoint) ?? DEFAULT_QC;
 }
 
