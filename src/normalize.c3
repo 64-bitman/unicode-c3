@@ -4,6 +4,7 @@ module unicode::normalize @feat(!NO_UNICODE_NORMALIZATION);
 $featdef NO_UNICODE_NORMALIZATION;
 
 import unicode::encoding;
+import unicode::utf8;
 import unicode::decompose @public;
 import unicode::compose @public;
 import unicode::data @public;
@@ -38,7 +39,115 @@ enum UnicodeNormalizeQC : char
 	MAYBE
 }
 
+typedef UnicodeExactNormalizer = UnicodeNormalizer{EXACT};
+typedef UnicodeSSNormalizer = UnicodeNormalizer{STREAM_SAFE};
+
+struct UnicodeNormalizer <UnicodeNormalizeType TYPE>
+{
+	UnicodeNormalizationForm form;
+	UnicodeDecomposer{TYPE} decomp;
+	UnicodeComposer{TYPE} comp;
+}
+
 const char STREAM_SAFE_MAX = 30;
+
+<*
+ If true is returned, the iterator will not be initialized fully.
+
+ @return "Returns true if string is already fully normalized"
+         "(only if 'quick_check' is true)"
+ @return? check_form!, UnicodeIterator.seek!
+*>
+fn bool? UnicodeNormalizer.init(
+	&self,
+	Allocator allocator,
+	UnicodeIterator iter,
+	UnicodeNormalizationForm form,
+	bool quick_check = true
+)
+{
+	sz last_starter;
+	UnicodeNormalizeQC qc;
+
+	if (quick_check)
+	{
+		qc = check_form(iter, form, &last_starter)!;
+		if (qc == YES) return true;
+	}
+
+	if (qc == MAYBE) iter.seek(last_starter)!;
+	self.decomp.init(allocator, iter, form);
+	self.form = form;
+	if (form_is_compose(form))
+	{
+		self.comp.init(allocator, &self.decomp);
+	}
+	return false;
+}
+
+fn void UnicodeNormalizer.release(&self)
+{
+	self.decomp.release();
+	if (form_is_compose(self.form)) self.comp.release();
+}
+
+<*
+ Return the next codepoint
+
+ @return? UnicodeDecomposer{TYPE}.next!, UnicodeComposer{TYPE}.next!
+ @ensure unicode::codepoint_is_valid(return)
+*>
+fn Char32? UnicodeNormalizer.next(&self)
+{
+	Char32 cp;
+
+	if (form_is_compose(self.form))
+	{
+		cp = self.comp.next()!;
+	}
+	else
+	{
+		cp = self.decomp.next()!;
+	}
+	return cp;
+}
+
+struct Utf8Normalizer <.UnicodeNormalizer>
+{
+	inline UnicodeNormalizer niter;
+	Utf8Iterator iter;
+}
+
+fn bool? Utf8Normalizer.init(
+	&self,
+	Allocator allocator,
+	String str,
+	UnicodeNormalizationForm form,
+	bool quick_check = true,
+	UnicodeInvalidStrategy type = ERROR
+)
+{
+	self.iter.init(str, type);
+	return self.niter.init(allocator, &self.iter, form, quick_check);
+}
+
+struct UnicodeCodepointNormalizer <.UnicodeNormalizer>
+{
+	inline UnicodeNormalizer niter;
+	UnicodeCodepointIterator iter;
+}
+
+fn bool? UnicodeCodepointNormalizer.init(
+	&self,
+	Allocator allocator,
+	Char32[] codepoints,
+	UnicodeNormalizationForm form,
+	bool quick_check = true,
+)
+{
+	self.iter.init(codepoints);
+	return self.niter.init(allocator, &self.iter, form, quick_check);
+}
 
 <*
  Check if the string is in the given form, using the Quick Check algorithm
@@ -119,6 +228,14 @@ fn UnicodeNormalizeQC? check_form(
 macro form_is_compat(UnicodeNormalizationForm form)
 {
 	return form == NFKC || form == NFKD;
+}
+
+<*
+ Return true if the normalization form is NFC or NFKC.
+*>
+macro form_is_compose(UnicodeNormalizationForm form)
+{
+	return form == NFC || form == NFKC;
 }
 
 const UnicodeNormalizeQCProperty DEFAULT_QC @local = {
