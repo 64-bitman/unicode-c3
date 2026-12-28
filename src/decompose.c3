@@ -1,9 +1,11 @@
 <* Routines for decomposing Unicode text *>
 module unicode::decompose @feat(!NO_UNICODE_NORMALIZATION);
 
+import unicode::encoding;
 import unicode::utf16;
 import unicode::normalize @public;
 import unicode::data @public;
+import std::collections::list;
 
 bitstruct UnicodeDecomposeProperty : uint @private
 {
@@ -15,7 +17,7 @@ bitstruct UnicodeDecomposeProperty : uint @private
 
 enum UnicodeDecomposeTag : char
 {
-	NONE,
+	NONE, // Canonical
 	FONT,
 	NOBREAK,
 	INITIAL,
@@ -48,6 +50,137 @@ const Char32 L_COUNT @private = 19;
 const Char32 V_COUNT @private = 21;
 const Char32 T_COUNT @private = 28;
 const Char32 S_COUNT @private = L_COUNT * V_COUNT * T_COUNT;
+
+module unicode::decompose <UnicodeNormalizeAlgorithm ALGORITHM> @feat(!NO_UNICODE_NORMALIZATION);
+
+import unicode::encoding;
+import unicode::normalize @public;
+import std::collections::list;
+
+<*
+ Iterator for decomposing text. This also makes sure combining marks are in the
+ correct order.
+*>
+struct UnicodeDecomposer
+{
+	UnicodeIterator iter;
+	UnicodeNormalizationForm form;
+
+	List{Char32} buf;
+
+	sz idx; // Index of next codepoint to flush
+	sz ready_len; // Number of codepoints that are ready to be flushed
+
+	sz non_starters @if(ALGORITHM == STREAM_SAFE);
+}
+
+typedef UnicodeExactDecomposer = inline UnicodeDecomposer{EXACT};
+typedef UnicodeSSDecomposer = inline UnicodeDecomposer{STREAM_SAFE};
+
+fn void UnicodeDecomposer.init(
+	&self,
+	Allocator allocator,
+	UnicodeIterator iter,
+	UnicodeNormalizationForm form,
+)
+{
+	self.iter = iter;
+	self.form = form;
+
+	self.buf.init(allocator, initial_capacity: 30);
+}
+
+fn void UnicodeDecomposer.release(&self)
+{
+	self.buf.free();
+}
+
+fn Char32? UnicodeDecomposer.next(&self) @nodiscard
+{
+	while (self.idx == self.ready_len)
+	{
+		for (sz i = 0; i < self.ready_len; i++) self.buf.remove_first();
+		self.idx = self.ready_len = 0;
+
+		Char32 cp;
+
+		if (@try_catch(cp, self.iter.next(), NO_MORE_ELEMENT)!)
+		{
+			if (self.buf.len() == 0) return NO_MORE_ELEMENT~;
+
+			self.ready_len = self.buf.len();
+			continue;
+		}
+		push(self, cp);
+	}
+	return self.buf.get(self.idx++);
+}
+
+fn void push(UnicodeDecomposer* iter, Char32 cp) @local @inline
+{
+	Char32[MAX_DECOMPOSE_LEN] out;
+
+	$if ALGORITHM == STREAM_SAFE:
+		{
+			Char32[] seq = decompose_full(cp, iter.form, out[..]);
+
+			sz lead = 0;
+
+			// Get length of start and combining marks
+			foreach (cp : seq)
+			{
+				if (normalize::get_ccc(cp) == normalize::CCC_STARTER) break;
+				lead++;
+			}
+
+			if (iter.non_starters + lead > normalize::STREAM_SAFE_MAX)
+			{
+				iter.append(UnicodeCodepoint.CGJ);
+				iter.non_starters = 0;
+			}
+
+			foreach (cp : seq)
+			{
+				if (normalize::get_ccc(cp) == normalize::CCC_STARTER)
+				{
+					iter.non_starters = 0;
+					continue;
+				}
+				iter.non_starters++;
+			}
+		}
+	$endif
+
+	Char32[] seq = decompose_full(cp, iter.form, out[..]);
+
+	foreach (cp : seq) append(iter, cp);
+}
+
+fn void append(UnicodeDecomposer* iter, Char32 cp) @local
+{
+	UnicodeCCC ccc = normalize::get_ccc(cp);
+
+	if (ccc == normalize::CCC_STARTER)
+	{
+		iter.ready_len = i;
+		return;
+	}
+
+	foreach_r (idx, cp2 : iter.buf)
+	{
+		if (normalize::get_ccc(cp2) <= ccc)
+		{
+			iter.buf.insert_at(idx, cp);
+			break;
+		}
+	}
+}
+
+module unicode::decompose @feat(!NO_UNICODE_NORMALIZATION);
+
+import unicode::utf16;
+import unicode::normalize;
+import unicode::data @public;
 
 <*
  Return the raw UTF-16-LE decomposition sequence for the codepoint. If there is
