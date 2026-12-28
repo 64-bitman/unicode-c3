@@ -488,35 +488,30 @@ fn void test_iterator_basic() @test
 
 fn void test_iterator_ordering() @test
 {
-	// Acute (CCC 230) must move after dot below (CCC 220)
 	check_iterator(
 		UnicodeDecomposer{EXACT},
 		{ 'e', 0x0301, 0x0323 },
 		NFD,
 		{ 'e', 0x0323, 0x0301 }
 	);
-	// ...Also when the acute comes from a decomposition
 	check_iterator(
 		UnicodeDecomposer{EXACT},
 		{ 0x00E9, 0x0323 },
 		NFD,
 		{ 'e', 0x0323, 0x0301 }
 	);
-	// Equal CCC keeps the input order
 	check_iterator(
 		UnicodeDecomposer{EXACT},
 		{ 'a', 0x0301, 0x0300 },
 		NFD,
 		{ 'a', 0x0301, 0x0300 }
 	);
-	// Input that starts with marks
 	check_iterator(
 		UnicodeDecomposer{EXACT},
 		{ 0x0301, 0x0323 },
 		NFD,
 		{ 0x0323, 0x0301 }
 	);
-	// Marks never cross a starter
 	check_iterator(
 		UnicodeDecomposer{EXACT},
 		{ 'a', 0x0301, 'b', 0x0323 },
@@ -553,20 +548,17 @@ fn void test_iterator_stream_safe() @test
 		NFD,
 		two_runs[..]
 	);
-}
 
-fn void test_iterator_stream_safe_counts_nfkd() @test
-{
 	// U+FF9E is a starter, but its NFKD form (U+3099) is not. UAX #15 counts
 	// the NFKD form, so a CGJ is needed even when the output form is NFD.
-	Char32[32] input;
-	input[0] = 'a';
-	foreach (&c : input[1..30]) *c = 0x0301;
-	input[31] = 0xFF9E;
+	Char32[32] input2;
+	input2[0] = 'a';
+	foreach (&c : input2[1..30]) *c = 0x0301;
+	input2[31] = 0xFF9E;
 
-	Char32[33] want;
-	want[:31] = input[:31];
-	want[31] = UnicodeCodepoint.CGJ;
-	want[32] = 0xFF9E;
-	check_iterator(UnicodeDecomposer{STREAM_SAFE}, input[..], NFD, want[..]);
+	Char32[33] want2;
+	want2[:31] = input2[:31];
+	want2[31] = UnicodeCodepoint.CGJ;
+	want2[32] = 0xFF9E;
+	check_iterator(UnicodeDecomposer{STREAM_SAFE}, input2[..], NFD, want2[..]);
 }
