@@ -321,6 +321,8 @@ if __name__ == "__main__":
     # Maps composite to the two codepoints it canonically decomposes into
     canonical_pairs: dict[int, list[int]] = {}
 
+    decompositions: dict[int, list[int]] = {}   # before the unicode_data loop
+
     for cp, fields in unicode_data.read():
         casing = records.setdefault(cp, {}).setdefault("CASING", {})
 
@@ -333,7 +335,8 @@ if __name__ == "__main__":
             "Decomposition_Type/Mapping"
         )
 
-        max_decompose_len = max(max_decompose_len, len(decompose[1]))
+        # inside the loop, replacing line 336
+        decompositions[cp] = decompose[1]
 
         # Only canonical (untagged) pairs can be composed again
         if decompose[0] is None and len(decompose[1]) == 2:
@@ -355,6 +358,15 @@ if __name__ == "__main__":
             "ccc": fields.pop("Canonical_Combining_Class"),
         }
         decompose_table.extend(ushorts)
+
+    # Determines the max number of codepoints a codepoint can decompose to fully
+    def full_len(cp: int) -> int:
+        mapping = decompositions.get(cp)
+        if not mapping:          # can't be decomposed, so it counts as 1
+            return 1
+        return sum(full_len(c) for c in mapping)
+
+    max_decompose_len = max(map(full_len, decompositions))
 
     for cp, fields in derived_normalization_props.read():
         prop: str | None = fields["Property"]
