@@ -279,3 +279,192 @@ fn UnicodeNormalizeQC get_qc(
 			return prop.nfkd;
 	}
 }
+
+module unicode::normalize @feat(TESTING);
+
+import std::io;
+import unicode::utf8;
+import unicode::encoding;
+
+fn void test_iterator() @test => @pool()
+{
+	File fp = file::open(
+		$$PROJECT_PATH +++ "/data/ucd/NormalizationTest.txt",
+		"r"
+	)!!;
+
+	// Codepoints listed in part 1
+	bool[] listed = mem::temp_array(bool, unicode::N_CODEPOINTS);
+	bool part1;
+	sz lines;
+
+	while (try line = io::treadline(&fp))
+	{
+		if (line.len == 0 || line[0] == '#') continue;
+		if (line[0] == '@')
+		{
+			part1 = line.starts_with("@Part1");
+			continue;
+		}
+
+		String[] columns = line.tsplit(";");
+		Char32[][5] c;
+
+		for (sz i = 0; i < 5; i++)
+		{
+			String[] hex = columns[i].tsplit(" ", skip_empty: true);
+			c[i] = mem::temp_array(Char32, hex.len);
+			foreach (j, h : hex) c[i][j] = h.to_uint(base: 16)!!;
+		}
+
+		if (part1) listed[c[0][0]] = true;
+		lines++;
+
+		$foreach $idx, $mode : UnicodeNormalizeType::values:
+			for (sz i = 0; i < 3; i++)
+			{
+				expect{$mode}(NFC, c[i], c[1]);
+				expect{$mode}(NFD, c[i], c[2]);
+			}
+			for (sz i = 3; i < 5; i++)
+			{
+				expect{$mode}(NFC, c[i], c[3]);
+				expect{$mode}(NFD, c[i], c[4]);
+			}
+			for (sz i = 0; i < 5; i++)
+			{
+				expect{$mode}(NFKC, c[i], c[3]);
+				expect{$mode}(NFKD, c[i], c[4]);
+			}
+		$endforeach
+	}
+
+	test::@check(lines > 19000);
+
+	// Every codepoint not listed in part 1 is unchanged by all forms
+	for (Char32 cp = 0; cp < unicode::N_CODEPOINTS; cp++)
+	{
+		if (listed[cp] || !unicode::codepoint_is_valid(cp)) continue;
+
+		Char32[1] one = { cp };
+		foreach (form : UnicodeNormalizationForm::values)
+		{
+			if (get_qc(cp, form) == YES) continue;
+			expect{EXACT}(form, one[..], one[..]);
+		}
+	}
+}
+
+macro expect(
+	UnicodeNormalizationForm form,
+	Char32[] input,
+	Char32[] want
+) <UnicodeNormalizeType TYPE> @local => @pool()
+{
+	UnicodeCodepointNormalizer{TYPE} iter;
+
+	bool res = iter.init(tmem, input, form, quick_check: true)!!;
+
+	if (res)
+	{
+		test::eq(input, want);
+		return;
+	}
+
+	foreach (i, cp : want)
+	{
+		test::eq(iter.next()!!, cp);
+	}
+	test::@error(iter.next(), NO_MORE_ELEMENT);
+}
+
+fn void test_get_qc() @test
+{
+	test::eq(get_qc(0x00C5, NFC), UnicodeNormalizeQC.YES);
+	test::eq(get_qc(0x00C5, NFD), UnicodeNormalizeQC.NO);
+	test::eq(get_qc(0x0301, NFC), UnicodeNormalizeQC.MAYBE);
+	test::eq(get_qc(0x0301, NFD), UnicodeNormalizeQC.YES);
+	test::eq(get_qc(0x00B2, NFC), UnicodeNormalizeQC.YES);
+	test::eq(get_qc(0x00B2, NFKC), UnicodeNormalizeQC.NO);
+}
+
+fn void test_check_form() @test
+{
+	UnicodeCodepointIterator iter;
+	sz last_starter;
+
+	Char32[] plain = { 'a', 'b' };
+	iter.init(plain);
+	test::eq(check_form(&iter, NFC, &last_starter)!!, UnicodeNormalizeQC.YES);
+
+	Char32[] composed = { 0x00E9 };
+	iter.init(composed);
+	test::eq(check_form(&iter, NFD, &last_starter)!!, UnicodeNormalizeQC.NO);
+
+	Char32[] unordered = { 'a', 0x0301, 0x0323 };
+	iter.init(unordered);
+	test::eq(check_form(&iter, NFD, &last_starter)!!, UnicodeNormalizeQC.NO);
+
+	Char32[] maybe = { 'x', 'e', 0x0301 };
+	iter.init(maybe);
+	test::eq(check_form(&iter, NFC, &last_starter)!!, UnicodeNormalizeQC.MAYBE);
+	test::eq(last_starter, 1);
+	// The iterator should not be advanced in the end
+	test::eq(iter.current_offset(), 0);
+}
+
+fn void test_all_forms() @test
+{
+	Char32[] input = { 0x00C5, 0x00B2 };
+
+	check_normalize(input, NFC, { 0x00C5, 0x00B2 });
+	check_normalize(input, NFD, { 0x0041, 0x030A, 0x00B2 });
+	check_normalize(input, NFKC, { 0x00C5, '2' });
+	check_normalize(input, NFKD, { 0x0041, 0x030A, '2' });
+}
+
+fn void test_stream_safe_normalizer() @test
+{
+	// 'a' followed by 31 acute accents
+	Char32[2 + STREAM_SAFE_MAX] input;
+
+	input[0] = 'a';
+	foreach (&c : input[1..]) *c = 0x0301;
+
+	UnicodeCodepointNormalizer{STREAM_SAFE} n;
+
+	n.init(mem, input[..], NFD, quick_check: false)!!;
+	defer n.release();
+
+	foreach (cp : input[:31]) test::eq(n.next()!!, cp);
+	test::eq(n.next()!!, (Char32)UnicodeCodepoint.CGJ);
+	test::eq(n.next()!!, (Char32)0x0301);
+	test::@error(n.next(), NO_MORE_ELEMENT);
+
+	// Exactly 30 accents is stream safe
+	UnicodeCodepointNormalizer{STREAM_SAFE} ok;
+	test::eq(ok.init(mem, input[:31], NFD)!!, true);
+}
+
+macro check_normalize(
+	Char32[] input,
+	UnicodeNormalizationForm form,
+	Char32[] want
+) @local => @pool()
+{
+	foreach (quick : (bool[]){ false, true })
+	{
+		UnicodeCodepointNormalizer{EXACT} n;
+		bool unchanged = n.init(mem, input, form, quick_check: quick)!!;
+
+		if (unchanged)
+		{
+			test::eq(input, want);
+			continue;
+		}
+		defer n.release();
+
+		foreach (cp : want) test::eq(n.next()!!, cp);
+		test::@error(n.next(), NO_MORE_ELEMENT);
+	}
+}
