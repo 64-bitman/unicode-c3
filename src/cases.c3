@@ -1,5 +1,6 @@
 <* Routines for handling cases of codepoints *>
-module unicode::cases @feat(!NO_UNICODE_CASING);
+module unicode::cases @feat(!NO_UNICODE_CASING & !NO_UNICODE_CATEGORIES
+	& !NO_UNICODE_PROPERTIES);
 
 $featdef NO_UNICODE_CASING;
 
