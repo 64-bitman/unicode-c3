@@ -25,7 +25,7 @@ enum UnicodeNormalizationForm : char
 	NFKD
 }
 
-enum UnicodeNormalizeAlgorithm : char
+enum UnicodeNormalizeType : char
 {
 	EXACT,
 	STREAM_SAFE

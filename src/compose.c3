@@ -18,7 +18,7 @@ bitstruct UnicodeComposeProperty : uint @private
 
 const UnicodeCCC CCC_STARTER = (UnicodeCCC)0;
 
-module unicode::compose <UnicodeNormalizeAlgorithm ALGORITHM> @feat(!NO_UNICODE_NORMALIZATION);
+module unicode::compose <UnicodeNormalizeType ALGORITHM> @feat(!NO_UNICODE_NORMALIZATION);
 
 import unicode::decompose @public;
 import unicode::normalize @public;

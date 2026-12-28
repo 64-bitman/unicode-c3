@@ -54,7 +54,7 @@ const Char32 S_COUNT @private = L_COUNT * V_COUNT * T_COUNT;
 typedef UnicodeExactDecomposer = inline UnicodeDecomposer{EXACT};
 typedef UnicodeSSDecomposer = inline UnicodeDecomposer{STREAM_SAFE};
 
-module unicode::decompose <UnicodeNormalizeAlgorithm ALGORITHM> @feat(!NO_UNICODE_NORMALIZATION);
+module unicode::decompose <UnicodeNormalizeType TYPE> @feat(!NO_UNICODE_NORMALIZATION);
 
 import unicode::encoding;
 import unicode::compose @public;
@@ -75,7 +75,7 @@ struct UnicodeDecomposer
 	sz idx; // Index of next codepoint to flush
 	sz ready_len; // Number of codepoints that are ready to be flushed
 
-	sz non_starters @if(ALGORITHM == STREAM_SAFE);
+	sz non_starters @if(TYPE == STREAM_SAFE);
 }
 
 fn void UnicodeDecomposer.init(
@@ -121,7 +121,7 @@ fn void push(UnicodeDecomposer* iter, Char32 cp) @local @inline
 {
 	Char32[MAX_DECOMPOSE_LEN] out;
 
-	$if ALGORITHM == STREAM_SAFE:
+	$if TYPE == STREAM_SAFE:
 		{
 			// Compatibility mappings are used to count
 			Char32[] seq = decompose_full(cp, NFKD, out[..]);
@@ -457,32 +457,27 @@ macro check_iterator(
 
 fn void test_iterator_basic() @test
 {
+	check_iterator(UnicodeDecomposer{UnicodeNormalizeType.EXACT}, {}, NFD, {});
 	check_iterator(
-		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
-		{},
-		NFD,
-		{}
-	);
-	check_iterator(
-		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		UnicodeDecomposer{UnicodeNormalizeType.EXACT},
 		{ 'a', 'b' },
 		NFD,
 		{ 'a', 'b' }
 	);
 	check_iterator(
-		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		UnicodeDecomposer{UnicodeNormalizeType.EXACT},
 		{ 0x00C5, 'x' },
 		NFD,
 		{ 0x0041, 0x030A, 'x' }
 	);
 	check_iterator(
-		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		UnicodeDecomposer{UnicodeNormalizeType.EXACT},
 		{ 0x00B2 },
 		NFD,
 		{ 0x00B2 }
 	);
 	check_iterator(
-		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		UnicodeDecomposer{UnicodeNormalizeType.EXACT},
 		{ 0x00B2 },
 		NFKD,
 		{ '2' }
@@ -493,35 +488,35 @@ fn void test_iterator_ordering() @test
 {
 	// Acute (CCC 230) must move after dot below (CCC 220)
 	check_iterator(
-		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		UnicodeDecomposer{UnicodeNormalizeType.EXACT},
 		{ 'e', 0x0301, 0x0323 },
 		NFD,
 		{ 'e', 0x0323, 0x0301 }
 	);
 	// ...Also when the acute comes from a decomposition
 	check_iterator(
-		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		UnicodeDecomposer{UnicodeNormalizeType.EXACT},
 		{ 0x00E9, 0x0323 },
 		NFD,
 		{ 'e', 0x0323, 0x0301 }
 	);
 	// Equal CCC keeps the input order
 	check_iterator(
-		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		UnicodeDecomposer{UnicodeNormalizeType.EXACT},
 		{ 'a', 0x0301, 0x0300 },
 		NFD,
 		{ 'a', 0x0301, 0x0300 }
 	);
 	// Input that starts with marks
 	check_iterator(
-		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		UnicodeDecomposer{UnicodeNormalizeType.EXACT},
 		{ 0x0301, 0x0323 },
 		NFD,
 		{ 0x0323, 0x0301 }
 	);
 	// Marks never cross a starter
 	check_iterator(
-		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		UnicodeDecomposer{UnicodeNormalizeType.EXACT},
 		{ 'a', 0x0301, 'b', 0x0323 },
 		NFD,
 		{ 'a', 0x0301, 'b', 0x0323 }
@@ -537,7 +532,7 @@ fn void test_iterator_stream_safe() @test
 
 	// 30 non-starters are allowed
 	check_iterator(
-		UnicodeDecomposer{UnicodeNormalizeAlgorithm.STREAM_SAFE},
+		UnicodeDecomposer{UnicodeNormalizeType.STREAM_SAFE},
 		input[:31],
 		NFD,
 		input[:31]
@@ -549,14 +544,14 @@ fn void test_iterator_stream_safe() @test
 	want[31] = UnicodeCodepoint.CGJ;
 	want[32] = 0x0301;
 	check_iterator(
-		UnicodeDecomposer{UnicodeNormalizeAlgorithm.STREAM_SAFE},
+		UnicodeDecomposer{UnicodeNormalizeType.STREAM_SAFE},
 		input[..],
 		NFD,
 		want[..]
 	);
 
 	check_iterator(
-		UnicodeDecomposer{UnicodeNormalizeAlgorithm.EXACT},
+		UnicodeDecomposer{UnicodeNormalizeType.EXACT},
 		input[..],
 		NFD,
 		input[..]
@@ -566,7 +561,7 @@ fn void test_iterator_stream_safe() @test
 	two_runs[:31] = input[:31];
 	two_runs[31..] = input[:31];
 	check_iterator(
-		UnicodeDecomposer{UnicodeNormalizeAlgorithm.STREAM_SAFE},
+		UnicodeDecomposer{UnicodeNormalizeType.STREAM_SAFE},
 		two_runs[..],
 		NFD,
 		two_runs[..]
@@ -587,7 +582,7 @@ fn void test_iterator_stream_safe_counts_nfkd() @test
 	want[31] = UnicodeCodepoint.CGJ;
 	want[32] = 0xFF9E;
 	check_iterator(
-		UnicodeDecomposer{UnicodeNormalizeAlgorithm.STREAM_SAFE},
+		UnicodeDecomposer{UnicodeNormalizeType.STREAM_SAFE},
 		input[..],
 		NFD,
 		want[..]
