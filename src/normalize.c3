@@ -155,6 +155,14 @@ fn Char32? get_combined(Char32 first, Char32 second) @private
 }
 
 <*
+ Return true if the normalization form is NFKC or NFKD.
+*>
+macro form_is_compat(UnicodeNormalizationForm form)
+{
+	return form == NFKC || form == NFKD;
+}
+
+<*
  Get canonical combining class for a codepoint. Zero is returned by default
  (starter).
 
