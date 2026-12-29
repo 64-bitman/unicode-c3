@@ -29,7 +29,7 @@ interface UnicodeView
 <* Represents an iterator that processes a view *>
 interface UnicodeIterator
 {
-	fn Char32? next();
+	fn Char32? process();
 }
 
 constset UnicodeDirection : inline ichar

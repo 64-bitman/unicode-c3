@@ -62,7 +62,7 @@ fn void UnicodeFoldIterator.reset(&self)
 	self.buflen = self.bufoff = 0;
 }
 
-fn Char32? UnicodeFoldIterator.next(&self) @dynamic @nodiscard
+fn Char32? UnicodeFoldIterator.process(&self) @dynamic @nodiscard
 {
 	if (self.bufoff < self.buflen)
 	{
@@ -304,11 +304,11 @@ macro bool folds_to(
 
 	foreach (cp : want)
 	{
-		if (fold.next()!! != cp) return false;
+		if (fold.process()!! != cp) return false;
 	}
 
 	// Nothing should be left over
-	Char32? extra = fold.next();
+	Char32? extra = fold.process();
 	if (catch err = extra) return err == NO_MORE_ELEMENT;
 	return false;
 }

@@ -83,7 +83,7 @@ fn void UnicodeCaseIterator.reset(&self)
 <*
  @return? case_next_codepoint!, UnicodeView.next!
 *>
-fn Char32? UnicodeCaseIterator.next(&self) @dynamic
+fn Char32? UnicodeCaseIterator.process(&self) @dynamic
 {
 	if (self.bufoff < self.buflen)
 	{
@@ -331,7 +331,7 @@ fn void? to_full_case_dstr(
 
 	iter.init(view, case_t);
 
-	while (!@try_catch(cp, iter.next(), NO_MORE_ELEMENT)!)
+	while (!@try_catch(cp, iter.process(), NO_MORE_ELEMENT)!)
 	{
 		dstr.append_char32(cp);
 	}

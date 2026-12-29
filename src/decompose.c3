@@ -104,7 +104,7 @@ fn void UnicodeDecomposer.release(&self)
  @return? UnicodeView.next!
  @ensure unicode::codepoint_is_valid(return)
 *>
-fn Char32? UnicodeDecomposer.next(&self) @dynamic @nodiscard
+fn Char32? UnicodeDecomposer.process(&self) @dynamic @nodiscard
 {
 	while (self.idx == self.ready_len)
 	{
@@ -435,13 +435,13 @@ macro check_iterator(
 	d.init(mem, &view, form);
 	defer d.release();
 
-	foreach (cp : cmp) test::eq(d.next()!!, cp);
+	foreach (cp : cmp) test::eq(d.process()!!, cp);
 
 	// Must be finished, and stay finished
 	for (int i = 0; i < 2; i++)
 	{
-		Char32? end = d.next();
-		test::@error(d.next(), NO_MORE_ELEMENT);
+		Char32? end = d.process();
+		test::@error(d.process(), NO_MORE_ELEMENT);
 	}
 }
 

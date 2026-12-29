@@ -97,10 +97,10 @@ fn void UnicodeNormalizer.release(&self)
 <*
  Return the next codepoint
 
- @return? UnicodeDecomposer{TYPE}.next!, UnicodeComposer{TYPE}.next!
+ @return? UnicodeDecomposer{TYPE}.process!, UnicodeComposer{TYPE}.process!
  @ensure unicode::codepoint_is_valid(return)
 *>
-fn Char32? UnicodeNormalizer.next(&self) @dynamic
+fn Char32? UnicodeNormalizer.process(&self) @dynamic
 {
 	Char32 cp;
 
@@ -111,11 +111,11 @@ fn Char32? UnicodeNormalizer.next(&self) @dynamic
 
 	if (form_is_compose(self.form))
 	{
-		cp = self.comp.next()!;
+		cp = self.comp.process()!;
 	}
 	else
 	{
-		cp = self.decomp.next()!;
+		cp = self.decomp.process()!;
 	}
 	return cp;
 }
@@ -378,9 +378,9 @@ macro expect(
 
 	foreach (i, cp : want)
 	{
-		test::eq(iter.next()!!, cp);
+		test::eq(iter.process()!!, cp);
 	}
-	test::@error(iter.next(), NO_MORE_ELEMENT);
+	test::@error(iter.process(), NO_MORE_ELEMENT);
 }
 
 fn void test_get_qc() @test
@@ -430,10 +430,10 @@ fn void test_stream_safe_normalizer() @test
 	n.init(mem, input[..], NFD, quick_check: false)!!;
 	defer n.release();
 
-	foreach (cp : input[:31]) test::eq(n.next()!!, cp);
-	test::eq(n.next()!!, (Char32)UnicodeCodepoint.CGJ);
-	test::eq(n.next()!!, (Char32)0x0301);
-	test::@error(n.next(), NO_MORE_ELEMENT);
+	foreach (cp : input[:31]) test::eq(n.process()!!, cp);
+	test::eq(n.process()!!, (Char32)UnicodeCodepoint.CGJ);
+	test::eq(n.process()!!, (Char32)0x0301);
+	test::@error(n.process(), NO_MORE_ELEMENT);
 
 	// Exactly 30 accents is stream safe
 	UnicodeCodepointNormalizer{STREAM_SAFE} ok;

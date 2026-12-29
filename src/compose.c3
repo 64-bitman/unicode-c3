@@ -29,7 +29,7 @@ import unicode::normalize @public;
 import std::collections::list;
 
 <* Transforms decomposed text into composed text (NFC and NFKC) *>
-struct UnicodeComposer
+struct UnicodeComposer (UnicodeIterator)
 {
 	UnicodeIterator iter;
 
@@ -62,10 +62,10 @@ fn void UnicodeComposer.release(&self)
 <*
  Return the next codepoint
 
- @return? UnicodeDecomposer{TYPE}.next!
+ @return? UnicodeDecomposer{TYPE}.process!
  @ensure unicode::codepoint_is_valid(return)
 *>
-fn Char32? UnicodeComposer.next(&self) @nodiscard
+fn Char32? UnicodeComposer.process(&self) @dynamic @nodiscard
 {
 	while (self.idx == self.out.len())
 	{
@@ -74,7 +74,7 @@ fn Char32? UnicodeComposer.next(&self) @nodiscard
 		self.out.clear();
 		self.idx = 0;
 
-		if (@try_catch(cp, self.iter.next(), NO_MORE_ELEMENT)!)
+		if (@try_catch(cp, self.iter.process(), NO_MORE_ELEMENT)!)
 		{
 			if (self.starter != Char32::max)
 			{
@@ -311,12 +311,12 @@ macro check_composer(
 	comp.init(mem, &decomp);
 	defer comp.release();
 
-	foreach (cp : cmp) test::eq(comp.next()!!, cp);
+	foreach (cp : cmp) test::eq(comp.process()!!, cp);
 
 	// Must be finished, and stay finished
 	for (int i = 0; i < 2; i++)
 	{
-		test::@error(comp.next(), NO_MORE_ELEMENT);
+		test::@error(comp.process(), NO_MORE_ELEMENT);
 	}
 }
 
@@ -406,6 +406,6 @@ fn void test_iterator_stream_safe() @test
 	want[30] = UnicodeCodepoint.CGJ;
 	want[31] = 0x0301;
 
-	foreach (cp : want) test::eq(comp.next()!!, cp);
-	test::@error(comp.next(), NO_MORE_ELEMENT);
+	foreach (cp : want) test::eq(comp.process()!!, cp);
+	test::@error(comp.process(), NO_MORE_ELEMENT);
 }
