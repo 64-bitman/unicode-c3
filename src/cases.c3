@@ -71,6 +71,16 @@ fn void UnicodeCaseIterator.init(&self, UnicodeView view, UnicodeCase case_t)
 }
 
 <*
+ Note that this does not reset the backing view
+*>
+fn void UnicodeCaseIterator.reset(&self)
+{
+	self.idx = 0;
+	self.seg = {};
+	self.bufoff = self.buflen = 0;
+}
+
+<*
  @return? case_next_codepoint!, UnicodeView.next!
 *>
 fn Char32? UnicodeCaseIterator.next(&self) @dynamic
