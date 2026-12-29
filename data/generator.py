@@ -1,4 +1,3 @@
-from matplotlib.pylab import isin
 import json
 import re
 from collections.abc import Callable, Iterator
@@ -346,7 +345,6 @@ if __name__ == "__main__":
             "Decomposition_Type/Mapping"
         )
 
-        # inside the loop, replacing line 336
         decompositions[cp] = decompose[1]
 
         # Only canonical (untagged) pairs can be composed again
@@ -374,6 +372,12 @@ if __name__ == "__main__":
 
     max_decompose_len = max(map(full_len, decompositions))
 
+    ident_case_table: list[int] = []
+    # Maps each NFKC_CF sequence to where it is in "ident_case_table"
+    ident_case_index: dict[tuple[int, ...], int] = {}
+    # In codepoints, over both CaseFolding.txt and NFKC_CF
+    max_case_fold_len = 0
+
     for cp, fields in derived_normalization_props.read():
         prop: str | None = fields["Property"]
         val: str | None = fields["Value"]
@@ -385,6 +389,32 @@ if __name__ == "__main__":
 
         if prop == "Full_Composition_Exclusion":
             info["exclusion"] = True
+            continue
+
+        if prop == "NFKC_CF":
+            if val is not None:
+                cps = [int(c, base=16) for c in val.split()]
+            else:
+                cps = None
+            cps_len = len(cps or [])
+            max_case_fold_len = max(max_case_fold_len, cps_len)
+
+            assert cps_len > 0 or cps is None
+
+            if cps is None:
+                idx = 1  # Marks "maps to nothing"
+            else:
+                key = tuple(cps)
+
+                # Only add sequences that are not in the table yet
+                if key not in ident_case_index:
+                    ident_case_index[key] = len(ident_case_table)
+                    ident_case_table.extend(cps)
+
+                idx = ident_case_index[key]
+
+            info["nfkc_casefold_idx"] = idx
+            info["nfkc_casefold_len"] = cps_len
             continue
 
         valmap = {"Y": "YES", "N": "NO", "M": "MAYBE"}
@@ -480,7 +510,6 @@ if __name__ == "__main__":
 
     simple_case_folding_table: list[int] = []
     full_case_folding_table: list[int] = []
-    max_case_fold_len = 0
 
     for cp, fields in case_folding.read():
         status: str = fields["Status"]
@@ -707,7 +736,7 @@ if __name__ == "__main__":
         if r.get("comb_is_second"):
             val += "\t\t.is_second = true,\n"
         if r.get("exclusion"):
-            val += "\t\t.exclusion = true,\n"
+            val += "\t\t.exclusion = true\n"
         val += "\t},"
 
         print(val)
@@ -760,6 +789,27 @@ if __name__ == "__main__":
     print()
 
     print(
+        "const Char32[*] NFKC_CASEFOLD_TABLE @feat(!NO_UNICODE_NORMALIZATION) = {"
+    )
+    for cp in ident_case_table:
+        print(f"\t0x{cp:04x},")
+
+    print("};")
+    print()
+
+    print(
+        "const UnicodeNFKCCaseFoldProperty[*] NFKC_FOLD_PROPS @feat(!NO_UNICODE_CASE_FOLDING) = {"
+    )
+
+    for info in uniq_norms:
+        print(
+            f"\t{{.index = {info.get('nfkc_casefold_idx', 0)}, .len = {info.get('nfkc_casefold_len', 0)}}},"
+        )
+
+    print("};")
+    print()
+
+    print(
         "const UnicodeCaseFoldProperty[*] FOLD_PROPS @feat(!NO_UNICODE_CASE_FOLDING) = {"
     )
     for r in uniq_records:
@@ -792,7 +842,7 @@ if __name__ == "__main__":
     )
     print()
     print(
-        '	$if $table_name == "DECOMPOSE_PROPS" || $table_name == "COMPOSE_PROPS" || $table_name == "QC_PROPS":'
+        '	$if $table_name == "DECOMPOSE_PROPS" || $table_name == "COMPOSE_PROPS" || $table_name == "QC_PROPS" || $table_name == "NFKC_FOLD_PROPS":'
     )
     print("		ushort s1 = NORM_STAGE1[codepoint / BLOCK_SIZE];")
     print("		ushort s2 = NORM_STAGE2[s1 + codepoint % BLOCK_SIZE];")

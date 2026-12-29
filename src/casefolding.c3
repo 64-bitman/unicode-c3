@@ -1,3 +1,4 @@
+<* Routines for case folding text *>
 module unicode::casefolding @feat(!NO_UNICODE_CASE_FOLDING);
 
 $featdef NO_UNICODE_CASE_FOLDING;
@@ -18,6 +19,15 @@ bitstruct UnicodeCaseFoldProperty : char[3] @private
 	char len2 : 21..22;
 }
 
+bitstruct UnicodeNFKCCaseFoldProperty : char[3] @private
+{
+	// There are two cases if "len" is zero:
+	// - "index" is 0, no mapping
+	// - "index" is 1, mapping is an empty string
+	ushort index : 0..15;
+	char len : 16..23;
+}
+
 enum UnicodeCaseFoldStatus : char
 {
 	NONE,        // Maps to itself
@@ -27,11 +37,18 @@ enum UnicodeCaseFoldStatus : char
 	FULL_SIMPLE, // Both full and simple
 }
 
+enum UnicodeCaseFoldType : char
+{
+	FULL,
+	SIMPLE,
+	NFKC, // Use NFKC_Casefold mappings, then normalize to NFC
+}
+
 <* Wraps an iterator and case folds each codepoint *>
 struct UnicodeFoldIterator (UnicodeIterator)
 {
 	UnicodeIterator iter;
-	UnicodeCaseFoldStatus type;
+	UnicodeCaseFoldType type;
 	Char32[MAX_FOLD_LEN] buf;
 	char buflen;
 	char bufoff;
@@ -41,12 +58,11 @@ const char MAX_FOLD_LEN = data::MAX_FOLD_LEN;
 
 <*
  @param [&inout] iter
- @require type == FULL || type == SIMPLE
 *>
 fn void UnicodeFoldIterator.init(
 	&self,
 	UnicodeIterator iter,
-	UnicodeCaseFoldStatus type = FULL
+	UnicodeCaseFoldType type = FULL
 )
 {
 	self.iter = iter;
@@ -55,7 +71,7 @@ fn void UnicodeFoldIterator.init(
 }
 
 <*
- Note that this does not reset the backing view
+ Note that this does not reset the backing iterator
 *>
 fn void UnicodeFoldIterator.reset(&self)
 {
@@ -69,15 +85,20 @@ fn Char32? UnicodeFoldIterator.process(&self) @dynamic @nodiscard
 		return self.buf[self.bufoff++];
 	}
 
-	Char32[] seq = fold_next_codepoint(self.type, self.iter, self.buf[..])!;
-
-	if (seq.ptr != &self.buf)
+	// Must loop, because NFKC_Casefold can map to an empty string
+	self.buflen = 0;
+	while (self.buflen == 0)
 	{
-		foreach (idx, cp : seq) self.buf[idx] = cp;
-	}
+		Char32[] seq = fold_next_codepoint(self.type, self.iter, self.buf[..])!;
 
-	self.bufoff = 0;
-	self.buflen = (char)seq.len;
+		if (seq.ptr != &self.buf)
+		{
+			foreach (idx, cp : seq) self.buf[idx] = cp;
+		}
+
+		self.bufoff = 0;
+		self.buflen = (char)seq.len;
+	}
 
 	return self.buf[self.bufoff++];
 }
@@ -87,13 +108,12 @@ fn Char32? UnicodeFoldIterator.process(&self) @dynamic @nodiscard
  next codepoint.
 
  @param [&inout] iter
- @require type == FULL || type == SIMPLE
  @require ptr.len >= MAX_FOLD_LEN
  @return "Note that returned slice will not always be from 'ptr'"
  @return? UnicodeView.next!
 *>
 fn Char32[]? fold_next_codepoint(
-	UnicodeCaseFoldStatus type,
+	UnicodeCaseFoldType type,
 	UnicodeIterator iter,
 	Char32[] ptr
 ) @nodiscard
@@ -109,6 +129,10 @@ fn Char32[]? fold_next_codepoint(
 	if (type == FULL)
 	{
 		return get_full_fold(cp, ptr);
+	}
+	else if (type == NFKC)
+	{
+		return get_nfkc_fold(cp, ptr);
 	}
 
 	ptr[0] = get_simple_fold(cp);
@@ -142,19 +166,7 @@ fn Char32[] get_full_fold(Char32 codepoint, Char32[] ptr) @nodiscard
 		return data::FULL_FOLD_TABLE[prop.index2:prop.len2];
 	}
 
-	Char32 cp;
-
-	if (prop.len == 0)
-	{
-		cp = cases::to_case(LOWER, codepoint);
-	}
-	else
-	{
-		assert(prop.len == 1);
-		cp = data::SIMPLE_FOLD_TABLE[prop.index];
-	}
-
-	ptr[0] = cp;
+	ptr[0] = get_simple_fold(codepoint);
 	return ptr[:1];
 }
 
@@ -182,6 +194,36 @@ fn Char32 get_simple_fold(Char32 codepoint) @nodiscard
 
 	assert(prop.len == 1);
 	return data::SIMPLE_FOLD_TABLE[prop.index];
+}
+
+<*
+ Return the NFKC_Casefold mapping for the codepoint, or an empty slice if the
+ mapping maps to an empty string. A codepoint with no mapping is returned.
+
+ @require ptr.len >= MAX_FOLD_LEN
+ @require unicode::codepoint_is_valid(codepoint)
+ @return "Note that returned slice will not always be from 'ptr'"
+*>
+fn Char32[] get_nfkc_fold(Char32 codepoint, Char32[] ptr) @nodiscard
+{
+	UnicodeNFKCCaseFoldProperty prop = data::@get_value(
+		"NFKC_FOLD_PROPS",
+		codepoint
+	) ?? {};
+
+	if (prop.len == 0)
+	{
+		if (prop.index == 1)
+		{
+			return {};
+		}
+
+		assert(prop.index == 0);
+		ptr[0] = codepoint;
+		return ptr[:1];
+	}
+
+	return data::NFKC_CASEFOLD_TABLE[prop.index:prop.len];
 }
 
 <*
@@ -276,7 +318,6 @@ fn void test_full_lengths() @test
 		(Char32[]){ 0x03B9, 0x0308, 0x0301 }
 	);
 
-	// Full and simple give different results
 	test::eq(get_full_fold(0x1F88, buf[..]), (Char32[]){ 0x1F00, 0x03B9 });
 	test::eq(get_simple_fold(0x1F88), (Char32)0x1F80);
 }
@@ -291,11 +332,55 @@ fn void test_iterator() @test
 	test::@check(folds_to("\u1E9E", (Char32[]){ 0x00DF }, SIMPLE));
 }
 
-macro bool folds_to(
-	String str,
-	Char32[] want,
-	UnicodeCaseFoldStatus type
-) @local
+fn void test_nfkc() @test
+{
+	Char32[MAX_FOLD_LEN] buf;
+
+	test::eq(get_nfkc_fold('A', buf[..]), (Char32[]){ 'a' });
+	test::eq(get_nfkc_fold(0x00DF, buf[..]), (Char32[]){ 's', 's' });
+	test::eq(get_nfkc_fold(0x0130, buf[..]), (Char32[]){ 0x0069, 0x0307 });
+
+	test::eq(get_nfkc_fold(0x2460, buf[..]), (Char32[]){ '1' });
+	test::eq(get_nfkc_fold(0xFF21, buf[..]), (Char32[]){ 'a' });
+	test::eq(get_nfkc_fold(0xFB01, buf[..]), (Char32[]){ 'f', 'i' });
+	test::eq(
+		get_nfkc_fold(0x2163, buf[..]),
+		(Char32[]){ 'i', 'v' }
+	); // Roman numeral four
+	test::eq(get_nfkc_fold(0x00BD, buf[..]), (Char32[]){ '1', 0x2044, '2' });
+	test::eq(get_nfkc_fold(0x212B, buf[..]), (Char32[]){ 0x00E5 });
+
+	// No mapping returns the codepoint itself
+	test::eq(get_nfkc_fold('a', buf[..]), (Char32[]){ 'a' });
+	test::eq(get_nfkc_fold('5', buf[..]), (Char32[]){ '5' });
+}
+
+fn void test_iterator_nfkc() @test
+{
+	test::@check(folds_to("", (Char32[]){}, NFKC));
+
+	// Unmapped codepoints pass through unchanged
+	test::@check(folds_to("a5", (Char32[]){ 'a', '5' }, NFKC));
+
+	test::@check(folds_to("Aß1", (Char32[]){ 'a', 's', 's', '1' }, NFKC));
+	test::@check(folds_to("\u2460\uFF21x", (Char32[]){ '1', 'a', 'x' }, NFKC));
+	test::@check(folds_to("\u00BD", (Char32[]){ '1', 0x2044, '2' }, NFKC));
+	test::@check(folds_to("a\u00ADb", (Char32[]){ 'a', 'b' }, NFKC));
+
+	test::@check(
+		folds_to(
+			"\uFDFAa",
+			(Char32[]){
+				0x0635, 0x0644, 0x0649, 0x0020, 0x0627, 0x0644, 0x0644, 0x0647,
+				0x0020, 0x0639, 0x0644, 0x064A, 0x0647, 0x0020, 0x0648, 0x0633,
+				0x0644, 0x0645, 'a'
+			},
+			NFKC
+		)
+	);
+}
+
+macro bool folds_to(String str, Char32[] want, UnicodeCaseFoldType type) @local
 {
 	Utf8View view;
 	view.init(str);
