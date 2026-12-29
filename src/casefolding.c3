@@ -45,12 +45,20 @@ fn Char32[]? fold_next_codepoint(
 	Char32[] ptr
 ) @nodiscard
 {
-	if (type == FULL)
+	Char32 cp = iter.next()!;
+
+	if (!unicode::codepoint_is_valid(cp))
 	{
-		return get_full_fold(iter.next()!, ptr);
+		ptr[0] = cp;
+		return ptr[:1];
 	}
 
-	ptr[0] = get_simple_fold(iter.next()!);
+	if (type == FULL)
+	{
+		return get_full_fold(cp, ptr);
+	}
+
+	ptr[0] = get_simple_fold(cp);
 	return ptr[:1];
 }
 
