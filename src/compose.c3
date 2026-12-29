@@ -43,11 +43,7 @@ struct UnicodeComposer
  @param [&inout] allocator
  @param [&inout] iter
 *>
-fn void UnicodeComposer.init(
-	&self,
-	Allocator allocator,
-	UnicodeDecomposer{TYPE}* iter
-)
+fn void UnicodeComposer.init(&self, Allocator allocator, UnicodeIterator iter)
 {
 	self.iter = iter;
 	self.starter = Char32::max;
