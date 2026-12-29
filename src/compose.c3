@@ -40,6 +40,7 @@ struct UnicodeComposer
 }
 
 <*
+ @param [&inout] allocator
  @param [&inout] iter
 *>
 fn void UnicodeComposer.init(

@@ -77,6 +77,7 @@ struct UnicodeDecomposer (UnicodeIterator)
 }
 
 <*
+ @param [&inout] allocator
  @param [&inout] view
 *>
 fn void UnicodeDecomposer.init(

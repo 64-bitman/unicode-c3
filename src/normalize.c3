@@ -55,6 +55,8 @@ const char STREAM_SAFE_MAX = 30;
 <*
  If true is returned, the iterator will not be initialized fully.
 
+ @param [&inout] allocator
+ @param [&inout] view
  @return "Returns true if string is already fully normalized"
          "(only if 'quick_check' is true)"
  @return? check_form!
