@@ -27,7 +27,60 @@ enum UnicodeCaseFoldStatus : char
 	FULL_SIMPLE, // Both full and simple
 }
 
+<* Iterates over a view and case folds each codepoint *>
+struct UnicodeFoldIterator (UnicodeIterator)
+{
+	UnicodeView view;
+	UnicodeCaseFoldStatus type;
+	Char32[MAX_FOLD_LEN] buf;
+	char buflen;
+	char bufoff;
+}
+
 const char MAX_FOLD_LEN = data::MAX_FOLD_LEN;
+
+<*
+ @param [&inout] view
+ @require type == FULL || type == SIMPLE
+*>
+fn void UnicodeFoldIterator.init(
+	&self,
+	UnicodeView view,
+	UnicodeCaseFoldStatus type = FULL
+)
+{
+	self.view = view;
+	self.type = type;
+	self.buflen = self.bufoff = 0;
+}
+
+<*
+ Note that this does not reset the backing view
+*>
+fn void UnicodeFoldIterator.reset(&self)
+{
+	self.buflen = self.bufoff = 0;
+}
+
+fn Char32? UnicodeFoldIterator.next(&self) @dynamic @nodiscard
+{
+	if (self.bufoff < self.buflen)
+	{
+		return self.buf[self.bufoff++];
+	}
+
+	Char32[] seq = fold_next_codepoint(self.type, self.view, self.buf[..])!;
+
+	if (seq.ptr != &self.buf)
+	{
+		foreach (idx, cp : seq) self.buf[idx] = cp;
+	}
+
+	self.bufoff = 0;
+	self.buflen = (char)seq.len;
+
+	return self.buf[self.bufoff++];
+}
 
 <*
  Wrapper over UnicodeView.next(), that returns the given case fold of the next
@@ -153,6 +206,7 @@ fn UnicodeCaseFoldProperty get_property(Char32 codepoint) @local @nodiscard
 
 module unicode::casefolding @feat(TESTING);
 
+import unicode::encoding;
 import unicode::utf8;
 
 fn void test_status() @test
@@ -182,4 +236,79 @@ fn void test_full() @test
 	// Has both full and simple
 	test::eq(get_full_fold(0x1DF95, buf[..]), (Char32[]){ 0x0073, 0x0073 });
 	test::eq(get_simple_fold(0x1DF95), (Char32)0x00DF);
+}
+
+fn void test_status_common_and_none() @test
+{
+	test::eq(get_status('A'), UnicodeCaseFoldStatus.COMMON);
+	test::eq(get_status('a'), UnicodeCaseFoldStatus.NONE);
+	test::eq(get_status('5'), UnicodeCaseFoldStatus.NONE);
+	test::eq(get_status(0x00DF), UnicodeCaseFoldStatus.FULL);
+	test::eq(get_status(0x1E9E), UnicodeCaseFoldStatus.FULL_SIMPLE);
+}
+
+fn void test_simple_common() @test
+{
+	test::eq(get_simple_fold('A'), (Char32)'a');
+	test::eq(get_simple_fold('a'), (Char32)'a');
+	test::eq(get_simple_fold(0x10400), (Char32)0x10428); // Above U+FFFF
+
+	// Different forms of a letter fold to one
+	test::eq(get_simple_fold(0x03A3), (Char32)0x03C3); // Capital sigma
+	test::eq(get_simple_fold(0x03C2), (Char32)0x03C3); // Final sigma
+	test::eq(get_simple_fold(0x212A), (Char32)'k'); // Kelvin sign
+	test::eq(get_simple_fold(0x017F), (Char32)'s'); // Long s
+
+	// Cherokee folds to UPPERCASE
+	test::eq(get_simple_fold(0xAB70), (Char32)0x13A0);
+	test::eq(get_simple_fold(0x13A0), (Char32)0x13A0);
+}
+
+fn void test_full_lengths() @test
+{
+	Char32[MAX_FOLD_LEN] buf;
+
+	// 1, 2 and 3 codepoints
+	test::eq(get_full_fold('A', buf[..]), (Char32[]){ 'a' });
+	test::eq(get_full_fold(0x00DF, buf[..]), (Char32[]){ 's', 's' });
+	test::eq(
+		get_full_fold(0x0390, buf[..]),
+		(Char32[]){ 0x03B9, 0x0308, 0x0301 }
+	);
+
+	// Full and simple give different results
+	test::eq(get_full_fold(0x1F88, buf[..]), (Char32[]){ 0x1F00, 0x03B9 });
+	test::eq(get_simple_fold(0x1F88), (Char32)0x1F80);
+}
+
+fn void test_iterator() @test
+{
+	test::@check(folds_to("", (Char32[]){}, FULL));
+	test::@check(folds_to("Aß1", (Char32[]){ 'a', 's', 's', '1' }, FULL));
+	test::@check(folds_to("\uFB01N", (Char32[]){ 'f', 'i', 'n' }, FULL));
+
+	test::@check(folds_to("Aß1", (Char32[]){ 'a', 0x00DF, '1' }, SIMPLE));
+	test::@check(folds_to("\u1E9E", (Char32[]){ 0x00DF }, SIMPLE));
+}
+
+macro bool folds_to(
+	String str,
+	Char32[] want,
+	UnicodeCaseFoldStatus type
+) @local
+{
+	Utf8View view;
+	view.init(str);
+	UnicodeFoldIterator fold;
+	fold.init(&view, type);
+
+	foreach (cp : want)
+	{
+		if (fold.next()!! != cp) return false;
+	}
+
+	// Nothing should be left over
+	Char32? extra = fold.next();
+	if (catch err = extra) return err == NO_MORE_ELEMENT;
+	return false;
 }
