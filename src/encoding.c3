@@ -54,7 +54,7 @@ macro UnicodeDirection get_dir(sz n)
 }
 
 <* View over an array of Char32 codepoints *>
-struct UnicodeCodepointView (UnicodeView)
+struct UnicodeCodepointView (UnicodeView, UnicodeIterator)
 {
 	Char32[] arr;
 	sz offset;
@@ -83,6 +83,11 @@ fn Char32? UnicodeCodepointView.next(&self, sz n = 1) @dynamic
 
 	self.offset = target;
 	return self.arr[n > 0 ? target - 1 : target];
+}
+
+fn Char32? UnicodeCodepointView.process(&self) @dynamic
+{
+	return self.next();
 }
 
 <*

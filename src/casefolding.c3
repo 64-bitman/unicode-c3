@@ -30,7 +30,7 @@ enum UnicodeCaseFoldStatus : char
 <* Wraps an iterator and case folds each codepoint *>
 struct UnicodeFoldIterator (UnicodeIterator)
 {
-	UnicodeView view;
+	UnicodeIterator iter;
 	UnicodeCaseFoldStatus type;
 	Char32[MAX_FOLD_LEN] buf;
 	char buflen;
@@ -40,16 +40,16 @@ struct UnicodeFoldIterator (UnicodeIterator)
 const char MAX_FOLD_LEN = data::MAX_FOLD_LEN;
 
 <*
- @param [&inout] view
+ @param [&inout] iter
  @require type == FULL || type == SIMPLE
 *>
 fn void UnicodeFoldIterator.init(
 	&self,
-	UnicodeView view,
+	UnicodeIterator iter,
 	UnicodeCaseFoldStatus type = FULL
 )
 {
-	self.view = view;
+	self.iter = iter;
 	self.type = type;
 	self.buflen = self.bufoff = 0;
 }
@@ -69,7 +69,7 @@ fn Char32? UnicodeFoldIterator.process(&self) @dynamic @nodiscard
 		return self.buf[self.bufoff++];
 	}
 
-	Char32[] seq = fold_next_codepoint(self.type, self.view, self.buf[..])!;
+	Char32[] seq = fold_next_codepoint(self.type, self.iter, self.buf[..])!;
 
 	if (seq.ptr != &self.buf)
 	{
@@ -83,8 +83,8 @@ fn Char32? UnicodeFoldIterator.process(&self) @dynamic @nodiscard
 }
 
 <*
- Wrapper over UnicodeView.next(), that returns the given case fold of the next
- codepoint.
+ Wrapper over UnicodeIterator.next(), that returns the given case fold of the
+ next codepoint.
 
  @param [&inout] iter
  @require type == FULL || type == SIMPLE
@@ -94,11 +94,11 @@ fn Char32? UnicodeFoldIterator.process(&self) @dynamic @nodiscard
 *>
 fn Char32[]? fold_next_codepoint(
 	UnicodeCaseFoldStatus type,
-	UnicodeView iter,
+	UnicodeIterator iter,
 	Char32[] ptr
 ) @nodiscard
 {
-	Char32 cp = iter.next()!;
+	Char32 cp = iter.process()!;
 
 	if (!unicode::codepoint_is_valid(cp))
 	{

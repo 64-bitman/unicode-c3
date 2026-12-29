@@ -53,10 +53,14 @@ struct UnicodeNormalizer (UnicodeIterator) <UnicodeNormalizeType TYPE>
 const char STREAM_SAFE_MAX = 30;
 
 <*
- If true is returned, the iterator will not be initialized fully.
+ If true is returned, the iterator will not be initialized fully. If
+ "quick_check" is true, "view" must always be non-null.
 
  @param [&inout] allocator
- @param [&inout] view
+ @param [inout] view
+ @param [&inout] iter
+ @require !quick_check || view != null
+ @require view == null || view.ptr == iter.ptr
  @return "Returns true if string is already fully normalized"
          "(only if 'quick_check' is true)"
  @return? check_form!
@@ -65,6 +69,7 @@ fn bool? UnicodeNormalizer.init(
 	&self,
 	Allocator allocator,
 	UnicodeView view,
+	UnicodeIterator iter,
 	UnicodeNormalizationForm form,
 	bool quick_check = true
 )
@@ -78,8 +83,9 @@ fn bool? UnicodeNormalizer.init(
 		if (qc == YES) return true;
 	}
 
+	self.normalized_len = 0;
 	if (qc == MAYBE) self.normalized_len = last_starter;
-	self.decomp.init(allocator, view, form);
+	self.decomp.init(allocator, iter, form);
 	self.form = form;
 	if (form_is_compose(form))
 	{
@@ -97,16 +103,19 @@ fn void UnicodeNormalizer.release(&self)
 <*
  Return the next codepoint
 
- @return? UnicodeDecomposer{TYPE}.process!, UnicodeComposer{TYPE}.process!
+ @return? UnicodeDecomposer{TYPE}.process!, UnicodeComposer{TYPE}.process!, UnicodeView.next!
  @ensure unicode::codepoint_is_valid(return)
 *>
 fn Char32? UnicodeNormalizer.process(&self) @dynamic
 {
 	Char32 cp;
 
-	if (self.decomp.view.current_offset() < self.normalized_len)
+	// "iter" is only UnicodeView if "quick_check" was true in Init(), and
+	// therefore "normalized_len" is always zero when "quick_check" is false.
+	if (self.normalized_len > 0
+		&& ((UnicodeView)self.decomp.iter).current_offset() < self.normalized_len)
 	{
-		return self.decomp.view.next()!;
+		return ((UnicodeView)self.decomp.iter).next()!;
 	}
 
 	if (form_is_compose(self.form))
@@ -136,7 +145,13 @@ fn bool? Utf8Normalizer.init(
 )
 {
 	self.view.init(str, type);
-	return self.niter.init(allocator, &self.view, form, quick_check);
+	return self.niter.init(
+		allocator,
+		&self.view,
+		&self.view,
+		form,
+		quick_check
+	);
 }
 
 struct UnicodeCodepointNormalizer <.UnicodeNormalizer>
@@ -154,7 +169,13 @@ fn bool? UnicodeCodepointNormalizer.init(
 )
 {
 	self.view.init(codepoints);
-	return self.niter.init(allocator, &self.view, form, quick_check);
+	return self.niter.init(
+		allocator,
+		&self.view,
+		&self.view,
+		form,
+		quick_check
+	);
 }
 
 <*

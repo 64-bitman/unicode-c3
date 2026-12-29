@@ -4,7 +4,7 @@ module unicode::utf8;
 import unicode::encoding @public;
 import std::io;
 
-struct Utf8View (UnicodeView)
+struct Utf8View (UnicodeView, UnicodeIterator)
 {
 	UnicodeInvalidStrategy type;
 	String str;
@@ -45,6 +45,11 @@ fn Char32? Utf8View.next(&self, sz n = 1) @dynamic
 
 	while ((n--) > 1) next(self)!;
 	return next(self)!;
+}
+
+fn Char32? Utf8View.process(&self) @dynamic
+{
+	return self.next();
 }
 
 <*

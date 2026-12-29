@@ -65,7 +65,7 @@ import std::collections::list;
 *>
 struct UnicodeDecomposer (UnicodeIterator)
 {
-	UnicodeView view;
+	UnicodeIterator iter;
 	UnicodeNormalizationForm form;
 
 	List{Char32} buf;
@@ -78,16 +78,16 @@ struct UnicodeDecomposer (UnicodeIterator)
 
 <*
  @param [&inout] allocator
- @param [&inout] view
+ @param [&inout] iter
 *>
 fn void UnicodeDecomposer.init(
 	&self,
 	Allocator allocator,
-	UnicodeView view,
+	UnicodeIterator iter,
 	UnicodeNormalizationForm form,
 )
 {
-	self.view = view;
+	self.iter = iter;
 	self.form = form;
 
 	self.buf.init(allocator, initial_capacity: 30);
@@ -101,7 +101,7 @@ fn void UnicodeDecomposer.release(&self)
 <*
  Return the next codepoint
 
- @return? UnicodeView.next!
+ @return? UnicodeIterator.process!
  @ensure unicode::codepoint_is_valid(return)
 *>
 fn Char32? UnicodeDecomposer.process(&self) @dynamic @nodiscard
@@ -113,7 +113,7 @@ fn Char32? UnicodeDecomposer.process(&self) @dynamic @nodiscard
 
 		Char32 cp;
 
-		if (@try_catch(cp, self.view.next(), NO_MORE_ELEMENT)!)
+		if (@try_catch(cp, self.iter.process(), NO_MORE_ELEMENT)!)
 		{
 			if (self.buf.len() == 0) return NO_MORE_ELEMENT~;
 

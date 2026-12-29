@@ -11,7 +11,7 @@ enum Utf16Endianness : char
 	BE
 }
 
-struct Utf16View (UnicodeView)
+struct Utf16View (UnicodeView, UnicodeIterator)
 {
 	Utf16Endianness endian;
 	UnicodeInvalidStrategy type;
@@ -62,6 +62,11 @@ fn Char32? Utf16View.next(&self, sz n = 1) @dynamic
 
 	while ((n--) > 1) next(self)!;
 	return next(self)!;
+}
+
+fn Char32? Utf16View.process(&self) @dynamic
+{
+	return self.next();
 }
 
 <*
