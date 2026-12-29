@@ -6,11 +6,8 @@ import unicode::utf8;
 import unicode::property;
 import unicode::segment @public;
 
-typedef Utf8WordIterator = inline Utf8SegmentIterator{UnicodeWordIterator, Utf8Iterator, String};
-typedef UnicodeCodepointWordIterator = inline Utf8SegmentIterator{UnicodeWordIterator, UnicodeCodepointIterator, Char32[]};
-
-alias UnicodeWordCursor @local = UnicodeSegmentCursor{BreakState};
-alias WordRiType @local = RiType{BreakState};
+typedef Utf8WordIterator = inline Utf8SegmentIterator{UnicodeWordIterator, Utf8View, String};
+typedef UnicodeCodepointWordIterator = inline Utf8SegmentIterator{UnicodeWordIterator, UnicodeCodepointView, Char32[]};
 
 struct UnicodeWordIterator
 {
@@ -18,15 +15,15 @@ struct UnicodeWordIterator
 }
 
 <*
- Return the segment between two word boundaries next to the current position,
- in the direction of the underlying iterator. Every codepoint belongs to a
- segment.
+ Advance to the nth word from the current position.
 
- @return? UnicodeIterator.peek!
+ @require n != 0
+ @param n : "May be negative to go backwards"
+ @return? UnicodeView.peek!
 *>
-fn UnicodeTextSegment? UnicodeWordIterator.next(&self) @nodiscard
+fn UnicodeTextSegment? UnicodeWordIterator.next(&self, sz n = 1) @nodiscard
 {
-	return segment::next_segment{BreakState}(&self.cursor);
+	return self.cursor.next_segment(n);
 }
 
 struct CodepointClass @local
@@ -62,8 +59,10 @@ struct BreakState @local
 	bool odd_ri; // WB15 & WB16
 }
 
-<* WB1 *>
-fn bool BreakState.accept(
+alias UnicodeWordCursor @local = UnicodeSegmentCursor{BreakState};
+alias WordRiType @local = RiType{BreakState};
+
+fn bool? BreakState.accept(
 	&self,
 	UnicodeWordCursor* cursor,
 	Char32 cp,
@@ -71,11 +70,13 @@ fn bool BreakState.accept(
 )
 {
 	CodepointClass cur = classify(cp);
+
 	if (!first)
 	{
 		// Only WB6, WB7b and WB12 look past the current codepoint
 		UnicodeWordBreak after = OTHER;
-		if (is_mid(cur.wbreak)) after = significant_after(cursor);
+
+		if (is_mid(cur.wbreak)) after = cursor.significant_after()!;
 
 		if (!self.joins(cur, after)) return false;
 	}
@@ -180,7 +181,7 @@ fn void BreakState.add(&self, CodepointClass cur)
 
  @param [&inout] cursor
 *>
-fn bool BreakState.joined(
+fn bool? BreakState.joined(
 	&self,
 	UnicodeWordCursor* cursor,
 	Char32 left_cp,
@@ -191,69 +192,65 @@ fn bool BreakState.joined(
 	CodepointClass right = classify(right_cp);
 	*self = { .prev = left.wbreak };
 
-	// WB3 - WB4 only need the two neighbours. Not looking further in that case
-	// also means that a long run of ignored codepoints is only scanned once.
 	if (is_ignorable(right.wbreak) || is_newline(right.wbreak))
 	{
 		return self.joins(right, OTHER);
 	}
 
-	sz pos = cursor.iter.current_offset();
-	self.last = significant_before(cursor);
-	if (is_mid(self.last)) self.before_last = significant_before(cursor);
-	cursor.iter.seek(pos)!!;
+	sz i = 0;
+	self.last = cursor.significant_before(&i)!;
+
+	if (is_mid(self.last)) self.before_last = cursor.significant_before(&i)!;
 
 	if (self.last == REGIONAL_INDICATOR && right.wbreak == REGIONAL_INDICATOR)
 	{
 		// An odd number of them means that "right" completes a pair
-		sz count = segment::count_ri_before{BreakState}(cursor);
+		sz count = cursor.count_ri_before()!;
 		self.odd_ri = (count & 1) == 1;
 	}
 
 	UnicodeWordBreak after = OTHER;
-	if (is_mid(right.wbreak)) after = significant_after(cursor);
+	if (is_mid(right.wbreak)) after = cursor.significant_after()!;
 
 	return self.joins(right, after);
 }
 
 <*
- Read backwards to the previous codepoint that WB4 does not skip. The underlying
- iterator must be set to "BACKWARD", and is left moved.
+ The class of the previous codepoint that WB4 does not skip. Does not move.
 
- @param [&inout] cursor
+ @param [&inout] i : "How far back we have looked: 0, then -1, -2, ..."
 *>
-fn UnicodeWordBreak significant_before(UnicodeWordCursor* cursor) @local
+fn UnicodeWordBreak? UnicodeWordCursor.significant_before(&self, sz* i)
 {
-	while (try cp = cursor.iter.next())
+	while (true)
 	{
+		Char32 cp;
+		(*i)--;
+
+		if (@try_catch(cp, self.view.peek(*i), NO_MORE_ELEMENT)!) break;
+
 		UnicodeWordBreak wbreak = classify(cp).wbreak;
+
 		if (!is_ignorable(wbreak)) return wbreak;
 	}
 	return OTHER;
 }
 
 <*
- The class of the first codepoint that WB4 does not skip, after the one which
- follows the position. The position and direction are not changed.
-
- @param [&inout] cursor
+ The class of the first codepoint after the next one that WB4 does not skip.
+ Does not move.
 *>
-fn UnicodeWordBreak significant_after(UnicodeWordCursor* cursor) @local
+fn UnicodeWordBreak? UnicodeWordCursor.significant_after(&self)
 {
-	UnicodeDirection dir = cursor.iter.get_dir();
-	sz pos               = cursor.iter.current_offset();
-	defer
+	// 1 is the codepoint being looked at
+	for (sz i = 2;; i++)
 	{
-		cursor.iter.seek(pos)!!;
-		cursor.iter.set_dir(dir);
-	}
+		Char32 cp;
 
-	cursor.iter.set_dir(FORWARD);
-	(void)cursor.iter.next()!!; // The codepoint being decided on
+		if (@try_catch(cp, self.view.peek(i), NO_MORE_ELEMENT)!) break;
 
-	while (try cp = cursor.iter.next())
-	{
 		UnicodeWordBreak wbreak = classify(cp).wbreak;
+
 		if (!is_ignorable(wbreak)) return wbreak;
 	}
 	return OTHER;
@@ -264,7 +261,6 @@ macro bool is_newline(UnicodeWordBreak class) @local
 	return class == CR || class == LF || class == NEWLINE;
 }
 
-<* Skipped by WB4 *>
 macro bool is_ignorable(UnicodeWordBreak class) @local
 {
 	return class == EXTEND || class == FORMAT || class == ZWJ;
@@ -275,19 +271,19 @@ macro bool is_ah_letter(UnicodeWordBreak class) @local
 	return class == ALETTER || class == HEBREW_LETTER;
 }
 
-<* MidLetter | MidNumLetQ *>
 macro bool is_mid_letter(UnicodeWordBreak class) @local
 {
 	return class == MIDLETTER || class == MIDNUMLET || class == SINGLE_QUOTE;
 }
 
-<* MidNum | MidNumLetQ *>
 macro bool is_mid_num(UnicodeWordBreak class) @local
 {
 	return class == MIDNUM || class == MIDNUMLET || class == SINGLE_QUOTE;
 }
 
-<* Any class which can be in the middle of WB6 - WB7c, WB11 or WB12 *>
+<*
+ Any class which can be in the middle of WB6 - WB7c, WB11 or WB12
+*>
 macro bool is_mid(UnicodeWordBreak class) @local
 {
 	return is_mid_letter(class) || is_mid_num(class) || class == DOUBLE_QUOTE;
@@ -357,13 +353,12 @@ fn void test_iterator() @test => @pool()
 
 		test::@error(iter.next(), NO_MORE_ELEMENT);
 
-		iter.iter.set_dir(BACKWARD);
 		foreach_r (word : words)
 		{
-			test::eq(iter.next()!!, word);
+			test::eq(iter.next(-1)!!, word);
 		}
 
-		test::@error(iter.next(), NO_MORE_ELEMENT);
+		test::@error(iter.next(-1), NO_MORE_ELEMENT);
 
 		// Seeking anywhere, including inside a segment, gives the whole segment.
 		foreach (word : words)
@@ -371,13 +366,12 @@ fn void test_iterator() @test => @pool()
 			for (sz pos = word.offset; pos < word.offset + word.length; pos++)
 			{
 				iter.init(cps.array_view());
-				iter.iter.seek(pos)!!;
+				iter.iter.offset = pos;
 				test::eq(iter.next()!!, word);
 				test::eq(iter.iter.current_offset(), word.offset + word.length);
 
-				iter.iter.set_dir(BACKWARD);
-				iter.iter.seek(pos + 1)!!;
-				test::eq(iter.next()!!, word);
+				iter.iter.offset = pos + 1;
+				test::eq(iter.next(-1)!!, word);
 				test::eq(iter.iter.current_offset(), word.offset);
 			}
 		}

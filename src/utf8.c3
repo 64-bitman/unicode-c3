@@ -4,6 +4,137 @@ module unicode::utf8;
 import unicode::encoding @public;
 import std::io;
 
+struct Utf8View (UnicodeView)
+{
+	UnicodeInvalidStrategy type;
+	String str;
+	sz offset;
+}
+
+fn void Utf8View.init(&self, String str, UnicodeInvalidStrategy type = ERROR)
+{
+	self.type = type;
+	self.str = str;
+	self.offset = 0;
+}
+
+fn void Utf8View.reset(&self)
+{
+	self.offset = 0;
+}
+
+<*
+ If iterator is of type "LOSSY", then a fault will never be raised.
+
+ @require n != 0
+ @return? conv::utf8_to_char32!, string::INVALID_UTF8, NO_MORE_ELEMENT
+*>
+fn Char32? Utf8View.next(&self, sz n) @dynamic
+{
+	sz prev_off = self.offset;
+
+	// Restore the offset, because this method is also called by peek(), which
+	// may be used as a test.
+	defer catch self.offset = prev_off;
+
+	if (n < 0)
+	{
+		while ((n++) < -1) prev(self)!;
+		return prev(self)!;
+	}
+
+	while ((n--) > 1) next(self)!;
+	return next(self)!;
+}
+
+<*
+ Same as Utf8View.next(), but does not advance.
+
+ @return? Utf8View.next!
+*>
+fn Char32? Utf8View.peek(&self, sz n) @dynamic
+{
+	sz prev_off = self.offset;
+	Char32 cp   = self.next(n)!;
+
+	self.offset = prev_off;
+	return cp;
+}
+
+<*
+ @ensure return >= 0
+ @return "Offset in bytes"
+*>
+fn sz Utf8View.current_offset(&self) @dynamic
+{
+	return self.offset;
+}
+
+<*
+ @param [&inout] view
+ @return? conv::utf8_to_char32!, NO_MORE_ELEMENT
+*>
+fn Char32? next(Utf8View* view) @local
+{
+	Char32 cp;
+	sz adv;
+
+	if (view.offset == view.str.len) return NO_MORE_ELEMENT~;
+
+	if (view.type == ERROR)
+	{
+		adv = view.str.len - view.offset;
+		cp = conv::utf8_to_char32(view.str[view.offset..], &adv)!;
+	}
+	else
+	{
+		cp = decode_lossy(view.str[view.offset..], &adv);
+	}
+	view.offset += adv;
+
+	return cp;
+}
+
+<*
+ @param [&inout] view
+ @return? conv::utf8_to_char32!, string::INVALID_UTF8, NO_MORE_ELEMENT
+*>
+fn Char32? prev(Utf8View* view) @local
+{
+	if (view.offset == 0) return NO_MORE_ELEMENT~;
+
+	sz? fstart = find_valid_offset(view.str, view.offset - 1);
+
+	if (view.type == ERROR) if (catch err = fstart) return err~;
+
+	// If type is "LOSSY", a text may begin with stray continuation bytes, take
+	// one.
+	sz start = fstart ?? (view.offset - 1);
+	sz len   = view.offset - start;
+	sz adv   = len;
+	Char32 cp;
+
+	if (view.type == ERROR)
+	{
+		cp = conv::utf8_to_char32(view.str[start:len], &adv)!;
+		// The sequence must end exactly at the current position
+		if (adv != len) return string::INVALID_UTF8~;
+	}
+	else
+	{
+		cp = decode_lossy(view.str[start:len], &adv);
+		if (adv != len)
+		{
+			// The last byte is a stray continuation byte
+			cp = UnicodeCodepoint.REPLACEMENT_CHAR;
+			adv = 1;
+		}
+	}
+
+	view.offset -= adv;
+	return cp;
+}
+
 struct Utf8Iterator (UnicodeIterator)
 {
 	UnicodeInvalidStrategy type;

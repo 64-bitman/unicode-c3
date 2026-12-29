@@ -6,11 +6,8 @@ import unicode::utf8;
 import unicode::property;
 import unicode::segment @public;
 
-typedef Utf8GraphemeIterator = inline Utf8SegmentIterator{UnicodeGraphemeIterator, Utf8Iterator, String};
-typedef UnicodeCodepointGraphemeIterator = inline Utf8SegmentIterator{UnicodeGraphemeIterator, UnicodeCodepointIterator, Char32[]};
-
-alias UnicodeGraphemeCursor @local = UnicodeSegmentCursor{BreakState};
-alias GraphemeRiType @local = RiType{BreakState};
+typedef Utf8GraphemeIterator = inline Utf8SegmentIterator{UnicodeGraphemeIterator, Utf8View, String};
+typedef UnicodeCodepointGraphemeIterator = inline Utf8SegmentIterator{UnicodeGraphemeIterator, UnicodeCodepointView, Char32[]};
 
 struct UnicodeGraphemeIterator
 {
@@ -18,14 +15,15 @@ struct UnicodeGraphemeIterator
 }
 
 <*
- Return the extended grapheme cluster next to the current position, in the
- direction of the underlying iterator.
+ Advance to the nth grapheme cluster from the current position
 
- @return? UnicodeIterator.peek!
+ @require n != 0
+ @param n : "May be negative to go backwards"
+ @return? UnicodeView.peek!
 *>
-fn UnicodeTextSegment? UnicodeGraphemeIterator.next(&self) @nodiscard
+fn UnicodeTextSegment? UnicodeGraphemeIterator.next(&self, sz n = 1) @nodiscard
 {
-	return segment::next_segment{BreakState}(&self.cursor);
+	return self.cursor.next_segment(n);
 }
 
 struct CodepointClass @local
@@ -35,6 +33,9 @@ struct CodepointClass @local
 	bool ext_pict;
 }
 
+alias UnicodeGraphemeCursor @local = UnicodeSegmentCursor{BreakState};
+alias GraphemeRiType @local = RiType{BreakState};
+
 fn CodepointClass classify(Char32 cp) @local
 {
 	CodepointClass c = { .gbreak = OTHER, .iconj = NONE };
@@ -42,9 +43,9 @@ fn CodepointClass classify(Char32 cp) @local
 	// Noncharacters can occur in text, but the lookups do not accept them.
 	if (unicode::codepoint_is_valid(cp))
 	{
-		c.gbreak = segment::get_bound_class(cp).grapheme;
-
 		UnicodeProperty prop = property::get_properties(cp);
+
+		c.gbreak = segment::get_bound_class(cp).grapheme;
 		c.iconj = prop.indic_conjunct_break;
 		c.ext_pict = prop.emoji_extended_pictographic;
 	}
@@ -66,14 +67,14 @@ struct BreakState @local
 	bool odd_ri; // GB12 & GB13
 }
 
-<* GB1 *>
-fn bool BreakState.accept(
+fn bool? BreakState.accept(
 	&self,
 	UnicodeGraphemeCursor* cursor,
 	Char32 cp,
 	bool first
 )
 {
+	// GB1
 	CodepointClass cur = classify(cp);
 	if (!first && !self.joins(cur)) return false;
 
@@ -147,12 +148,11 @@ fn void BreakState.add(&self, CodepointClass cur)
 }
 
 <*
- True if there is no boundary between "left" and "right", where the position is
- between the two. This looks back only as far as the rules require.
+ True if there is no boundary between "left" and "right"
 
  @param [&inout] cursor
 *>
-fn bool BreakState.joined(
+fn bool? BreakState.joined(
 	&self,
 	UnicodeGraphemeCursor* cursor,
 	Char32 left,
@@ -163,17 +163,17 @@ fn bool BreakState.joined(
 	CodepointClass r = classify(right);
 	*self = { .prev = l.gbreak };
 
-	if (r.iconj == CONSONANT) self.linked = has_linker_before(cursor);
+	if (r.iconj == CONSONANT) self.linked = cursor.has_linker_before()!;
 
 	if (l.gbreak == ZWJ && r.ext_pict)
 	{
-		self.emoji_zwj = has_pictograph_before_zwj(cursor);
+		self.emoji_zwj = cursor.has_pictograph_before_zwj()!;
 	}
 
 	if (l.gbreak == REGIONAL_INDICATOR && r.gbreak == REGIONAL_INDICATOR)
 	{
 		// An odd number of them means that "right" completes a pair
-		sz count = segment::count_ri_before{BreakState}(cursor);
+		sz count = cursor.count_ri_before()!;
 		self.odd_ri = (count & 1) == 1;
 	}
 
@@ -181,18 +181,18 @@ fn bool BreakState.joined(
 }
 
 <*
- GB9c: a linker, possibly followed by extending characters
-
- @param [&inout] cursor
+ GB9c: a linker, possibly followed by extending characters, before the position
 *>
-fn bool has_linker_before(UnicodeGraphemeCursor* cursor) @local
+fn bool? UnicodeGraphemeCursor.has_linker_before(&self)
 {
-	sz pos = cursor.iter.current_offset();
-	defer cursor.iter.seek(pos)!!;
-
-	while (try cp = cursor.iter.next())
+	for (sz i = -1;; i--)
 	{
+		Char32 cp;
+
+		if (@try_catch(cp, self.view.peek(i), NO_MORE_ELEMENT)!) break;
+
 		UnicodeIndicConjunctBreak iconj = classify(cp).iconj;
+
 		if (iconj == LINKER) return true;
 		if (iconj != EXTEND) break;
 	}
@@ -201,26 +201,25 @@ fn bool has_linker_before(UnicodeGraphemeCursor* cursor) @local
 
 <*
  GB11: a pictograph, then extending characters, then the ZWJ before us
-
- @param [&inout] cursor
 *>
-fn bool has_pictograph_before_zwj(UnicodeGraphemeCursor* cursor) @local
+fn bool? UnicodeGraphemeCursor.has_pictograph_before_zwj(&self)
 {
-	sz pos = cursor.iter.current_offset();
-	defer cursor.iter.seek(pos)!!;
-
-	(void)cursor.iter.next()!!; // The ZWJ
-
-	while (try cp = cursor.iter.next())
+	// -1 is the ZWJ itself
+	for (sz i = -2;; i--)
 	{
+		Char32 cp;
+
+		if (@try_catch(cp, self.view.peek(i), NO_MORE_ELEMENT)!) break;
+
 		CodepointClass c = classify(cp);
+
 		if (c.ext_pict) return true;
 		if (c.gbreak != EXTEND) break;
 	}
 	return false;
 }
 
-macro bool is_control_grapheme_break(UnicodeGraphemeBreak class)
+macro bool is_control_grapheme_break(UnicodeGraphemeBreak class) @local
 {
 	return class == CONTROL || class == CR || class == LF;
 }
@@ -289,27 +288,24 @@ fn void test_iterator() @test => @pool()
 
 		test::@error(iter.next(), NO_MORE_ELEMENT);
 
-		iter.iter.set_dir(BACKWARD);
 		foreach_r (gr : grs)
 		{
-			test::eq(iter.next()!!, gr);
+			test::eq(iter.next(-1)!!, gr);
 		}
 
-		test::@error(iter.next(), NO_MORE_ELEMENT);
+		test::@error(iter.next(-1), NO_MORE_ELEMENT);
 
 		// Seeking anywhere, including inside a cluster, gives the whole cluster
 		foreach (gr : grs)
 		{
 			for (sz pos = gr.offset; pos < gr.offset + gr.length; pos++)
 			{
-				iter.iter.set_dir(FORWARD);
-				iter.iter.seek(pos)!!;
+				iter.iter.offset = pos;
 				test::eq(iter.next()!!, gr);
 				test::eq(iter.iter.current_offset(), gr.offset + gr.length);
 
-				iter.iter.set_dir(BACKWARD);
-				iter.iter.seek(pos + 1)!!;
-				test::eq(iter.next()!!, gr);
+				iter.iter.offset = pos + 1;
+				test::eq(iter.next(-1)!!, gr);
 				test::eq(iter.iter.current_offset(), gr.offset);
 			}
 		}

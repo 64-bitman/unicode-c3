@@ -43,6 +43,67 @@ struct UnicodeCaseMapping @private
 	}
 }
 
+<* An iterator for casing a string, handling titecase properly *>
+struct UnicodeCaseIterator
+{
+	UnicodeView view;
+	UnicodeWordIterator witer;
+	UnicodeCase case_t;
+	UnicodeCase want_case;
+	sz idx;
+	UnicodeTextSegment seg;
+}
+
+<*
+ @param [&inout] view
+*>
+fn void UnicodeCaseIterator.init(&self, UnicodeView view, UnicodeCase case_t)
+{
+	self.view = view;
+	if (case_t == TITLE) self.witer.init(view);
+	self.case_t = self.want_case = case_t;
+	self.idx = 0;
+	self.seg = {};
+}
+
+<*
+ @require ptr.len >= MAX_MAP_LEN
+ @return? case_next_codepoint!, UnicodeView.next!
+*>
+fn Char32[]? UnicodeCaseIterator.next(&self, Char32[] ptr)
+{
+	if (self.case_t != TITLE)
+	{
+		return case_next_codepoint(self.case_t, self.view, ptr);
+	}
+
+	if (self.idx >= self.seg.offset + self.seg.length)
+	{
+		self.seg = self.witer.next()!;
+		self.want_case = TITLE;
+
+		while (self.view.current_offset() > self.seg.offset)
+		{
+			self.view.next(-1)!;
+		}
+	}
+
+	sz prev_off  = self.view.current_offset();
+	Char32 last  = self.view.peek()!;
+	Char32[] seq = case_next_codepoint(self.want_case, self.view, ptr)!;
+
+	if (unicode::codepoint_is_valid(
+		last
+	) && property::get_properties(last).cased)
+	{
+		self.want_case = LOWER;
+	}
+
+	self.idx += self.view.current_offset() - prev_off;
+
+	return seq;
+}
+
 <*
  Check if the codepoint is the given simple case
 
@@ -91,16 +152,6 @@ fn Char32 to_case(UnicodeCase case_t, Char32 codepoint) @nodiscard
 
 	assert((long)codepoint + delta >= 0);
 	return codepoint + (Char32)delta;
-}
-
-<*
- Check if the codepoint is cased. See Unicode Chapter 3, section 3.13.4
-
- @require unicode::codepoint_is_valid(codepoint)
-*>
-macro bool is_cased(Char32 codepoint) @nodiscard
-{
-	return property::get_properties(codepoint).cased;
 }
 
 <*
@@ -166,79 +217,85 @@ fn Char32[] to_full_case(
 }
 
 <*
- Wrapper over UnicodeIterator.next(), that automatically maps the codepoint to
+ Wrapper over UnicodeView.next(), that automatically maps the codepoint to
  the given case. This will handle context dependent behaviour such as final
  sigma.
 
- @param [&inout] iter
+ @param [&inout] view
  @require ptr.len >= MAX_MAP_LEN
  @return "Note that returned slice will not always be from 'ptr'"
- @return? UnicodeIterator.next!, UnicodeIterator.peek!
+ @return? UnicodeView.next!, UnicodeView.peek!
 *>
 fn Char32[]? case_next_codepoint(
 	UnicodeCase case_t,
-	UnicodeIterator iter,
+	UnicodeView view,
 	Char32[] ptr
 ) @nodiscard
 {
-	if (case_t != LOWER) return to_full_case(case_t, iter.next()!, ptr);
+	if (case_t != LOWER) return to_full_case(case_t, view.next()!, ptr);
 
-	Char32 cp                 = iter.next()!;
-	UnicodeDirection orig_dir = iter.get_dir();
+	Char32 cp = view.peek()!;
+
+	bool final_sigma = false;
 
 	if (cp == 0x03A3)
 	{
 		// Only convert to final sigma if:
 		// There is a cased letter before it.
 		// There is no cased letter after it.
-		bool prev_cased   = true;
-		bool next_uncased = true;
+		bool prev_cased = find_cased(view, -1, BACKWARD)!;
+		bool next_cased = find_cased(view,  2, FORWARD)!;
 
-		if (iter.current_offset() > 0)
-		{
-			iter.set_dir(BACKWARD);
-			prev_cased = is_cased(iter.peek()!);
-			iter.set_dir(orig_dir);
-		}
-
-		Char32 next_cp;
-
-		if (!@try_catch(next_cp, iter.peek(), NO_MORE_ELEMENT)!)
-		{
-			next_uncased = !is_cased(next_cp);
-		}
-
-		if (prev_cased && next_uncased)
-		{
-			ptr[0] = 0x03C2;
-			return ptr[:1];
-		}
+		final_sigma = prev_cased && !next_cased;
 	}
 
+	view.next()!;
+
+	if (final_sigma)
+	{
+		ptr[0] = 0x03C2;
+		return ptr[:1];
+	}
 	return to_full_case(case_t, cp, ptr);
+}
+
+<*
+ @param [&inout] view
+*>
+fn bool? find_cased(UnicodeView view, sz start, UnicodeDirection step) @local
+{
+	for (sz i = start;; i += step)
+	{
+		Char32 cp;
+		if (@try_catch(cp, view.peek(i), NO_MORE_ELEMENT)!) return false;
+		if (!unicode::codepoint_is_valid(cp)) return false;
+
+		if (property::get_properties(cp).case_ignorable) continue;
+		return property::get_properties(cp).cased;
+	}
 }
 
 <*
  Append the string to the DString, using UTF-8 encoding.
 
- @param [&inout] iter
+ @param [&inout] view
  @param [&inout] dstr
  @return? case_next_codepoint!
 *>
 fn void? to_full_case_dstr(
 	UnicodeCase case_t,
-	UnicodeIterator iter,
+	UnicodeView view,
 	DString* dstr
 ) @maydiscard
 {
 	Char32[MAX_MAP_LEN] buf;
 	Char32[] seq;
 
-	while (!@try_catch(
-		seq,
-		case_next_codepoint(case_t, iter, buf[..]),
-		NO_MORE_ELEMENT
-	)!)
+	UnicodeCaseIterator iter;
+
+	iter.init(view, case_t);
+
+	while (!@try_catch(seq, iter.next(buf[..]), NO_MORE_ELEMENT)!)
 	{
 		dstr.append_utf32(seq);
 	}
@@ -249,16 +306,17 @@ fn void? to_full_case_dstr(
  implicitly use the temp allocator.
 
  @param [&inout] allocator
+ @param [&inout] view
 *>
 fn String? to_full_case_str(
 	Allocator allocator,
 	UnicodeCase case_t,
-	UnicodeIterator iter
+	UnicodeView view
 ) @nodiscard
 {
 	DString dstr;
 
-	to_full_case_dstr(case_t, iter, &dstr)!;
+	to_full_case_dstr(case_t, view, &dstr)!;
 	return dstr.copy_str(allocator);
 }
 
@@ -266,47 +324,40 @@ fn String? to_full_case_str(
  Check that every codepoint is unchanged by the case mapping. This is a simple
  check.
 
- @param [&inout] iter
+ @param [&inout] view
  @return? check_text!
 *>
-fn bool? check_case_str(UnicodeCase case_t, UnicodeIterator iter) @nodiscard
+fn bool? check_case_str(UnicodeCase case_t, UnicodeView view) @nodiscard
 {
-	return check_text(case_t, iter, false);
+	return check_text(case_t, view, false);
 }
 
 <*
  Same as check_case_str(), but using the full case mappings.
 
- @param [&inout] iter
+ @param [&inout] view
  @return? check_text!
 *>
-fn bool? check_case_str_full(
-	UnicodeCase case_t,
-	UnicodeIterator iter
-) @nodiscard
+fn bool? check_case_str_full(UnicodeCase case_t, UnicodeView view) @nodiscard
 {
-	return check_text(case_t, iter, true);
+	return check_text(case_t, view, true);
 }
 
 <*
- @param [&inout] iter
+ @param [&inout] view
  @return? check_run!, UnicodeWordIterator.next!
 *>
-macro bool? check_text(
-	UnicodeCase case_t,
-	UnicodeIterator iter,
-	bool $full
-) @local
+macro bool? check_text(UnicodeCase case_t, UnicodeView view, bool $full) @local
 {
 	bool cased = false;
 
 	if (case_t != TITLE)
 	{
-		return check_run(case_t, iter, sz::max, &cased, $full)! && cased;
+		return check_run(case_t, view, sz::max, &cased, $full)! && cased;
 	}
 
 	UnicodeWordIterator witer;
-	witer.cursor.init(iter);
+	witer.cursor.init(view);
 
 	while (true)
 	{
@@ -318,8 +369,8 @@ macro bool? check_text(
 			break;
 		}
 
-		iter.seek(seg.offset)!!;
-		if (!check_run(TITLE, iter, seg.offset + seg.length, &cased, $full)!)
+		while (view.current_offset() > seg.offset) view.next(-1)!;
+		if (!check_run(TITLE, view, seg.offset + seg.length, &cased, $full)!)
 		{
 			return false;
 		}
@@ -331,13 +382,13 @@ macro bool? check_text(
 <*
  Check codepoints until the offset "end", or the end of the text.
 
- @param [&inout] iter
+ @param [&inout] view
  @param [&inout] cased : "Set if a cased codepoint is found"
- @return? UnicodeIterator.next!
+ @return? UnicodeView.next!
 *>
 macro bool? check_run(
 	UnicodeCase case_t,
-	UnicodeIterator iter,
+	UnicodeView view,
 	sz end,
 	bool* cased,
 	bool $full
@@ -345,9 +396,9 @@ macro bool? check_run(
 {
 	UnicodeCase want = case_t;
 
-	while (iter.current_offset() < end)
+	while (view.current_offset() < end)
 	{
-		Char32? cp = iter.next();
+		Char32? cp = view.next();
 
 		if (catch err = cp)
 		{
@@ -364,7 +415,7 @@ macro bool? check_run(
 			if (!is_unchanged_simple(want, cp)) return false;
 		$endif
 
-		if (is_cased(cp))
+		if (property::get_properties(cp).cased)
 		{
 			*cased = true;
 			if (case_t == TITLE) want = LOWER;
@@ -463,17 +514,6 @@ fn void test_to_case() @test
 	test::eq(to_case(UPPER, 0x4E00), (Char32)0x4E00);
 }
 
-fn void test_is_cased() @test
-{
-	test::@check(is_cased('A'));
-	test::@check(is_cased('a'));
-	test::@check(is_cased(0x00DF)); // Sharp s
-	test::@check(is_cased(0x01C5)); // Titlecase Dz
-	test::@check(!is_cased('0'));
-	test::@check(!is_cased(' '));
-	test::@check(!is_cased(0x4E00)); // CJK ideograph
-}
-
 fn void test_to_full_case() @test
 {
 	Char32[MAX_MAP_LEN] buf;
@@ -487,7 +527,7 @@ fn void test_case_next_codepoint_final_sigma() @test => @pool()
 {
 	Char32[MAX_MAP_LEN] buf;
 
-	Utf8Iterator iter_end;
+	Utf8View iter_end;
 	iter_end.init("A\u03A3");
 	Char32[] cp0 = case_next_codepoint(LOWER, &iter_end, buf[..])!!;
 	test::eq(cp0, (Char32[]){ 'a' });
@@ -498,7 +538,7 @@ fn void test_case_next_codepoint_final_sigma() @test => @pool()
 		NO_MORE_ELEMENT
 	);
 
-	Utf8Iterator iter_punct;
+	Utf8View iter_punct;
 	iter_punct.init("A\u03A3.");
 	(void)case_next_codepoint(LOWER, &iter_punct, buf[..])!!;
 	test::eq(
@@ -510,7 +550,7 @@ fn void test_case_next_codepoint_final_sigma() @test => @pool()
 		(Char32[]){ '.' }
 	);
 
-	Utf8Iterator iter_mid;
+	Utf8View iter_mid;
 	iter_mid.init("A\u03A3B");
 	(void)case_next_codepoint(LOWER, &iter_mid, buf[..])!!;
 	test::eq(
@@ -521,23 +561,64 @@ fn void test_case_next_codepoint_final_sigma() @test => @pool()
 		case_next_codepoint(LOWER, &iter_mid, buf[..])!!,
 		(Char32[]){ 'b' }
 	);
+
+	// No cased letter before it, so not a final sigma
+	Utf8View iter_alone;
+	iter_alone.init("\u03A3");
+	test::eq(
+		case_next_codepoint(LOWER, &iter_alone, buf[..])!!,
+		(Char32[]){ 0x03C3 }
+	);
+
+	Utf8View iter_space;
+	iter_space.init("A \u03A3");
+	(void)case_next_codepoint(LOWER, &iter_space, buf[..])!!;
+	(void)case_next_codepoint(LOWER, &iter_space, buf[..])!!;
+	test::eq(
+		case_next_codepoint(LOWER, &iter_space, buf[..])!!,
+		(Char32[]){ 0x03C3 }
+	);
+
+	// Case-ignorable codepoints are skipped, both before and after
+	Utf8View iter_dot_before;
+	iter_dot_before.init("A.\u03A3");
+	test::eq(to_full_case_str(tmem, LOWER, &iter_dot_before)!!, "a.\u03C2");
+
+	Utf8View iter_dot_after;
+	iter_dot_after.init("A\u03A3.B");
+	test::eq(to_full_case_str(tmem, LOWER, &iter_dot_after)!!, "a\u03C3.b");
+}
+
+fn void test_to_title_case_str() @test => @pool()
+{
+	Utf8View iter;
+	iter.init("hELLO wORLD, don't");
+	test::eq(to_full_case_str(tmem, TITLE, &iter)!!, "Hello World, Don't");
+
+	// The end of each word gets a final sigma
+	Utf8View iter_sigma;
+	iter_sigma.init("ΟΔΟΣ ΟΔΟΣ");
+	test::eq(
+		to_full_case_str(tmem, TITLE, &iter_sigma)!!,
+		"Οδο\u03C2 Οδο\u03C2"
+	);
 }
 
 fn void test_to_full_case_str_and_strd() @test => @pool()
 {
-	Utf8Iterator iter;
+	Utf8View iter;
 	iter.init("Straße");
 	String upper = to_full_case_str(tmem, UPPER, &iter)!!;
 	test::eq(upper, "STRASSE");
 
-	Utf8Iterator iter_sigma;
+	Utf8View iter_sigma;
 	iter_sigma.init("ΛΟΓΟΣ");
 	DString dstr;
 	dstr.init(tmem);
 	to_full_case_dstr(LOWER, &iter_sigma, &dstr)!!;
 	test::eq(dstr.str_view(), "λογο\u03C2");
 
-	Utf8Iterator iter_final;
+	Utf8View iter_final;
 	iter_final.init("ΛΟΓΟ\u03A3");
 	String lower_final = to_full_case_str(tmem, LOWER, &iter_final)!!;
 	test::eq(lower_final, "λογο\u03C2");
@@ -545,14 +626,14 @@ fn void test_to_full_case_str_and_strd() @test => @pool()
 
 macro bool check(UnicodeCase case_t, String str) @local
 {
-	Utf8Iterator iter;
+	Utf8View iter;
 	iter.init(str);
 	return check_case_str(case_t, &iter)!!;
 }
 
 macro bool check_full(UnicodeCase case_t, String str) @local
 {
-	Utf8Iterator iter;
+	Utf8View iter;
 	iter.init(str);
 	return check_case_str_full(case_t, &iter)!!;
 }
