@@ -2,7 +2,7 @@
 module unicode::encoding;
 
 <* Represents a view of source text *>
-interface UnicodeView
+interface UnicodeView : UnicodeIterator
 {
 	<*
 	 @require n != 0
@@ -54,7 +54,7 @@ macro UnicodeDirection get_dir(sz n)
 }
 
 <* View over an array of Char32 codepoints *>
-struct UnicodeCodepointView (UnicodeView, UnicodeIterator)
+struct UnicodeCodepointView (UnicodeView)
 {
 	Char32[] arr;
 	sz offset;

@@ -4,7 +4,7 @@ module unicode::utf8;
 import unicode::encoding @public;
 import std::io;
 
-struct Utf8View (UnicodeView, UnicodeIterator)
+struct Utf8View (UnicodeView)
 {
 	UnicodeInvalidStrategy type;
 	String str;

@@ -53,44 +53,49 @@ struct UnicodeNormalizer (UnicodeIterator) <UnicodeNormalizeType TYPE>
 const char STREAM_SAFE_MAX = 30;
 
 <*
- If true is returned, the iterator will not be initialized fully. If
- "quick_check" is true, "view" must always be non-null.
-
  @param [&inout] allocator
- @param [inout] view
  @param [&inout] iter
- @require !quick_check || view != null
- @require view == null || view.ptr == iter.ptr
- @return "Returns true if string is already fully normalized"
-         "(only if 'quick_check' is true)"
- @return? check_form!
 *>
-fn bool? UnicodeNormalizer.init(
+fn void UnicodeNormalizer.init(
 	&self,
 	Allocator allocator,
-	UnicodeView view,
 	UnicodeIterator iter,
-	UnicodeNormalizationForm form,
-	bool quick_check = true
+	UnicodeNormalizationForm form
 )
 {
-	sz last_starter;
-	UnicodeNormalizeQC qc = NO;
-
-	if (quick_check)
-	{
-		qc = check_form(view, form, &last_starter)!;
-		if (qc == YES) return true;
-	}
-
-	self.normalized_len = 0;
-	if (qc == MAYBE) self.normalized_len = last_starter;
 	self.decomp.init(allocator, iter, form);
 	self.form = form;
 	if (form_is_compose(form))
 	{
 		self.comp.init(allocator, &self.decomp);
 	}
+}
+
+<*
+ If true is returned, the iterator will be in an invalid state.
+
+ @param [&inout] allocator
+ @param [&inout] view
+ @return "Returns true if string is already fully normalized"
+ @return? check_form!
+*>
+fn bool? UnicodeNormalizer.init_check(
+	&self,
+	Allocator allocator,
+	UnicodeView view,
+	UnicodeNormalizationForm form
+)
+{
+	sz last_starter;
+	UnicodeNormalizeQC qc = NO;
+
+	qc = check_form(view, form, &last_starter)!;
+	if (qc == YES) return true;
+
+	self.normalized_len = 0;
+	if (qc == MAYBE) self.normalized_len = last_starter;
+
+	self.init(allocator, view, form);
 	return false;
 }
 
@@ -110,8 +115,6 @@ fn Char32? UnicodeNormalizer.process(&self) @dynamic
 {
 	Char32 cp;
 
-	// "iter" is only UnicodeView if "quick_check" was true in Init(), and
-	// therefore "normalized_len" is always zero when "quick_check" is false.
 	if (self.normalized_len > 0
 		&& ((UnicodeView)self.decomp.iter).current_offset() < self.normalized_len)
 	{
@@ -127,55 +130,6 @@ fn Char32? UnicodeNormalizer.process(&self) @dynamic
 		cp = self.decomp.process()!;
 	}
 	return cp;
-}
-
-struct Utf8Normalizer <.UnicodeNormalizer>
-{
-	inline UnicodeNormalizer niter;
-	Utf8View view;
-}
-
-fn bool? Utf8Normalizer.init(
-	&self,
-	Allocator allocator,
-	String str,
-	UnicodeNormalizationForm form,
-	bool quick_check = true,
-	UnicodeInvalidStrategy type = ERROR
-)
-{
-	self.view.init(str, type);
-	return self.niter.init(
-		allocator,
-		&self.view,
-		&self.view,
-		form,
-		quick_check
-	);
-}
-
-struct UnicodeCodepointNormalizer <.UnicodeNormalizer>
-{
-	inline UnicodeNormalizer niter;
-	UnicodeCodepointView view;
-}
-
-fn bool? UnicodeCodepointNormalizer.init(
-	&self,
-	Allocator allocator,
-	Char32[] codepoints,
-	UnicodeNormalizationForm form,
-	bool quick_check = true,
-)
-{
-	self.view.init(codepoints);
-	return self.niter.init(
-		allocator,
-		&self.view,
-		&self.view,
-		form,
-		quick_check
-	);
 }
 
 <*
@@ -387,9 +341,12 @@ macro expect(
 	Char32[] want
 ) <UnicodeNormalizeType TYPE> @local => @pool()
 {
-	UnicodeCodepointNormalizer{TYPE} iter;
+	UnicodeCodepointView view;
+	UnicodeNormalizer{TYPE} iter;
 
-	bool res = iter.init(tmem, input, form, quick_check: true)!!;
+	view.init(input);
+
+	bool res = iter.init_check(tmem, &view, form)!!;
 
 	if (res)
 	{
@@ -436,27 +393,4 @@ fn void test_check_form() @test
 	test::eq(check_form(&view, NFC, &last_starter)!!, UnicodeNormalizeQC.MAYBE);
 	test::eq(last_starter, 1);
 	test::eq(view.current_offset(), 0);
-}
-
-fn void test_stream_safe_normalizer() @test
-{
-	// 'a' followed by 31 acute accents
-	Char32[2 + STREAM_SAFE_MAX] input;
-
-	input[0] = 'a';
-	foreach (&c : input[1..]) *c = 0x0301;
-
-	UnicodeCodepointNormalizer{STREAM_SAFE} n;
-
-	n.init(mem, input[..], NFD, quick_check: false)!!;
-	defer n.release();
-
-	foreach (cp : input[:31]) test::eq(n.process()!!, cp);
-	test::eq(n.process()!!, (Char32)UnicodeCodepoint.CGJ);
-	test::eq(n.process()!!, (Char32)0x0301);
-	test::@error(n.process(), NO_MORE_ELEMENT);
-
-	// Exactly 30 accents is stream safe
-	UnicodeCodepointNormalizer{STREAM_SAFE} ok;
-	test::eq(ok.init(mem, input[:31], NFD)!!, true);
 }

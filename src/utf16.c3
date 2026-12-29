@@ -11,7 +11,7 @@ enum Utf16Endianness : char
 	BE
 }
 
-struct Utf16View (UnicodeView, UnicodeIterator)
+struct Utf16View (UnicodeView)
 {
 	Utf16Endianness endian;
 	UnicodeInvalidStrategy type;
