@@ -27,7 +27,7 @@ enum UnicodeCaseFoldStatus : char
 	FULL_SIMPLE, // Both full and simple
 }
 
-<* Iterates over a view and case folds each codepoint *>
+<* Wraps an iterator and case folds each codepoint *>
 struct UnicodeFoldIterator (UnicodeIterator)
 {
 	UnicodeView view;

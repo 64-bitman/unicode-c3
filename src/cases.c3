@@ -43,7 +43,7 @@ struct UnicodeCaseMapping @private
 	}
 }
 
-<* An iterator for casing a string, handling titecase properly *>
+<* An iterator for casing a string, handling titlecase properly *>
 struct UnicodeCaseIterator (UnicodeIterator)
 {
 	UnicodeView view;
