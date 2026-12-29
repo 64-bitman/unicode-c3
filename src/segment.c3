@@ -1,3 +1,4 @@
+<* Common routines for text segmentation *>
 module unicode::segment @feat(UNICODE_TEXT_SEGMENTATION);
 
 $featdef NO_UNICODE_TEXT_SEGMENTATION;
