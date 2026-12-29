@@ -63,9 +63,9 @@ import std::collections::list;
  Iterator for decomposing text. This also makes sure combining marks are in the
  correct order.
 *>
-struct UnicodeDecomposer
+struct UnicodeDecomposer (UnicodeIterator)
 {
-	UnicodeIterator iter;
+	UnicodeView view;
 	UnicodeNormalizationForm form;
 
 	List{Char32} buf;
@@ -77,16 +77,16 @@ struct UnicodeDecomposer
 }
 
 <*
- @param [&inout] iter
+ @param [&inout] view
 *>
 fn void UnicodeDecomposer.init(
 	&self,
 	Allocator allocator,
-	UnicodeIterator iter,
+	UnicodeView view,
 	UnicodeNormalizationForm form,
 )
 {
-	self.iter = iter;
+	self.view = view;
 	self.form = form;
 
 	self.buf.init(allocator, initial_capacity: 30);
@@ -100,10 +100,10 @@ fn void UnicodeDecomposer.release(&self)
 <*
  Return the next codepoint
 
- @return? UnicodeIterator.next!
+ @return? UnicodeView.next!
  @ensure unicode::codepoint_is_valid(return)
 *>
-fn Char32? UnicodeDecomposer.next(&self) @nodiscard
+fn Char32? UnicodeDecomposer.next(&self) @dynamic @nodiscard
 {
 	while (self.idx == self.ready_len)
 	{
@@ -112,7 +112,7 @@ fn Char32? UnicodeDecomposer.next(&self) @nodiscard
 
 		Char32 cp;
 
-		if (@try_catch(cp, self.iter.next(), NO_MORE_ELEMENT)!)
+		if (@try_catch(cp, self.view.next(), NO_MORE_ELEMENT)!)
 		{
 			if (self.buf.len() == 0) return NO_MORE_ELEMENT~;
 
@@ -428,10 +428,10 @@ macro check_iterator(
 ) @local
 {
 	$Decomposer d;
-	UnicodeCodepointIterator iter;
+	UnicodeCodepointView view;
 
-	iter.init(cps);
-	d.init(mem, &iter, form);
+	view.init(cps);
+	d.init(mem, &view, form);
 	defer d.release();
 
 	foreach (cp : cmp) test::eq(d.next()!!, cp);

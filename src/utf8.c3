@@ -24,12 +24,12 @@ fn void Utf8View.reset(&self)
 }
 
 <*
- If iterator is of type "LOSSY", then a fault will never be raised.
+ If view is of type "LOSSY", then a fault will never be raised.
 
  @require n != 0
  @return? conv::utf8_to_char32!, string::INVALID_UTF8, NO_MORE_ELEMENT
 *>
-fn Char32? Utf8View.next(&self, sz n) @dynamic
+fn Char32? Utf8View.next(&self, sz n = 1) @dynamic
 {
 	sz prev_off = self.offset;
 
@@ -50,13 +50,15 @@ fn Char32? Utf8View.next(&self, sz n) @dynamic
 <*
  Same as Utf8View.next(), but does not advance.
 
+ @param [inout] off
  @return? Utf8View.next!
 *>
-fn Char32? Utf8View.peek(&self, sz n) @dynamic
+fn Char32? Utf8View.peek(&self, sz n = 1, sz* off = null) @dynamic
 {
 	sz prev_off = self.offset;
 	Char32 cp   = self.next(n)!;
 
+	if (off != null) *off = self.offset;
 	self.offset = prev_off;
 	return cp;
 }
@@ -133,165 +135,6 @@ fn Char32? prev(Utf8View* view) @local
 
 	view.offset -= adv;
 	return cp;
-}
-
-struct Utf8Iterator (UnicodeIterator)
-{
-	UnicodeInvalidStrategy type;
-	UnicodeDirection dir;
-	String str;
-	sz offset;
-}
-
-fn void Utf8Iterator.init(
-	&self,
-	String str,
-	UnicodeInvalidStrategy type = ERROR
-)
-{
-	self.type = type;
-	self.str = str;
-	self.offset = 0;
-	self.dir = FORWARD;
-}
-
-<*
- Note that this will always reset the offset to zero, regardless of direction.
-*>
-fn void Utf8Iterator.reset(&self)
-{
-	self.offset = 0;
-}
-
-fn void Utf8Iterator.set_dir(&self, UnicodeDirection dir) @dynamic
-{
-	self.dir = dir;
-}
-
-fn UnicodeDirection Utf8Iterator.get_dir(&self) @dynamic
-{
-	return self.dir;
-}
-
-<*
- Return the next codepoint and advance to the next. If iterator is of type
- "LOSSY", then an fault will never be raised.
-
- @return? conv::utf8_to_char32!, string::INVALID_UTF8, NO_MORE_ELEMENT
-*>
-fn Char32? Utf8Iterator.next(&self) @dynamic
-{
-	if (self.dir == BACKWARD) return self.prev();
-
-	Char32 cp;
-	sz adv;
-
-	if (self.offset == self.str.len) return NO_MORE_ELEMENT~;
-
-	if (self.type == ERROR)
-	{
-		adv = self.str.len - self.offset;
-		cp = conv::utf8_to_char32(self.str[self.offset..], &adv)!;
-	}
-	else
-	{
-		cp = decode_lossy(self.str[self.offset..], &adv);
-	}
-	self.offset += adv;
-
-	return cp;
-}
-
-<*
- Same as Utf8Iterator.next(), but iterate backwards.
-
- @return? conv::utf8_to_char32!, string::INVALID_UTF8, NO_MORE_ELEMENT
-*>
-fn Char32? Utf8Iterator.prev(&self)
-{
-	if (self.offset == 0) return NO_MORE_ELEMENT~;
-
-	sz? fstart = find_valid_offset(self.str, self.offset - 1);
-
-	if (self.type == ERROR) if (catch err = fstart) return err~;
-
-	// If type is "LOSSY", a text may begin with stray continuation bytes, take
-	// one.
-	sz start = fstart ?? (self.offset - 1);
-	sz len   = self.offset - start;
-	sz adv   = len;
-	Char32 cp;
-
-	if (self.type == ERROR)
-	{
-		cp = conv::utf8_to_char32(self.str[start:len], &adv)!;
-		// The sequence must end exactly at the current position
-		if (adv != len) return string::INVALID_UTF8~;
-	}
-	else
-	{
-		cp = decode_lossy(self.str[start:len], &adv);
-		if (adv != len)
-		{
-			// The last byte is a stray continuation byte
-			cp = UnicodeCodepoint.REPLACEMENT_CHAR;
-			adv = 1;
-		}
-	}
-
-	self.offset -= adv;
-	return cp;
-}
-
-<*
- Same as Utf8Iterator.next(), but does not advance.
-
- @return? Utf8Iterator.next!
-*>
-fn Char32? Utf8Iterator.peek(&self) @dynamic
-{
-	sz prev_off = self.offset;
-	Char32 cp   = self.next()!;
-
-	self.offset = prev_off;
-	return cp;
-}
-
-<*
- @require pos <= self.str.len
- @return? find_valid_offset!
-*>
-fn sz? Utf8Iterator.seek(&self, sz pos) @dynamic
-{
-	sz off = pos;
-	if (pos < self.str.len)
-	{
-		sz? lead = find_valid_offset(self.str, pos);
-		if (self.type == ERROR)
-		{
-			off = lead!;
-		}
-		else if (try start = lead)
-		{
-			// Stray continuation bytes are read one at a time, so only go back
-			// if the sequence at "start" really covers "pos".
-			sz len;
-			(void)decode_lossy(self.str[start..], &len);
-			if (start + len > pos) off = start;
-		}
-	}
-
-	self.offset = off;
-
-	return off;
-}
-
-<*
- @return "Offset in bytes"
-*>
-fn sz Utf8Iterator.current_offset(&self) @dynamic
-{
-	return self.offset;
 }
 
 <*
@@ -396,92 +239,131 @@ macro bool is_ascii(char c) @nodiscard
 
 module unicode::utf8 @feat(TESTING);
 
-fn void test_decode_lossy() @test
+import unicode::encoding;
+
+// A = 1 byte, é = 2 bytes, € = 3 bytes, 😀 = 4 bytes
+const String SAMPLE @local = "A\u00E9\u20AC\U0001F600";
+
+fn void test_next_forward() @test
 {
-	for (Char32 cp = 0; cp < unicode::N_CODEPOINTS; cp++)
-	{
-		// Surrogates are not valid in UTF-8
-		if (cp >= 0xD800 && cp <= 0xDFFF) continue;
+	Utf8View iter;
+	iter.init(SAMPLE);
 
-		char[4] buf;
-		sz len = conv::char32_to_utf8(cp, buf[..])!!;
-		sz adv;
+	test::eq(iter.next()!!, (Char32)'A');
+	test::eq(iter.current_offset(), (sz)1);
+	test::eq(iter.next()!!, (Char32)0x00E9);
+	test::eq(iter.current_offset(), (sz)3);
+	test::eq(iter.next()!!, (Char32)0x20AC);
+	test::eq(iter.current_offset(), (sz)6);
+	test::eq(iter.next()!!, (Char32)0x1F600);
+	test::eq(iter.current_offset(), (sz)10);
+	test::@error(iter.next(), NO_MORE_ELEMENT);
 
-		test::eq(decode_lossy(buf[:len], &adv), cp);
-		test::eq(adv, len);
-	}
+	iter.reset();
+	test::eq(iter.current_offset(), (sz)0);
 }
 
-fn void test_decode_lossy_invalid() @test
+fn void test_next_backward() @test
 {
-	// Example from the Unicode standard, section 3.9
-	char[] input      = x"61 F1 80 80 E1 80 C2 62 80 63 80 BF 64";
-	Char32[] expected = {
-		0x61, 0xFFFD, 0xFFFD, 0xFFFD, 0x62, 0xFFFD, 0x63, 0xFFFD, 0xFFFD, 0x64
-	};
+	Utf8View iter;
+	iter.init(SAMPLE);
+	test::eq(iter.next(4)!!, (Char32)0x1F600);
 
-	sz pos;
-	foreach (cp : expected)
-	{
-		sz adv;
-		test::eq(decode_lossy(input[pos..], &adv), cp);
-		pos += adv;
-	}
-	test::eq(pos, input.len);
+	test::eq(iter.next(-1)!!, (Char32)0x1F600);
+	test::eq(iter.next(-1)!!, (Char32)0x20AC);
+	test::eq(iter.next(-2)!!, (Char32)'A');
+	test::eq(iter.current_offset(), (sz)0);
+	test::@error(iter.next(-1), NO_MORE_ELEMENT);
+}
+
+fn void test_failed_next_restores_offset() @test
+{
+	Utf8View iter;
+	iter.init("ab");
+	(void)iter.next()!!;
+
+	// One step succeeds, the next runs out, so nothing should move
+	test::@error(iter.next(5), NO_MORE_ELEMENT);
+	test::eq(iter.current_offset(), (sz)1);
+	test::@error(iter.next(-5), NO_MORE_ELEMENT);
+	test::eq(iter.current_offset(), (sz)1);
+}
+
+fn void test_peek() @test
+{
+	Utf8View iter;
+	iter.init(SAMPLE);
+	sz off;
+
+	test::eq(iter.peek(2, &off)!!, (Char32)0x00E9);
+	test::eq(off, (sz)3);
+	test::eq(iter.current_offset(), (sz)0);
+	test::@error(iter.peek(5, null), NO_MORE_ELEMENT);
+	test::eq(iter.current_offset(), (sz)0);
+}
+
+fn void test_invalid_error_mode() @test
+{
+	// Lone continuation byte
+	Utf8View iter;
+	iter.init("A\x80");
+	(void)iter.next()!!;
+	test::@error(iter.next(), string::INVALID_UTF8);
+	test::eq(iter.current_offset(), (sz)1);
+
+	// Truncated 3 byte sequence
+	Utf8View iter_short;
+	iter_short.init("\xE2\x82");
+	test::@error(iter_short.next(), string::INVALID_UTF8);
+	test::eq(iter_short.current_offset(), (sz)0);
+}
+
+fn void test_invalid_lossy_mode() @test
+{
+	Utf8View iter;
+	iter.init("A\x80B", LOSSY);
+
+	test::eq(iter.next()!!, (Char32)'A');
+	test::eq(iter.next()!!, (Char32)0xFFFD);
+	test::eq(iter.next()!!, (Char32)'B');
+
+	test::eq(iter.next(-1)!!, (Char32)'B');
+	test::eq(iter.next(-1)!!, (Char32)0xFFFD);
+	test::eq(iter.next(-1)!!, (Char32)'A');
+}
+
+fn void test_decode_lossy() @test
+{
+	test::@check(check_lossy("A", 'A', 1));
+	test::@check(check_lossy("\u20AC", 0x20AC, 3));
+	test::@check(check_lossy("\U0010FFFF", 0x10FFFF, 4));
+
+	// Truncated: consume only the valid bytes
+	test::@check(check_lossy("\xE2\x82", 0xFFFD, 2));
+	test::@check(check_lossy("\xE2\x82A", 0xFFFD, 2));
+
+	// Overlong, surrogate, too large, never valid
+	test::@check(check_lossy("\xC0\xAF", 0xFFFD, 1));
+	test::@check(check_lossy("\xE0\x80\x80", 0xFFFD, 1));
+	test::@check(check_lossy("\xED\xA0\x80", 0xFFFD, 1));
+	test::@check(check_lossy("\xF4\x90\x80\x80", 0xFFFD, 1));
+	test::@check(check_lossy("\xFF", 0xFFFD, 1));
 }
 
 fn void test_find_valid_offset() @test
 {
-	String str = "\u1023 \u1033";
+	char[] p = (char[])"A\u20AC";
+	test::eq(find_valid_offset(p, 0)!!, (sz)0);
+	test::eq(find_valid_offset(p, 1)!!, (sz)1);
+	test::eq(find_valid_offset(p, 3)!!, (sz)1);
 
-	test::eq(find_valid_offset(str, 6)!!, 4);
-	test::eq(find_valid_offset(str, 2)!!, 0);
+	char[] stray = (char[])"\x80\x80";
+	test::@error(find_valid_offset(stray, 1), string::INVALID_UTF8);
 }
 
-fn void test_iterator() @test
+macro bool check_lossy(String str, Char32 want, sz want_adv) @local
 {
-	Utf8Iterator iter;
-
-	iter.init("\u1023 \u4032");
-
-	test::eq(iter.next()!!, (Char32)0x1023);
-	test::eq(iter.next()!!, ' ');
-	test::eq(iter.next()!!, (Char32)0x4032);
-	test::@error(iter.next(), NO_MORE_ELEMENT);
-
-	test::eq(iter.prev()!!, (Char32)0x4032);
-	test::eq(iter.prev()!!, ' ');
-	test::eq(iter.prev()!!, (Char32)0x1023);
-	test::@error(iter.prev(), NO_MORE_ELEMENT);
-
-	iter.seek(0)!!;
-	test::eq(iter.peek()!!, (Char32)0x1023);
-}
-
-fn void test_prev_invalid() @test
-{
-	Utf8Iterator iter;
-
-	// A stray continuation byte after ASCII is an error backwards too
-	iter.init("a\x80");
-	iter.seek(2)!!;
-	test::@error(iter.prev(), string::INVALID_UTF8);
-
-	// Leading stray continuation bytes in LOSSY mode
-	iter.init("\x80\x80", type: LOSSY);
-	iter.seek(2)!!;
-	test::eq(iter.prev()!!, (Char32)0xFFFD);
-	test::eq(iter.prev()!!, (Char32)0xFFFD);
-	test::@error(iter.prev(), NO_MORE_ELEMENT);
-}
-
-fn void test_seek_lossy() @test
-{
-	Utf8Iterator iter;
-
-	// Stray continuation bytes, at the start and after ASCII
-	iter.init("\x80a\x80", type: LOSSY);
-	test::eq(iter.seek(0)!!, 0);
-	test::eq(iter.seek(2)!!, 2);
-	test::eq(iter.seek(3)!!, 3);
+	sz adv;
+	Char32 cp = decode_lossy((char[])str, &adv);
+	return cp == want && adv == want_adv;
 }

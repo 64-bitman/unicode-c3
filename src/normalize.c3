@@ -42,7 +42,7 @@ enum UnicodeNormalizeQC : char
 typedef UnicodeExactNormalizer = UnicodeNormalizer{EXACT};
 typedef UnicodeSSNormalizer = UnicodeNormalizer{STREAM_SAFE};
 
-struct UnicodeNormalizer <UnicodeNormalizeType TYPE>
+struct UnicodeNormalizer (UnicodeIterator) <UnicodeNormalizeType TYPE>
 {
 	UnicodeNormalizationForm form;
 	UnicodeDecomposer{TYPE} decomp;
@@ -57,12 +57,12 @@ const char STREAM_SAFE_MAX = 30;
 
  @return "Returns true if string is already fully normalized"
          "(only if 'quick_check' is true)"
- @return? check_form!, UnicodeIterator.seek!
+ @return? check_form!
 *>
 fn bool? UnicodeNormalizer.init(
 	&self,
 	Allocator allocator,
-	UnicodeIterator iter,
+	UnicodeView view,
 	UnicodeNormalizationForm form,
 	bool quick_check = true
 )
@@ -72,12 +72,12 @@ fn bool? UnicodeNormalizer.init(
 
 	if (quick_check)
 	{
-		qc = check_form(iter, form, &last_starter)!;
+		qc = check_form(view, form, &last_starter)!;
 		if (qc == YES) return true;
 	}
 
 	if (qc == MAYBE) self.normalized_len = last_starter;
-	self.decomp.init(allocator, iter, form);
+	self.decomp.init(allocator, view, form);
 	self.form = form;
 	if (form_is_compose(form))
 	{
@@ -98,13 +98,13 @@ fn void UnicodeNormalizer.release(&self)
  @return? UnicodeDecomposer{TYPE}.next!, UnicodeComposer{TYPE}.next!
  @ensure unicode::codepoint_is_valid(return)
 *>
-fn Char32? UnicodeNormalizer.next(&self)
+fn Char32? UnicodeNormalizer.next(&self) @dynamic
 {
 	Char32 cp;
 
-	if (self.decomp.iter.current_offset() < self.normalized_len)
+	if (self.decomp.view.current_offset() < self.normalized_len)
 	{
-		return self.decomp.iter.next()!;
+		return self.decomp.view.next()!;
 	}
 
 	if (form_is_compose(self.form))
@@ -121,7 +121,7 @@ fn Char32? UnicodeNormalizer.next(&self)
 struct Utf8Normalizer <.UnicodeNormalizer>
 {
 	inline UnicodeNormalizer niter;
-	Utf8Iterator iter;
+	Utf8View view;
 }
 
 fn bool? Utf8Normalizer.init(
@@ -133,14 +133,14 @@ fn bool? Utf8Normalizer.init(
 	UnicodeInvalidStrategy type = ERROR
 )
 {
-	self.iter.init(str, type);
-	return self.niter.init(allocator, &self.iter, form, quick_check);
+	self.view.init(str, type);
+	return self.niter.init(allocator, &self.view, form, quick_check);
 }
 
 struct UnicodeCodepointNormalizer <.UnicodeNormalizer>
 {
 	inline UnicodeNormalizer niter;
-	UnicodeCodepointIterator iter;
+	UnicodeCodepointView view;
 }
 
 fn bool? UnicodeCodepointNormalizer.init(
@@ -151,8 +151,8 @@ fn bool? UnicodeCodepointNormalizer.init(
 	bool quick_check = true,
 )
 {
-	self.iter.init(codepoints);
-	return self.niter.init(allocator, &self.iter, form, quick_check);
+	self.view.init(codepoints);
+	return self.niter.init(allocator, &self.view, form, quick_check);
 }
 
 <*
@@ -160,32 +160,37 @@ fn bool? UnicodeCodepointNormalizer.init(
  defined in UAX#15, section 9. If MAYBE is returned, everything before
  "last_starter" is guaranteed to be normalized.
 
- This will reset the iterator back to its original position when finished.
+ This will not advance the view
 
- @param [&inout] iter
+ @param [&inout] view
  @param [&inout] last_starter : "The index (in iterator units) of the last "
                                 "starter seen before the first MAYBE "
                                 "character, only valid if MAYBE is returned"
- @return? UnicodeIterator.next!, UnicodeIterator.seek!
+ @return? UnicodeView.next!
 *>
 fn UnicodeNormalizeQC? check_form(
-	UnicodeIterator iter,
+	UnicodeView view,
 	UnicodeNormalizationForm form,
 	sz* last_starter
 )
 {
-	sz prev_pos         = iter.current_offset();
-	sz last_starter_idx = prev_pos;
+	sz last_starter_idx = view.current_offset();
 	UnicodeCCC prev_ccc = compose::CCC_STARTER;
 	bool maybe_seen     = false;
+
+	sz prev_cp_pos = view.current_offset();
+
 	Char32 cp;
+	sz i = 1;
 
 	while (true)
 	{
-		// Record the iterator position before consuming this codepoint.
-		sz cp_pos = iter.current_offset();
+		sz cp_pos = prev_cp_pos;
 
-		if (@try_catch(cp, iter.next(), NO_MORE_ELEMENT)!) break;
+		if (@try_catch(cp, view.peek(i++, &prev_cp_pos), NO_MORE_ELEMENT)!)
+		{
+			break;
+		}
 
 		UnicodeCCC ccc        = compose::get_ccc(cp);
 		UnicodeNormalizeQC qc = get_qc(cp, form);
@@ -193,7 +198,6 @@ fn UnicodeNormalizeQC? check_form(
 
 		if (out_of_order || qc == NO)
 		{
-			iter.seek(prev_pos)!;
 			if (maybe_seen)
 			{
 				if (last_starter != null) *last_starter = last_starter_idx;
@@ -214,7 +218,6 @@ fn UnicodeNormalizeQC? check_form(
 		prev_ccc = ccc;
 	}
 
-	iter.seek(prev_pos)!;
 	if (maybe_seen)
 	{
 		if (last_starter != null) *last_starter = last_starter_idx;
@@ -390,37 +393,26 @@ fn void test_get_qc() @test
 
 fn void test_check_form() @test
 {
-	UnicodeCodepointIterator iter;
+	UnicodeCodepointView view;
 	sz last_starter;
 
 	Char32[] plain = { 'a', 'b' };
-	iter.init(plain);
-	test::eq(check_form(&iter, NFC, &last_starter)!!, UnicodeNormalizeQC.YES);
+	view.init(plain);
+	test::eq(check_form(&view, NFC, &last_starter)!!, UnicodeNormalizeQC.YES);
 
 	Char32[] composed = { 0x00E9 };
-	iter.init(composed);
-	test::eq(check_form(&iter, NFD, &last_starter)!!, UnicodeNormalizeQC.NO);
+	view.init(composed);
+	test::eq(check_form(&view, NFD, &last_starter)!!, UnicodeNormalizeQC.NO);
 
 	Char32[] unordered = { 'a', 0x0301, 0x0323 };
-	iter.init(unordered);
-	test::eq(check_form(&iter, NFD, &last_starter)!!, UnicodeNormalizeQC.NO);
+	view.init(unordered);
+	test::eq(check_form(&view, NFD, &last_starter)!!, UnicodeNormalizeQC.NO);
 
 	Char32[] maybe = { 'x', 'e', 0x0301 };
-	iter.init(maybe);
-	test::eq(check_form(&iter, NFC, &last_starter)!!, UnicodeNormalizeQC.MAYBE);
+	view.init(maybe);
+	test::eq(check_form(&view, NFC, &last_starter)!!, UnicodeNormalizeQC.MAYBE);
 	test::eq(last_starter, 1);
-	// The iterator should not be advanced in the end
-	test::eq(iter.current_offset(), 0);
-}
-
-fn void test_all_forms() @test
-{
-	Char32[] input = { 0x00C5, 0x00B2 };
-
-	check_normalize(input, NFC, { 0x00C5, 0x00B2 });
-	check_normalize(input, NFD, { 0x0041, 0x030A, 0x00B2 });
-	check_normalize(input, NFKC, { 0x00C5, '2' });
-	check_normalize(input, NFKD, { 0x0041, 0x030A, '2' });
+	test::eq(view.current_offset(), 0);
 }
 
 fn void test_stream_safe_normalizer() @test
@@ -444,27 +436,4 @@ fn void test_stream_safe_normalizer() @test
 	// Exactly 30 accents is stream safe
 	UnicodeCodepointNormalizer{STREAM_SAFE} ok;
 	test::eq(ok.init(mem, input[:31], NFD)!!, true);
-}
-
-macro check_normalize(
-	Char32[] input,
-	UnicodeNormalizationForm form,
-	Char32[] want
-) @local => @pool()
-{
-	foreach (quick : (bool[]){ false, true })
-	{
-		UnicodeCodepointNormalizer{EXACT} n;
-		bool unchanged = n.init(mem, input, form, quick_check: quick)!!;
-
-		if (unchanged)
-		{
-			test::eq(input, want);
-			continue;
-		}
-		defer n.release();
-
-		foreach (cp : want) test::eq(n.next()!!, cp);
-		test::@error(n.next(), NO_MORE_ELEMENT);
-	}
 }

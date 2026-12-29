@@ -77,7 +77,7 @@ bitstruct UnicodeBoundClass : ushort
 
 struct UnicodeTextSegment
 {
-	sz length; // Length in units of the iterator defined units
+	sz length; // Length in units of the view defined units
 	sz offset; // Same units as "length"
 }
 

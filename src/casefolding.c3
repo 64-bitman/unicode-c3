@@ -30,18 +30,18 @@ enum UnicodeCaseFoldStatus : char
 const char MAX_FOLD_LEN = data::MAX_FOLD_LEN;
 
 <*
- Wrapper over UnicodeIterator.next(), that returns the given case fold of the
- next codepoint.
+ Wrapper over UnicodeView.next(), that returns the given case fold of the next
+ codepoint.
 
  @param [&inout] iter
  @require type == FULL || type == SIMPLE
  @require ptr.len >= MAX_FOLD_LEN
  @return "Note that returned slice will not always be from 'ptr'"
- @return? UnicodeIterator.next!
+ @return? UnicodeView.next!
 *>
 fn Char32[]? fold_next_codepoint(
 	UnicodeCaseFoldStatus type,
-	UnicodeIterator iter,
+	UnicodeView iter,
 	Char32[] ptr
 ) @nodiscard
 {

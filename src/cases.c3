@@ -44,7 +44,7 @@ struct UnicodeCaseMapping @private
 }
 
 <* An iterator for casing a string, handling titecase properly *>
-struct UnicodeCaseIterator
+struct UnicodeCaseIterator (UnicodeIterator)
 {
 	UnicodeView view;
 	UnicodeWordIterator witer;
@@ -52,6 +52,9 @@ struct UnicodeCaseIterator
 	UnicodeCase want_case;
 	sz idx;
 	UnicodeTextSegment seg;
+	Char32[MAX_MAP_LEN] buf;
+	char bufoff;
+	char buflen;
 }
 
 <*
@@ -64,17 +67,35 @@ fn void UnicodeCaseIterator.init(&self, UnicodeView view, UnicodeCase case_t)
 	self.case_t = self.want_case = case_t;
 	self.idx = 0;
 	self.seg = {};
+	self.bufoff = self.buflen = 0;
 }
 
 <*
- @require ptr.len >= MAX_MAP_LEN
  @return? case_next_codepoint!, UnicodeView.next!
 *>
-fn Char32[]? UnicodeCaseIterator.next(&self, Char32[] ptr)
+fn Char32? UnicodeCaseIterator.next(&self) @dynamic
 {
+	if (self.bufoff < self.buflen)
+	{
+		return self.buf[self.bufoff++];
+	}
+
+	self.bufoff = 0;
+
 	if (self.case_t != TITLE)
 	{
-		return case_next_codepoint(self.case_t, self.view, ptr);
+		Char32[] seq = case_next_codepoint(
+			self.case_t,
+			self.view,
+			self.buf[..]
+		)!;
+
+		if (seq.ptr != &self.buf)
+		{
+			foreach (idx, cp : seq) self.buf[idx] = cp;
+		}
+		self.buflen = (char)seq.len;
+		return self.buf[self.bufoff++];
 	}
 
 	if (self.idx >= self.seg.offset + self.seg.length)
@@ -90,7 +111,13 @@ fn Char32[]? UnicodeCaseIterator.next(&self, Char32[] ptr)
 
 	sz prev_off  = self.view.current_offset();
 	Char32 last  = self.view.peek()!;
-	Char32[] seq = case_next_codepoint(self.want_case, self.view, ptr)!;
+	Char32[] seq = case_next_codepoint(
+		self.want_case,
+		self.view,
+		self.buf[..]
+	)!;
+
+	self.buflen = (char)seq.len;
 
 	if (unicode::codepoint_is_valid(
 		last
@@ -101,7 +128,7 @@ fn Char32[]? UnicodeCaseIterator.next(&self, Char32[] ptr)
 
 	self.idx += self.view.current_offset() - prev_off;
 
-	return seq;
+	return self.buf[self.bufoff++];
 }
 
 <*
@@ -217,9 +244,8 @@ fn Char32[] to_full_case(
 }
 
 <*
- Wrapper over UnicodeView.next(), that automatically maps the codepoint to
- the given case. This will handle context dependent behaviour such as final
- sigma.
+ Wrapper over UnicodeView.next(), that automatically maps the codepoint to the
+ given case. This will handle context dependent behaviour such as final sigma.
 
  @param [&inout] view
  @require ptr.len >= MAX_MAP_LEN
@@ -244,7 +270,7 @@ fn Char32[]? case_next_codepoint(
 		// There is a cased letter before it.
 		// There is no cased letter after it.
 		bool prev_cased = find_cased(view, -1, BACKWARD)!;
-		bool next_cased = find_cased(view,  2, FORWARD)!;
+		bool next_cased = find_cased(view, 2, FORWARD)!;
 
 		final_sigma = prev_cased && !next_cased;
 	}
@@ -289,15 +315,15 @@ fn void? to_full_case_dstr(
 ) @maydiscard
 {
 	Char32[MAX_MAP_LEN] buf;
-	Char32[] seq;
+	Char32 cp;
 
 	UnicodeCaseIterator iter;
 
 	iter.init(view, case_t);
 
-	while (!@try_catch(seq, iter.next(buf[..]), NO_MORE_ELEMENT)!)
+	while (!@try_catch(cp, iter.next(), NO_MORE_ELEMENT)!)
 	{
-		dstr.append_utf32(seq);
+		dstr.append_char32(cp);
 	}
 }
 

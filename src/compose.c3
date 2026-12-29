@@ -23,6 +23,7 @@ typedef UnicodeSSComposer = inline UnicodeComposer{STREAM_SAFE};
 
 module unicode::compose <UnicodeNormalizeType TYPE> @feat(!NO_UNICODE_NORMALIZATION);
 
+import unicode::encoding;
 import unicode::decompose @public;
 import unicode::normalize @public;
 import std::collections::list;
@@ -30,7 +31,7 @@ import std::collections::list;
 <* Transforms decomposed text into composed text (NFC and NFKC) *>
 struct UnicodeComposer
 {
-	UnicodeDecomposer{TYPE}* iter;
+	UnicodeIterator iter;
 
 	Char32 starter; // Current starter character
 	sz idx; // Index of codepoint in "out" to flush
@@ -302,7 +303,7 @@ macro check_composer(
 	Char32[] cmp
 ) @local
 {
-	UnicodeCodepointIterator src;
+	UnicodeCodepointView src;
 	UnicodeDecomposer{EXACT} decomp;
 	$Composer comp;
 
@@ -391,7 +392,7 @@ fn void test_iterator_stream_safe() @test
 	input[0] = 'a';
 	foreach (&c : input[1..]) *c = 0x0301;
 
-	UnicodeCodepointIterator src;
+	UnicodeCodepointView src;
 	UnicodeDecomposer{STREAM_SAFE} decomp;
 	UnicodeComposer{STREAM_SAFE} comp;
 
