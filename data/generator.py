@@ -147,19 +147,24 @@ class DataFile:
 
 
 def build_stages(
-    records: dict[int, dict[str, Any]],
+    records: list[dict[str, Any] | None],
 ) -> tuple[list[dict[str, Any]], list[int], list[list[int]]]:
     """
-    Deduplicate `records` and build the two stage lookup tables for them.
-    Returns (unique records, stage1, stage2)
+    Deduplicate `records` (indexed by codepoint) and build the two stage
+    lookup tables for them. Returns (unique records, stage1, stage2)
     """
+    assert len(records) == N_CODEPOINTS
+
     uniq_records: list[dict[str, Any]] = []
     # Maps record (as JSON) to index in "uniq_records"
     record_index: dict[str, int] = {}
-    # Maps codepoint to index in "uniq_records"
-    rmap: dict[int, int] = {}
+    # Index into "uniq_records" for every codepoint
+    rmap: list[int] = [USHORT_MAX] * N_CODEPOINTS
 
-    for cp, r in records.items():
+    for cp, r in enumerate(records):
+        if r is None:
+            continue
+
         # Convert to JSON so its hashable
         key = json.dumps(r, sort_keys=True)
         idx = record_index.get(key)
@@ -178,11 +183,8 @@ def build_stages(
 
     assert N_CODEPOINTS % BLOCK_SIZE == 0
 
-    for b_idx in range(N_CODEPOINTS // BLOCK_SIZE):
-        start = b_idx * BLOCK_SIZE
-        block = [
-            rmap.get(cp, USHORT_MAX) for cp in range(start, start + BLOCK_SIZE)
-        ]
+    for start in range(0, N_CODEPOINTS, BLOCK_SIZE):
+        block = rmap[start : start + BLOCK_SIZE]
 
         # Check if block has not been seen before
         if block not in stage2:
@@ -318,59 +320,57 @@ if __name__ == "__main__":
         },
     )
 
-    # Maps codepoint to all of its properties aggregated over all data files
-    records: dict[int, dict[str, Any]] = {}
+    # All properties of each codepoint, indexed by the codepoint itself
+    records: list[dict[str, Any]] = [{} for _ in range(N_CODEPOINTS)]
+
+    # Technically we should also apply any unassigned codepoint range overrides
+    # here (e.g. EastAsianWidth.txt, LineBreak.txt). However I will keep this
+    # library up to date with new Unicode standards as soon as possible, so it
+    # shouldnt matter too much. Additionally it can just be hardcoded into the
+    # code anyways (which is done in this library).
 
     decompose_table: list[int] = []
-    # Maps codepoint to its normalization data (kept separate from "records")
-    normalizations: dict[int, dict[str, Any]] = {}
-    no_normalization = {"type": None, "index": 0, "len": 0, "ccc": 0}
+    # "mapping" must be here so this still deduplicates with real records
+    no_normalization = {
+        "type": None,
+        "mapping": [],
+        "index": 0,
+        "len": 0,
+        "ccc": 0,
+    }
 
     max_decompose_len = 0  # In codepoints
 
-    # Maps composite to the two codepoints it canonically decomposes into
-    canonical_pairs: dict[int, list[int]] = {}
-
-    decompositions: dict[int, list[int]] = {}  # before the unicode_data loop
-
     for cp, fields in unicode_data.read():
-        casing = records.setdefault(cp, {}).setdefault("CASING", {})
+        records[cp]["CASING"] = {
+            "simple_upper": fields.pop("Simple_Uppercase_Mapping"),
+            "simple_lower": fields.pop("Simple_Lowercase_Mapping"),
+            "simple_title": fields.pop("Simple_Titlecase_Mapping"),
+        }
 
-        casing["simple_upper"] = fields.pop("Simple_Uppercase_Mapping", 0)
-        casing["simple_lower"] = fields.pop("Simple_Lowercase_Mapping", 0)
-        casing["simple_title"] = fields.pop("Simple_Titlecase_Mapping", 0)
-        records.setdefault(cp, {})["UnicodeData.txt"] = fields
+        decomp_type, mapping = fields.pop("Decomposition_Type/Mapping")
 
-        decompose: tuple[str | None, list[int]] = fields.pop(
-            "Decomposition_Type/Mapping"
-        )
-
-        decompositions[cp] = decompose[1]
-
-        # Only canonical (untagged) pairs can be composed again
-        if decompose[0] is None and len(decompose[1]) == 2:
-            canonical_pairs[cp] = decompose[1]
-
-        cps = decompose[1]
-
-        normalizations[cp] = {
-            "type": decompose[0],
+        records[cp]["NORM"] = {
+            "type": decomp_type,
+            "mapping": mapping,
             # Only meaningful if there is a sequence. Using 0 otherwise lets
             # identical records be deduplicated
-            "index": len(decompose_table) if len(cps) > 0 else 0,
-            "len": len(cps),
+            "index": len(decompose_table) if mapping else 0,
+            "len": len(mapping),
             "ccc": fields.pop("Canonical_Combining_Class"),
         }
-        decompose_table.extend(cps)
+        decompose_table.extend(mapping)
+
+        records[cp]["UnicodeData.txt"] = fields
 
     # Determines the max number of codepoints a codepoint can decompose to fully
     def full_len(cp: int) -> int:
-        mapping = decompositions.get(cp)
+        mapping = records[cp].get("NORM", {}).get("mapping")
         if not mapping:  # can't be decomposed, so it counts as 1
             return 1
         return sum(full_len(c) for c in mapping)
 
-    max_decompose_len = max(map(full_len, decompositions))
+    max_decompose_len = max(map(full_len, range(N_CODEPOINTS)))
 
     ident_case_table: list[int] = []
     # Maps each NFKC_CF sequence to where it is in "ident_case_table"
@@ -385,7 +385,7 @@ if __name__ == "__main__":
         if prop is None:
             continue
 
-        info = normalizations.setdefault(cp, {})
+        info = records[cp].setdefault("NORM", {})
 
         if prop == "Full_Composition_Exclusion":
             info["exclusion"] = True
@@ -426,11 +426,18 @@ if __name__ == "__main__":
     # Invert the canonical pairs: rows[first][second] = composite
     rows: dict[int, dict[int, int]] = {}
 
-    for composite, (first, second) in canonical_pairs.items():
-        if normalizations[composite].get("exclusion"):
-            continue
+    for composite, record in enumerate(records):
+        norm = record.get("NORM", {})
+        mapping = norm.get("mapping", [])
 
-        rows.setdefault(first, {})[second] = composite
+        # Only canonical (untagged), non-excluded pairs can be composed again
+        if (
+            norm.get("type") is None
+            and len(mapping) == 2
+            and not norm.get("exclusion")
+        ):
+            first, second = mapping
+            rows.setdefault(first, {})[second] = composite
 
     # Flatten the rows into CSR form. Each first codepoint stores where its row
     # starts and how long it is
@@ -438,11 +445,11 @@ if __name__ == "__main__":
     comb_combined: list[int] = []
 
     for first, row in sorted(rows.items()):
-        normalizations[first]["comb_index"] = len(comb_second)
-        normalizations[first]["comb_len"] = len(row)
+        records[first]["NORM"]["comb_index"] = len(comb_second)
+        records[first]["NORM"]["comb_len"] = len(row)
 
         for second, composite in sorted(row.items()):
-            normalizations[second]["comb_is_second"] = True
+            records[second]["NORM"]["comb_is_second"] = True
             comb_second.append(second)
             comb_combined.append(composite)
 
@@ -453,26 +460,21 @@ if __name__ == "__main__":
         word_break_property.read(),
         sentence_break_property.read(),
     ):
-        records.setdefault(cp, {}).setdefault("SEGMENTATION", {}).update(
-            fields
-        )
+        records[cp].setdefault("SEGMENTATION", {}).update(fields)
 
     # Codepoints can have several core properties at once
     for cp, fields in derived_core_properties.read():
         # Indic_Conjunct_Break is a enum, so one codepoint can only have it at
         # once. However codepoints that do not have it still add it as "None".
         assert (
-            "Indic_Conjunct_Break"
-            not in records.setdefault(cp, {}).setdefault("PROPS", {})
-            or records.setdefault(cp, {}).setdefault("PROPS", {})[
-                "Indic_Conjunct_Break"
-            ]
+            "Indic_Conjunct_Break" not in records[cp].setdefault("PROPS", {})
+            or records[cp].setdefault("PROPS", {})["Indic_Conjunct_Break"]
             is None
         )
 
-        records.setdefault(cp, {}).setdefault("PROPS", {})[
+        records[cp].setdefault("PROPS", {})["Indic_Conjunct_Break"] = fields[
             "Indic_Conjunct_Break"
-        ] = fields["Indic_Conjunct_Break"]
+        ]
 
         if fields["Property"] is not None:
             records[cp]["PROPS"].setdefault("Properties", []).append(
@@ -482,9 +484,9 @@ if __name__ == "__main__":
     # Core properties, emoji properties, and general categories are combined in
     # one struct.
     for cp, fields in emoji_data.read():
-        records.setdefault(cp, {}).setdefault("PROPS", {}).setdefault(
-            "Emoji", []
-        ).append(fields["Property"])
+        records[cp].setdefault("PROPS", {}).setdefault("Emoji", []).append(
+            fields["Property"]
+        )
 
     for cp, fields in special_casing.read():
         # Ignore conditional mappings
@@ -495,7 +497,7 @@ if __name__ == "__main__":
         lower: list[int] = fields["Lower"]
         title: list[int] = fields["Title"]
 
-        records.setdefault(cp, {}).setdefault("CASING", {}).update(
+        records[cp].setdefault("CASING", {}).update(
             {
                 "index": len(special_casing_table),
                 "upper": len(upper),
@@ -525,7 +527,7 @@ if __name__ == "__main__":
 
             # Check if simple mapping is the same in UnicodeData.txt. If so,
             # don't add it to the table.
-            casing = records.setdefault(cp, {}).setdefault("CASING", {})
+            casing = records[cp].setdefault("CASING", {})
 
             # Is a delta
             if cp + casing.get("simple_lower") != cps[0]:
@@ -539,7 +541,7 @@ if __name__ == "__main__":
         max_case_fold_len = max(max_case_fold_len, clen)
         cmap = {"C": "COMMON", "F": "FULL", "S": "SIMPLE", "T": "TURKIC"}
 
-        info = records.setdefault(cp, {}).setdefault("CaseFolding.txt", {})
+        info = records[cp].setdefault("CaseFolding.txt", {})
 
         if info.get("status"):
             # Both full and simple
@@ -563,13 +565,21 @@ if __name__ == "__main__":
 
         info.update({"status": status, "index": idx or 0, "len": clen})
 
-    uniq_records, stage1, stage2 = build_stages(records)
+    for cp, fields in case_folding.read():
 
-    # Cover the same codepoints as the main tables, so that a lookup is
-    # unavailable for exactly the same codepoints in both
-    uniq_norms, norm_stage1, norm_stage2 = build_stages(
-        {cp: normalizations.get(cp, no_normalization) for cp in records}
-    )
+    main_records: list[dict[str, Any] | None] = []
+    norm_records: list[dict[str, Any] | None] = []
+
+    for record in records:
+        data = {k: v for k, v in record.items() if k != "NORM"}
+
+        main_records.append(data if data else None)
+        norm_records.append(
+            record.get("NORM", no_normalization) if data else None
+        )
+
+    uniq_records, stage1, stage2 = build_stages(main_records)
+    uniq_norms, norm_stage1, norm_stage2 = build_stages(norm_records)
 
     print("<* AUTO GENERATED, DO NOT EDIT! *>")
     print("module unicode::data @private;")
