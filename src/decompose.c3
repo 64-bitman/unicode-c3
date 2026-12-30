@@ -49,9 +49,6 @@ const Char32 V_COUNT @private = 21;
 const Char32 T_COUNT @private = 28;
 const Char32 S_COUNT @private = L_COUNT * V_COUNT * T_COUNT;
 
-typedef UnicodeExactDecomposer = inline UnicodeDecomposer{EXACT};
-typedef UnicodeSSDecomposer = inline UnicodeDecomposer{STREAM_SAFE};
-
 module unicode::decompose <UnicodeNormalizeType TYPE> @feat(!NO_UNICODE_NORMALIZATION);
 
 import unicode::encoding;

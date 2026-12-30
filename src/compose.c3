@@ -18,9 +18,6 @@ bitstruct UnicodeComposeProperty : uint @private
 
 const UnicodeCCC CCC_STARTER = (UnicodeCCC)0;
 
-typedef UnicodeExactComposer = inline UnicodeComposer{EXACT};
-typedef UnicodeSSComposer = inline UnicodeComposer{STREAM_SAFE};
-
 module unicode::compose <UnicodeNormalizeType TYPE> @feat(!NO_UNICODE_NORMALIZATION);
 
 import unicode::encoding;

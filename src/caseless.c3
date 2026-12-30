@@ -22,9 +22,6 @@ struct UnicodeCaselessIterator (UnicodeIterator) <UnicodeNormalizeType TYPE>
 	UnicodeNormalizer{TYPE} niter2;
 }
 
-typedef UnicodeExactCaselessIterator = UnicodeCaselessIterator{EXACT};
-typedef UnicodeSSCaselessIterator = UnicodeCaselessIterator{STREAM_SAFE};
-
 <*
  @param [&inout] allocator
  @param [inout] view

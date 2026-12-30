@@ -39,9 +39,6 @@ enum UnicodeNormalizeQC : char
 	MAYBE
 }
 
-typedef UnicodeExactNormalizer = UnicodeNormalizer{EXACT};
-typedef UnicodeSSNormalizer = UnicodeNormalizer{STREAM_SAFE};
-
 struct UnicodeNormalizer (UnicodeIterator) <UnicodeNormalizeType TYPE>
 {
 	UnicodeNormalizationForm form;
