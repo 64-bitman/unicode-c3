@@ -259,11 +259,13 @@ fn UnicodeNormalizeQC get_qc(
 
 module unicode::normalize @feat(TESTING);
 
+$featdef NO_NORMALIZE_ITERATOR_TEST;
+
 import std::io;
 import unicode::utf8;
 import unicode::encoding;
 
-fn void test_iterator() @test => @pool()
+fn void test_iterator() @test @feat(!NO_NORMALIZE_ITERATOR_TEST) => @pool()
 {
 	File fp = file::open(
 		$$PROJECT_PATH +++ "/data/ucd/NormalizationTest.txt",
