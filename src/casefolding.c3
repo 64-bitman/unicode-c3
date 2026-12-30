@@ -1,7 +1,8 @@
 <* Routines for case folding text *>
-module unicode::casefolding @feat(!NO_UNICODE_CASE_FOLDING);
+module unicode::casefolding @feat(UNICODE_CASE_FOLDING);
 
 $featdef NO_UNICODE_CASE_FOLDING;
+$featdef UNICODE_CASE_FOLDING = !NO_UNICODE_CASE_FOLDING & UNICODE_CASING;
 
 import unicode::encoding;
 import unicode::cases;
@@ -246,7 +247,7 @@ fn UnicodeCaseFoldProperty get_property(Char32 codepoint) @local @nodiscard
 	return data::@get_value("FOLD_PROPS", codepoint) ?? {};
 }
 
-module unicode::casefolding @feat(TESTING);
+module unicode::casefolding @feat(TESTING & UNICODE_CASE_FOLDING);
 
 import unicode::encoding;
 import unicode::utf8;

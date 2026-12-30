@@ -1,5 +1,5 @@
 <* Routines for caseless matching text *>
-module unicode::caseless @feat(!NO_UNICODE_CASE_FOLDING);
+module unicode::caseless @feat(UNICODE_CASE_FOLDING & UNICODE_NORMALIZATION);
 
 import unicode::encoding;
 import unicode::normalize;
@@ -125,7 +125,8 @@ fn bool? match(
 	return true;
 }
 
-module unicode::caseless @feat(TESTING);
+module unicode::caseless @feat(TESTING & UNICODE_CASE_FOLDING
+	& UNICODE_NORMALIZATION);
 
 import unicode::encoding;
 import unicode::utf8;

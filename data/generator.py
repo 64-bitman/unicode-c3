@@ -320,6 +320,10 @@ if __name__ == "__main__":
         },
     )
 
+    east_asian_width = DataFile(
+        Path("data/ucd/EastAsianWidth.txt"), {"East_Asian_Width": (1, str)}
+    )
+
     # All properties of each codepoint, indexed by the codepoint itself
     records: list[dict[str, Any]] = [{} for _ in range(N_CODEPOINTS)]
 
@@ -565,7 +569,8 @@ if __name__ == "__main__":
 
         info.update({"status": status, "index": idx or 0, "len": clen})
 
-    for cp, fields in case_folding.read():
+    for cp, fields in east_asian_width.read():
+        records[cp]["EastAsianWidth.txt"] = fields
 
     main_records: list[dict[str, Any] | None] = []
     norm_records: list[dict[str, Any] | None] = []
@@ -599,11 +604,11 @@ if __name__ == "__main__":
         "NORM_",
         norm_stage1,
         norm_stage2,
-        " @feat(!NO_UNICODE_NORMALIZATION)",
+        " @feat(UNICODE_NORMALIZATION | UNICODE_CASE_FOLDING)",  # NFKC_Casefold property is from here
     )
 
     print(
-        "const UnicodeBoundClass[*] BOUND_CLASSES @feat(!NO_UNICODE_TEXT_SEGMENTATION) = {"
+        "const UnicodeBoundClass[*] BOUND_CLASSES @feat(UNICODE_TEXT_SEGMENTATION) = {"
     )
     for r in uniq_records:
         g: str | None = (
@@ -625,7 +630,7 @@ if __name__ == "__main__":
     print("};")
     print()
 
-    print("const UnicodeProperty[*] PROPS @feat(!NO_UNICODE_PROPERTIES) = {")
+    print("const UnicodeProperty[*] PROPS @feat(UNICODE_PROPERTIES) = {")
     for r in uniq_records:
         props: list[str] | None = r.get("PROPS", {}).get("Properties")
         indic: str | None = r.get("PROPS", {}).get("Indic_Conjunct_Break")
@@ -659,7 +664,7 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const UnicodeGeneralCategory[*] CATEGORIES @feat(!NO_UNICODE_CATEGORIES) = {"
+        "const UnicodeGeneralCategory[*] CATEGORIES @feat(UNICODE_CATEGORIES) = {"
     )
     for r in uniq_records:
         # "Cn" (unassigned) is used if UnicodeData.txt has no entry
@@ -670,7 +675,7 @@ if __name__ == "__main__":
     print("};")
     print()
 
-    print("const Char32[*] CASE_TABLE @feat(!NO_UNICODE_CASING) = {")
+    print("const Char32[*] CASE_TABLE @feat(UNICODE_CASING) = {")
     for r in special_casing_table:
         print(f"\t0x{r:04x},")
 
@@ -678,7 +683,7 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const UnicodeCaseMapping[*] CASE_MAPPINGS @feat(!NO_UNICODE_CASING) = {"
+        "const UnicodeCaseMapping[*] CASE_MAPPINGS @feat(UNICODE_CASING) = {"
     )
     for r in uniq_records:
         info: dict[str, int] | None = r.get("CASING")
@@ -705,9 +710,7 @@ if __name__ == "__main__":
     print("};")
     print()
 
-    print(
-        "const Char32[*] DECOMPOSE_TABLE @feat(!NO_UNICODE_NORMALIZATION) = {"
-    )
+    print("const Char32[*] DECOMPOSE_TABLE @feat(UNICODE_NORMALIZATION) = {")
     for cp in decompose_table:
         assert cp <= UINT_MAX
         print(f"\t0x{cp:04x},")
@@ -716,7 +719,7 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const UnicodeDecomposeProperty[*] DECOMPOSE_PROPS @feat(!NO_UNICODE_NORMALIZATION) = {"
+        "const UnicodeDecomposeProperty[*] DECOMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {"
     )
     for r in uniq_norms:
         t: str = r.get("type") or "NONE"
@@ -733,7 +736,7 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(!NO_UNICODE_NORMALIZATION) = {"
+        "const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {"
     )
     for r in uniq_norms:
         index: int = r.get("comb_index", 0)
@@ -755,7 +758,7 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const UnicodeNormalizeQCProperty[*] QC_PROPS @feat(!NO_UNICODE_NORMALIZATION) = {"
+        "const UnicodeNormalizeQCProperty[*] QC_PROPS @feat(UNICODE_NORMALIZATION) = {"
     )
     for r in uniq_norms:
         val = "\t{\n"
@@ -773,25 +776,21 @@ if __name__ == "__main__":
         ("COMB_SECOND", comb_second),
         ("COMB_COMBINED", comb_combined),
     ):
-        print(f"const Char32[*] {name} @feat(!NO_UNICODE_NORMALIZATION) = {{")
+        print(f"const Char32[*] {name} @feat(UNICODE_NORMALIZATION) = {{")
         for c in table:
             print(f"\t0x{c:06x},")
 
         print("};")
         print()
 
-    print(
-        "const Char32[*] SIMPLE_FOLD_TABLE @feat(!NO_UNICODE_CASE_FOLDING) = {"
-    )
+    print("const Char32[*] SIMPLE_FOLD_TABLE @feat(UNICODE_CASE_FOLDING) = {")
     for cp in simple_case_folding_table:
         print(f"\t0x{cp:04x},")
 
     print("};")
     print()
 
-    print(
-        "const Char32[*] FULL_FOLD_TABLE @feat(!NO_UNICODE_CASE_FOLDING) = {"
-    )
+    print("const Char32[*] FULL_FOLD_TABLE @feat(UNICODE_CASE_FOLDING) = {")
     for cp in full_case_folding_table:
         print(f"\t0x{cp:04x},")
 
@@ -799,7 +798,7 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const Char32[*] NFKC_CASEFOLD_TABLE @feat(!NO_UNICODE_NORMALIZATION) = {"
+        "const Char32[*] NFKC_CASEFOLD_TABLE @feat(UNICODE_CASE_FOLDING) = {"
     )
     for cp in ident_case_table:
         print(f"\t0x{cp:04x},")
@@ -808,7 +807,7 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const UnicodeNFKCCaseFoldProperty[*] NFKC_FOLD_PROPS @feat(!NO_UNICODE_CASE_FOLDING) = {"
+        "const UnicodeNFKCCaseFoldProperty[*] NFKC_FOLD_PROPS @feat(UNICODE_CASE_FOLDING) = {"
     )
 
     for info in uniq_norms:
@@ -820,7 +819,7 @@ if __name__ == "__main__":
     print()
 
     print(
-        "const UnicodeCaseFoldProperty[*] FOLD_PROPS @feat(!NO_UNICODE_CASE_FOLDING) = {"
+        "const UnicodeCaseFoldProperty[*] FOLD_PROPS @feat(UNICODE_CASE_FOLDING) = {"
     )
     for r in uniq_records:
         info: dict[str, Any] | None = r.get("CaseFolding.txt")
@@ -838,6 +837,29 @@ if __name__ == "__main__":
             print(
                 f"\t{{.status = {info['status']}, .index = {info['index']}, .len = {info['len']}}},"
             )
+
+    print("};")
+    print()
+
+    print(
+        "const UnicodeEastAsianWidth[*] EA_WIDTHS @feat(UNICODE_DISPLAY_WIDTH) = {"
+    )
+    for r in uniq_records:
+        map = {
+            "A": "AMBIGUOUS",
+            "F": "FULLWIDTH",
+            "H": "HALFWIDTH",
+            "N": "NEUTRAL",
+            "Na": "NARROW",
+            "W": "WIDE",
+        }
+
+        info: dict[str, Any] | None = r.get("EastAsianWidth.txt")
+
+        if info is None:
+            print("\tNEUTRAL,")
+        else:
+            print(f"\t{map[info['East_Asian_Width']]},")
 
     print("};")
     print()

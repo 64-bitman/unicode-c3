@@ -1,7 +1,8 @@
 <* Common routines for normalizing Unicode text *>
-module unicode::normalize @feat(!NO_UNICODE_NORMALIZATION);
+module unicode::normalize @feat(UNICODE_NORMALIZATION);
 
 $featdef NO_UNICODE_NORMALIZATION;
+$featdef UNICODE_NORMALIZATION = !NO_UNICODE_NORMALIZATION;
 
 import unicode::encoding;
 import unicode::utf8;
@@ -257,7 +258,7 @@ fn UnicodeNormalizeQC get_qc(
 	}
 }
 
-module unicode::normalize @feat(TESTING);
+module unicode::normalize @feat(TESTING & UNICODE_NORMALIZATION);
 
 $featdef NO_NORMALIZE_ITERATOR_TEST;
 

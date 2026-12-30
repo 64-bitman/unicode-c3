@@ -1,7 +1,8 @@
 <* Routines for accessing common properties of a codepoint *>
-module unicode::property @feat(!NO_UNICODE_PROPERTIES);
+module unicode::property @feat(UNICODE_PROPERTIES);
 
 $featdef NO_UNICODE_PROPERTIES;
+$featdef UNICODE_PROPERTIES = !NO_UNICODE_PROPERTIES;
 
 import unicode::data @public;
 
@@ -55,7 +56,7 @@ fn UnicodeProperty get_properties(Char32 codepoint) @nodiscard
 	return data::@get_value("PROPS", codepoint) ?? {};
 }
 
-module unicode::property @feat(TESTING);
+module unicode::property @feat(TESTING & UNICODE_PROPERTIES);
 
 struct PropertyCase
 {

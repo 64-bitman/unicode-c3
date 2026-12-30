@@ -1,5 +1,5 @@
 <* Routines for composing Unicode text *>
-module unicode::compose @feat(!NO_UNICODE_NORMALIZATION);
+module unicode::compose @feat(UNICODE_NORMALIZATION);
 
 excuse { DOES_NOT_COMPOSE }
 
@@ -18,7 +18,7 @@ bitstruct UnicodeComposeProperty : uint @private
 
 const UnicodeCCC CCC_STARTER = (UnicodeCCC)0;
 
-module unicode::compose <UnicodeNormalizeType TYPE> @feat(!NO_UNICODE_NORMALIZATION);
+module unicode::compose <UnicodeNormalizeType TYPE> @feat(UNICODE_NORMALIZATION);
 
 import unicode::encoding;
 import unicode::decompose @public;
@@ -157,7 +157,7 @@ macro void flush(UnicodeComposer* iter, Char32 cp) @local
 	iter.starter = cp;
 }
 
-module unicode::compose @feat(!NO_UNICODE_NORMALIZATION);
+module unicode::compose @feat(UNICODE_NORMALIZATION);
 
 import unicode::encoding;
 import unicode::utf16;
@@ -232,7 +232,7 @@ fn UnicodeComposeProperty get_compose_property(
 	return data::@get_value("COMPOSE_PROPS", codepoint) ?? {};
 }
 
-module unicode::compose @feat(TESTING);
+module unicode::compose @feat(TESTING & UNICODE_NORMALIZATION);
 
 import unicode::encoding;
 import unicode::decompose;

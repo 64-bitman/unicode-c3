@@ -289,7 +289,7 @@ macro bool is_mid(UnicodeWordBreak class) @local
 	return is_mid_letter(class) || is_mid_num(class) || class == DOUBLE_QUOTE;
 }
 
-module unicode::word @feat(TESTING);
+module unicode::word @feat(TESTING & UNICODE_TEXT_SEGMENTATION);
 
 import unicode::encoding;
 import unicode::segment;

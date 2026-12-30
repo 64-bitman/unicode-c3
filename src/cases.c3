@@ -1,8 +1,10 @@
 <* Routines for handling cases of codepoints *>
-module unicode::cases @feat(!NO_UNICODE_CASING & !NO_UNICODE_CATEGORIES
-	& !NO_UNICODE_PROPERTIES);
+module unicode::cases @feat(UNICODE_CASING);
 
 $featdef NO_UNICODE_CASING;
+$featdef UNICODE_CASING = !NO_UNICODE_CASING & UNICODE_PROPERTIES
+	& UNICODE_CATEGORIES
+	& UNICODE_TEXT_SEGMENTATION;
 
 import unicode::encoding;
 import unicode::category;
@@ -487,7 +489,7 @@ fn UnicodeCaseMapping get_case_mapping(Char32 codepoint) @local @nodiscard
 	return data::@get_value("CASE_MAPPINGS", codepoint) ?? {};
 }
 
-module unicode::cases @feat(TESTING);
+module unicode::cases @feat(TESTING & UNICODE_CASING);
 
 import unicode::utf8;
 import unicode::encoding;

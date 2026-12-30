@@ -1,5 +1,5 @@
 <* Routines for decomposing Unicode text *>
-module unicode::decompose @feat(!NO_UNICODE_NORMALIZATION);
+module unicode::decompose @feat(UNICODE_NORMALIZATION);
 
 import unicode::normalize @public;
 import unicode::data @public;
@@ -49,7 +49,7 @@ const Char32 V_COUNT @private = 21;
 const Char32 T_COUNT @private = 28;
 const Char32 S_COUNT @private = L_COUNT * V_COUNT * T_COUNT;
 
-module unicode::decompose <UnicodeNormalizeType TYPE> @feat(!NO_UNICODE_NORMALIZATION);
+module unicode::decompose <UnicodeNormalizeType TYPE> @feat(UNICODE_NORMALIZATION);
 
 import unicode::encoding;
 import unicode::compose @public;
@@ -195,7 +195,7 @@ fn void append(UnicodeDecomposer* iter, Char32 cp) @local
 	iter.buf.insert_at(pos, cp);
 }
 
-module unicode::decompose @feat(!NO_UNICODE_NORMALIZATION);
+module unicode::decompose @feat(UNICODE_NORMALIZATION);
 
 import unicode::utf16;
 import unicode::normalize;
@@ -297,7 +297,7 @@ fn UnicodeDecomposeTag get_tag(Char32 codepoint) @nodiscard
 	return data::@get_value("DECOMPOSE_PROPS", codepoint).tag ?? NONE;
 }
 
-module unicode::decompose @feat(TESTING);
+module unicode::decompose @feat(TESTING & UNICODE_NORMALIZATION);
 
 import unicode::encoding;
 import unicode::normalize;

@@ -224,7 +224,7 @@ macro bool is_control_grapheme_break(UnicodeGraphemeBreak class) @local
 	return class == CONTROL || class == CR || class == LF;
 }
 
-module unicode::grapheme @feat(TESTING);
+module unicode::grapheme @feat(TESTING & UNICODE_TEXT_SEGMENTATION);
 
 import unicode::encoding;
 import unicode::segment;

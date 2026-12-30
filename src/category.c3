@@ -1,7 +1,8 @@
 <* Routines for accessing the general category of a codepoint *>
-module unicode::category @feat(!NO_UNICODE_CATEGORIES);
+module unicode::category @feat(UNICODE_CATEGORIES);
 
 $featdef NO_UNICODE_CATEGORIES;
+$featdef UNICODE_CATEGORIES = !NO_UNICODE_CATEGORIES;
 
 import unicode::data @public;
 
