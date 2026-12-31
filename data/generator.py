@@ -221,6 +221,41 @@ def print_stages(
     print()
 
 
+def char_width(cp: int, r: dict[str, Any]) -> str:
+    # Use utf8proc's utf8proc_charwidth() function as the reference. We
+    # could instead follow what the wcwidth project does (much more
+    # complex): https://wcwidth.readthedocs.io/en/latest/specs.html.
+    # However keep it simple for now
+    category = r.get("UnicodeData.txt", {}).get("General_Category")
+    ea = r.get("EastAsianWidth.txt", {}).get("East_Asian_Width")
+
+    if cp == 0x00AD:  # Soft hyphen
+        return "SINGLE"
+    if category == "Mn":
+        return "ZERO"
+    if (
+        0x3400 <= cp <= 0x4DBF
+        or 0x4E00 <= cp <= 0x9FFF
+        or 0xF900 <= cp <= 0xFAFF
+        or 0x20000 <= cp <= 0x2FFFD
+        or 0x30000 <= cp <= 0x3FFFD
+    ):
+        return "DOUBLE"
+
+    if ea in ("W", "F"):
+        return "DOUBLE"
+    if ea in ("Na", "H"):
+        return "SINGLE"
+    if ea == "A":
+        return "AMBIGUOUS"
+
+    if category in ("Mc", "Me", "Zl", "Zp", "Cf", "Cs"):
+        return "ZERO"
+    if category == "Cc":
+        return "CONTROL"
+    return "SINGLE"
+
+
 if __name__ == "__main__":
 
     def get_delta(_, cp, f):
@@ -575,8 +610,12 @@ if __name__ == "__main__":
     main_records: list[dict[str, Any] | None] = []
     norm_records: list[dict[str, Any] | None] = []
 
-    for record in records:
+    for cp, record in enumerate(records):
         data = {k: v for k, v in record.items() if k != "NORM"}
+        if data:
+            # We must set the charwidth here, because it does some calculations
+            # that are dependent on the codepoint (not record).
+            data["Width"] = char_width(cp, data)
 
         main_records.append(data if data else None)
         norm_records.append(
@@ -656,6 +695,7 @@ if __name__ == "__main__":
                     e = f"emoji_{e}"
                 val += f"\t\t.{e},\n"
 
+        val += f"\t\t.charwidth = {r['Width']},\n"
         val += "\t}"
 
         print(f"{val},")
@@ -837,29 +877,6 @@ if __name__ == "__main__":
             print(
                 f"\t{{.status = {info['status']}, .index = {info['index']}, .len = {info['len']}}},"
             )
-
-    print("};")
-    print()
-
-    print(
-        "const UnicodeEastAsianWidth[*] EA_WIDTHS @feat(UNICODE_DISPLAY_WIDTH) = {"
-    )
-    for r in uniq_records:
-        map = {
-            "A": "AMBIGUOUS",
-            "F": "FULLWIDTH",
-            "H": "HALFWIDTH",
-            "N": "NEUTRAL",
-            "Na": "NARROW",
-            "W": "WIDE",
-        }
-
-        info: dict[str, Any] | None = r.get("EastAsianWidth.txt")
-
-        if info is None:
-            print("\tNEUTRAL,")
-        else:
-            print(f"\t{map[info['East_Asian_Width']]},")
 
     print("};")
     print()

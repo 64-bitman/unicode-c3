@@ -319,7 +319,7 @@ fn void test_iterator() @test @feat(!NO_NORMALIZE_ITERATOR_TEST) => @pool()
 		$endforeach
 	}
 
-	test::@check(lines > 19000);
+	test::gt(lines, 19000);
 
 	// Every codepoint not listed in part 1 is unchanged by all forms
 	for (Char32 cp = 0; cp < unicode::N_CODEPOINTS; cp++)

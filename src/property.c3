@@ -36,6 +36,9 @@ bitstruct UnicodeProperty : uint
 	bool emoji_modifier_base : 24;
 	bool emoji_component : 25;
 	bool emoji_extended_pictographic : 26;
+
+	// Width in cells (for displaywidth module).
+	UnicodeDisplayWidth charwidth : 27..29;
 }
 
 enum UnicodeIndicConjunctBreak : char
@@ -44,6 +47,15 @@ enum UnicodeIndicConjunctBreak : char
 	LINKER,
 	CONSONANT,
 	EXTEND
+}
+
+enum UnicodeDisplayWidth : char (char width)
+{
+	CONTROL   { 0 }, // Should be handled by user
+	ZERO      { 0 },
+	SINGLE    { 1 },
+	DOUBLE    { 2 },
+	AMBIGUOUS { 1 }  // Usually one and two in CJK contexts.
 }
 
 <*
@@ -71,7 +83,8 @@ const PropertyCase[*] CASES = {
 		{
 			.lowercase, .cased, .changes_when_uppercased,
 			.changes_when_titlecased, .changes_when_casemapped, .alphabetic,
-			.grapheme_base, .id_start, .id_continue, .xid_start, .xid_continue
+			.grapheme_base, .id_start, .id_continue, .xid_start, .xid_continue,
+			.charwidth = SINGLE
 		}
 	},
 	// 'A'
@@ -80,7 +93,8 @@ const PropertyCase[*] CASES = {
 		{
 			.uppercase, .cased, .changes_when_lowercased,
 			.changes_when_casefolded, .changes_when_casemapped, .alphabetic,
-			.grapheme_base, .id_start, .id_continue, .xid_start, .xid_continue
+			.grapheme_base, .id_start, .id_continue, .xid_start, .xid_continue,
+			.charwidth = SINGLE
 		}
 	},
 	// '1'
@@ -88,27 +102,33 @@ const PropertyCase[*] CASES = {
 		0x0031,
 		{
 			.grapheme_base, .id_continue, .xid_continue, .emoji,
-			.emoji_component
+			.emoji_component, .charwidth = SINGLE
 		}
 	},
 	// space
-	{ 0x0020, { .grapheme_base } },
+	{ 0x0020, { .grapheme_base, .charwidth = SINGLE } },
 	// Apostrophe
-	{ 0x0027, { .case_ignorable, .grapheme_base } },
+	{ 0x0027, { .case_ignorable, .grapheme_base, .charwidth = SINGLE } },
 	// Underscore
-	{ 0x005F, { .grapheme_base, .id_continue, .xid_continue } },
+	{
+		0x005F,
+		{ .grapheme_base, .id_continue, .xid_continue, .charwidth = SINGLE }
+	},
 	// Plus
-	{ 0x002B, { .grapheme_base, .math } },
+	{ 0x002B, { .grapheme_base, .math, .charwidth = SINGLE } },
 	// Feminine ordinal
 	{
 		0x00AA,
 		{
 			.lowercase, .cased, .alphabetic, .grapheme_base, .id_start,
-			.id_continue, .xid_start, .xid_continue
+			.id_continue, .xid_start, .xid_continue, .charwidth = AMBIGUOUS
 		}
 	},
 	// Soft hyphen
-	{ 0x00AD, { .case_ignorable, .default_ignorable_code_point } },
+	{
+		0x00AD,
+		{ .case_ignorable, .default_ignorable_code_point, .charwidth = SINGLE }
+	},
 	// Sharp s
 	{
 		0x00DF,
@@ -116,7 +136,7 @@ const PropertyCase[*] CASES = {
 			.lowercase, .cased, .changes_when_uppercased,
 			.changes_when_titlecased, .changes_when_casefolded,
 			.changes_when_casemapped, .alphabetic, .grapheme_base, .id_start,
-			.id_continue, .xid_start, .xid_continue
+			.id_continue, .xid_start, .xid_continue, .charwidth = AMBIGUOUS
 		}
 	},
 	// Titlecase Dz with caron
@@ -125,7 +145,8 @@ const PropertyCase[*] CASES = {
 		{
 			.cased, .changes_when_lowercased, .changes_when_uppercased,
 			.changes_when_casefolded, .changes_when_casemapped, .alphabetic,
-			.grapheme_base, .id_start, .id_continue, .xid_start, .xid_continue
+			.grapheme_base, .id_start, .id_continue, .xid_start, .xid_continue,
+			.charwidth = SINGLE
 		}
 	},
 	// Combining grave
@@ -133,7 +154,7 @@ const PropertyCase[*] CASES = {
 		0x0300,
 		{
 			.case_ignorable, .grapheme_extend, .id_continue, .xid_continue,
-			.indic_conjunct_break = EXTEND
+			.indic_conjunct_break = EXTEND, .charwidth = ZERO
 		}
 	},
 	// Greek ypogegrammi: ID_Start, not XID_Start
@@ -141,7 +162,7 @@ const PropertyCase[*] CASES = {
 		0x037A,
 		{
 			.lowercase, .cased, .case_ignorable, .alphabetic, .grapheme_base,
-			.id_start, .id_continue
+			.id_start, .id_continue, .charwidth = SINGLE
 		}
 	},
 	// Devanagari KA
@@ -149,7 +170,8 @@ const PropertyCase[*] CASES = {
 		0x0915,
 		{
 			.alphabetic, .grapheme_base, .id_start, .id_continue, .xid_start,
-			.xid_continue, .indic_conjunct_break = CONSONANT
+			.xid_continue, .indic_conjunct_break = CONSONANT,
+			.charwidth = SINGLE
 		}
 	},
 	// Devanagari virama
@@ -157,7 +179,7 @@ const PropertyCase[*] CASES = {
 		0x094D,
 		{
 			.case_ignorable, .grapheme_extend, .grapheme_link, .id_continue,
-			.xid_continue, .indic_conjunct_break = LINKER
+			.xid_continue, .indic_conjunct_break = LINKER, .charwidth = ZERO
 		}
 	},
 	// Zero width joiner
@@ -165,7 +187,8 @@ const PropertyCase[*] CASES = {
 		0x200D,
 		{
 			.case_ignorable, .default_ignorable_code_point, .id_continue,
-			.xid_continue, .emoji_component, .indic_conjunct_break = EXTEND
+			.xid_continue, .emoji_component, .indic_conjunct_break = EXTEND,
+			.charwidth = ZERO
 		}
 	},
 	// Roman numeral one
@@ -174,7 +197,8 @@ const PropertyCase[*] CASES = {
 		{
 			.uppercase, .cased, .changes_when_lowercased,
 			.changes_when_casefolded, .changes_when_casemapped, .alphabetic,
-			.grapheme_base, .id_start, .id_continue, .xid_start, .xid_continue
+			.grapheme_base, .id_start, .id_continue, .xid_start, .xid_continue,
+			.charwidth = AMBIGUOUS
 		}
 	},
 	// CJK ideograph
@@ -182,7 +206,7 @@ const PropertyCase[*] CASES = {
 		0x4E00,
 		{
 			.alphabetic, .grapheme_base, .id_start, .id_continue, .xid_start,
-			.xid_continue
+			.xid_continue, .charwidth = DOUBLE
 		}
 	},
 	// Waving hand
@@ -190,7 +214,7 @@ const PropertyCase[*] CASES = {
 		0x1F44B,
 		{
 			.grapheme_base, .emoji, .emoji_presentation, .emoji_modifier_base,
-			.emoji_extended_pictographic
+			.emoji_extended_pictographic, .charwidth = DOUBLE
 		}
 	},
 	// Skin tone modifier
@@ -198,7 +222,8 @@ const PropertyCase[*] CASES = {
 		0x1F3FD,
 		{
 			.case_ignorable, .grapheme_base, .emoji, .emoji_presentation,
-			.emoji_modifier, .emoji_component, .indic_conjunct_break = EXTEND
+			.emoji_modifier, .emoji_component, .indic_conjunct_break = EXTEND,
+			.charwidth = DOUBLE
 		}
 	},
 	// Grinning face
@@ -206,7 +231,7 @@ const PropertyCase[*] CASES = {
 		0x1F600,
 		{
 			.grapheme_base, .emoji, .emoji_presentation,
-			.emoji_extended_pictographic
+			.emoji_extended_pictographic, .charwidth = DOUBLE
 		}
 	},
 	// Unassigned
@@ -218,12 +243,6 @@ fn void test_known_codepoints() @test
 	foreach (c : CASES)
 	{
 		UnicodeProperty got = property::get_properties(c.codepoint);
-		test::@check(
-			got == c.expected,
-			"U+%04X: expected 0x%08X, got 0x%08X",
-			(uint)c.codepoint,
-			(uint)c.expected,
-			(uint)got
-		);
+		test::eq(got, c.expected);
 	}
 }
