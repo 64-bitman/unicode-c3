@@ -45,19 +45,75 @@ c3c test
 
 ## UnicodeView
 
-A `UnicodeView` is the common interface shared between `Utf8View`, `Utf16View`,
-and `UnicodeCodepointView`. It allows objects implementing the `UnicodeIterator`
-interface to access codepoints from the source text, independent of the
-encoding.
+The `encoding`, `utf8`, and `utf16` modules provide a way to iterator over
+source text.
 
-The UTF-8 and UTF-16 views can either use two strategies
-(`UnicodeInvalidStrategy`). `ERROR` will raise a fault upon encountering invalid
-UTF-8/16 text, while `LOSSY` will use Unicode's `U+FFFD Substitution of Maximal
-Subparts` algorithm to handle invalid sequences.
+The UTF-8 and UTF-16 views can be of two types of `UnicodeInvalidStrategy`.
+`ERROR` will raise a fault upon encountering invalid UTF-8/16 text, while
+`LOSSY` will use Unicode's `U+FFFD Substitution of Maximal Subparts` algorithm
+to handle invalid sequences.
 
 Note that the UTF-16 view takes in byte slices so it has to know what endianness
 to use.
 
-```c3
+```c3:examples/main.c3:s:unicodeview
+	Utf8View view;
+
+	view.init("Hello 😭 world!", type: LOSSY);
+
+	// Get next codepoint
+	io::printfn("U+%04x", view.next(FORWARD)!!);
+
+	// Seek to the byte offset (this will handle cases where its in the middle
+	// of a character).
+	view.seek(6)!!;
+
+	// peek() does not advance the iterator
+	io::printfn("U+%04x", view.peek(FORWARD)!!);
+
+	// This should print space (U+0020)
+	io::printfn("U+%04x", view.peek(BACKWARD)!!);
+
+	// Return the current byte offset the iterator is at
+	io::printfn("%d", view.current_offset());
+
+	// Returns true if entire string is ASCII (false in this case). This should
+	// cache the result.
+	io::printfn("%s", view.is_ascii());
+```
+
+## Properties and General Categories
+
+The `property` and `category` modules provide a way to access the various
+properties/general category of codepoints. The main structures are
+`UnicodeProperty` and `UnicodeGeneralCategory`.
+
+You can disable these modules using the `NO_UNICODE_PROPERTIES` and
+`NO_UNICODE_CATEGORIES` features.
+
+
+```c3:examples/main.c3:s:propcat
+	// If the codepoint is alphabetic
+	io::printfn("%s", property::get_properties(0x16E70).alphabetic);
+
+	// Get the general category of the codepoint
+	io::printfn("%s", category::get_category(0x16E70));
+```
+
+## Text Segmentation
+
+The `segment`, `grapheme`, and `word` modules provide iterators for graphemes
+and word **boundaries**, as specified in `UAX#29`. The `segment` module provides
+common definitions for the `word` and `grapheme` modules.
+
+```c3:examples/main.c3:s:textseg
+	view.init("a\u0300 johnathan's");
+
+	UnicodeGraphemeIterator iter;
+
+	iter.init(&view);
+
+	// Should print 3 ('a' + accent)
+	io::printfn("%d", iter.next(FORWARD)!!.length);
 
 ```
