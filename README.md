@@ -7,10 +7,10 @@ This library provides Unicode text processing, currently it supports:
 - Case conversion and detection (both simple and full)
 - Normalization
 - Case folding/caseless matching
+- Getting display width (for terminal programs)
 
 Planned features:
 - Line break detection
-- Getting display width (for terminal programs)
 
 Unused features of this library should be optimized out by the compiler, or you
 can directly disable them using the `NO_UNICODE_*` features.
