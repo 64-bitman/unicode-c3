@@ -26,7 +26,7 @@ struct UnicodeCaselessIterator (UnicodeIterator) <UnicodeNormalizeType TYPE, Uni
 
 <*
  @param [&inout] allocator
- @param [inout] view
+ @param [&inout] view
  @return? UnicodeNormalizer{TYPE}.init!
 *>
 fn void? UnicodeCaselessIterator.init(
@@ -96,6 +96,8 @@ fn Char32? UnicodeCaselessIterator.process(&self) @dynamic
  Check if the two views are a caseless match, depending on "ALGORITHM". This
  will implicitly use the temp allocator. See Unicode chapter 3 section 3.13.5
 
+ @param [&inout] view1
+ @param [&inout] view2
  @return? UnicodeCaselessIterator{TYPE, ALGORITHM}.init!
  @return? UnicodeCaselessIterator{TYPE, ALGORITHM}.process!
 *>
