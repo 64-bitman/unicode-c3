@@ -15,7 +15,6 @@ struct Utf16View (UnicodeView)
 {
 	Utf16Endianness endian;
 	UnicodeInvalidStrategy type;
-	UnicodeDirection dir;
 	char[] str;
 	sz offset;
 }
@@ -31,56 +30,39 @@ fn void Utf16View.init(
 	self.type = type;
 	self.str = str;
 	self.offset = 0;
-	self.dir = FORWARD;
 }
 
-<*
- Note that this will always reset the offset to zero, regardless of direction.
-*>
 fn void Utf16View.reset(&self)
 {
 	self.offset = 0;
 }
 
 <*
- Return the next codepoint and advance to the next. If view is of type "LOSSY",
- then string::INVALID_UTF16 will never be raised.
+ Decode one codepoint in the given direction and move past it. If view is of
+ type "LOSSY", then only NO_MORE_ELEMENT can be raised.
 
  @return? string::INVALID_UTF16, NO_MORE_ELEMENT
 *>
-fn Char32? Utf16View.next(&self, sz n = 1) @dynamic
+fn Char32? Utf16View.next(&self, UnicodeDirection dir) @dynamic
 {
-	sz prev_off = self.offset;
-
-	defer catch self.offset = prev_off;
-
-	if (n < 0)
-	{
-		while ((n++) < -1) prev(self)!;
-		return prev(self)!;
-	}
-
-	while ((n--) > 1) next(self)!;
-	return next(self)!;
+	return dir == FORWARD ? next(self) : prev(self);
 }
 
 fn Char32? Utf16View.process(&self) @dynamic
 {
-	return self.next();
+	return self.next(FORWARD);
 }
 
 <*
  Same as Utf16View.next(), but does not advance.
 
- @param [inout] off
  @return? Utf16View.next!
 *>
-fn Char32? Utf16View.peek(&self, sz n = 1, sz* off = null) @dynamic
+fn Char32? Utf16View.peek(&self, UnicodeDirection dir) @dynamic
 {
 	sz prev_off = self.offset;
-	Char32 cp   = self.next(n)!;
+	Char32 cp   = self.next(dir)!;
 
-	if (off != null) *off = self.offset;
 	self.offset = prev_off;
 	return cp;
 }
@@ -94,12 +76,34 @@ fn sz Utf16View.current_offset(&self) @dynamic
 }
 
 <*
+ If idx is in the middle of a character, seek to the start of that character.
+
+ @param idx : "Offset in bytes"
+ @return? NO_MORE_ELEMENT
+*>
+fn void? Utf16View.seek(&self, sz idx) @dynamic
+{
+	if (idx < 0 || idx > self.str.len) return NO_MORE_ELEMENT~;
+
+	if (idx < self.str.len)
+	{
+		// Go to the start of the 2 byte code unit
+		idx &= ~1;
+
+		// A stray last byte has no full code unit to check
+		if (idx + 2 <= self.str.len)
+		{
+			idx = find_valid_offset(self.str, idx, self.endian) ?? idx;
+		}
+	}
+	self.offset = idx;
+}
+
+<*
  @param [&inout] view
 *>
 fn Char32? next(Utf16View* view) @local
 {
-	if (view.dir == BACKWARD) return prev(view);
-
 	if (view.offset == view.str.len) return NO_MORE_ELEMENT~;
 
 	char[] rest = view.str[view.offset..];
@@ -122,12 +126,12 @@ fn Char32? next(Utf16View* view) @local
 <*
  @param [&inout] view
 *>
-fn Char32? prev(Utf16View* view)
+fn Char32? prev(Utf16View* view) @local
 {
 	if (view.offset == 0) return NO_MORE_ELEMENT~;
 
 	sz start;
-	if (view.offset % 2 != 0)
+	if (view.offset & 1 != 0)
 	{
 		// A stray byte at the end of odd-length data
 		start = view.offset - 1;
@@ -236,10 +240,9 @@ fn char[]? encode(Char32 cp, Utf16Endianness endian, char[] p)
 
 <*
  Given a byte offset of a code unit, return the offset where the codepoint
- covering it starts. This is the offset itself, or 2 bytes before it if the
- offset is at the second half of a surrogate pair.
+ covering it starts.
 
- @require offset >= 0 && offset % 2 == 0 && offset + 2 <= p.len
+ @require offset >= 0 && offset & 1 == 0 && offset + 2 <= p.len
  @return? string::INVALID_UTF16 : "If the unit is an unpaired low surrogate"
 *>
 fn sz? find_valid_offset(char[] p, sz offset, Utf16Endianness endian) @nodiscard
@@ -312,18 +315,19 @@ fn void test_next_forward_and_backward() @test
 	Utf16View iter;
 	iter.init(data[..], LE);
 
-	test::eq(iter.next()!!, (Char32)'A');
-	test::eq(iter.current_offset(), (sz)2);
-	test::eq(iter.next()!!, (Char32)0x20AC);
-	test::eq(iter.current_offset(), (sz)4);
-	test::eq(iter.next()!!, (Char32)0x1F600);
-	test::eq(iter.current_offset(), (sz)8);
-	test::@error(iter.next(), NO_MORE_ELEMENT);
+	test::eq(iter.next(FORWARD)!!, (Char32)'A');
+	test::eq(iter.current_offset(), 2);
+	test::eq(iter.next(FORWARD)!!, (Char32)0x20AC);
+	test::eq(iter.current_offset(), 4);
+	test::eq(iter.next(FORWARD)!!, (Char32)0x1F600);
+	test::eq(iter.current_offset(), 8);
+	test::@error(iter.next(FORWARD), NO_MORE_ELEMENT);
 
-	test::eq(iter.next(-1)!!, (Char32)0x1F600);
-	test::eq(iter.current_offset(), (sz)4);
-	test::eq(iter.next(-2)!!, (Char32)'A');
-	test::@error(iter.next(-1), NO_MORE_ELEMENT);
+	test::eq(iter.next(BACKWARD)!!, (Char32)0x1F600);
+	test::eq(iter.current_offset(), 4);
+	test::eq(iter.next(BACKWARD)!!, (Char32)0x20AC);
+	test::eq(iter.next(BACKWARD)!!, (Char32)'A');
+	test::@error(iter.next(BACKWARD), NO_MORE_ELEMENT);
 }
 
 fn void test_big_endian() @test
@@ -332,26 +336,25 @@ fn void test_big_endian() @test
 	Utf16View iter;
 	iter.init(data[..], BE);
 
-	test::eq(iter.next()!!, (Char32)'A');
-	test::eq(iter.next()!!, (Char32)0x20AC);
-	test::eq(iter.next()!!, (Char32)0x1F600);
+	test::eq(iter.next(FORWARD)!!, (Char32)'A');
+	test::eq(iter.next(FORWARD)!!, (Char32)0x20AC);
+	test::eq(iter.next(FORWARD)!!, (Char32)0x1F600);
 }
 
-fn void test_backward_direction() @test
+fn void test_backward_from_end() @test
 {
 	char[*] data = x"4100 4200";
 	Utf16View iter;
 	iter.init(data[..], LE);
-	iter.dir = BACKWARD;
-	iter.offset = data.len;
+	iter.seek(data.len)!!;
 
-	test::eq(iter.next()!!, (Char32)'B');
-	test::eq(iter.next()!!, (Char32)'A');
-	test::@error(iter.next(), NO_MORE_ELEMENT);
+	test::eq(iter.next(BACKWARD)!!, (Char32)'B');
+	test::eq(iter.next(BACKWARD)!!, (Char32)'A');
+	test::@error(iter.next(BACKWARD), NO_MORE_ELEMENT);
 
-	// reset() goes to zero even when reading backward
+	iter.seek(data.len)!!;
 	iter.reset();
-	test::eq(iter.current_offset(), (sz)0);
+	test::eq(iter.current_offset(), 0);
 }
 
 fn void test_peek_and_restore() @test
@@ -359,14 +362,33 @@ fn void test_peek_and_restore() @test
 	char[*] data = x"4100 3DD8 00DE";
 	Utf16View iter;
 	iter.init(data[..], LE);
-	sz off;
+	(void)iter.next(FORWARD)!!;
 
-	test::eq(iter.peek(2, &off)!!, (Char32)0x1F600);
-	test::eq(off, (sz)6);
-	test::eq(iter.current_offset(), (sz)0);
+	test::eq(iter.peek(FORWARD)!!, (Char32)0x1F600);
+	test::eq(iter.peek(BACKWARD)!!, (Char32)'A');
+	test::eq(iter.current_offset(), 2);
 
-	test::@error(iter.next(3), NO_MORE_ELEMENT);
-	test::eq(iter.current_offset(), (sz)0);
+	(void)iter.next(FORWARD)!!;
+	test::@error(iter.peek(FORWARD), NO_MORE_ELEMENT);
+	test::eq(iter.current_offset(), 6);
+}
+
+fn void test_seek() @test
+{
+	char[*] data = x"4100 3DD8 00DE";
+	Utf16View iter;
+	iter.init(data[..], LE);
+
+	iter.seek(2)!!;
+	test::eq(iter.next(FORWARD)!!, (Char32)0x1F600);
+	iter.seek(6)!!;
+	test::eq(iter.next(BACKWARD)!!, (Char32)0x1F600);
+
+	iter.seek(4)!!;
+	test::eq(iter.next(FORWARD)!!, (Char32)0x1F600);
+
+	test::@error(iter.seek(8), NO_MORE_ELEMENT);
+	test::eq(iter.current_offset(), 6);
 }
 
 fn void test_invalid_error_mode() @test
@@ -388,16 +410,16 @@ fn void test_invalid_lossy_mode() @test
 	Utf16View iter;
 	iter.init(data[..], LE, LOSSY);
 
-	test::eq(iter.next()!!, (Char32)'A');
-	test::eq(iter.next()!!, (Char32)0xFFFD);
-	test::eq(iter.next()!!, (Char32)'B');
-	test::eq(iter.next()!!, (Char32)0xFFFD);
-	test::eq(iter.current_offset(), (sz)7);
+	test::eq(iter.next(FORWARD)!!, (Char32)'A');
+	test::eq(iter.next(FORWARD)!!, (Char32)0xFFFD);
+	test::eq(iter.next(FORWARD)!!, (Char32)'B');
+	test::eq(iter.next(FORWARD)!!, (Char32)0xFFFD);
+	test::eq(iter.current_offset(), 7);
 
-	test::eq(iter.next(-1)!!, (Char32)0xFFFD);
-	test::eq(iter.next(-1)!!, (Char32)'B');
-	test::eq(iter.next(-1)!!, (Char32)0xFFFD);
-	test::eq(iter.next(-1)!!, (Char32)'A');
+	test::eq(iter.next(BACKWARD)!!, (Char32)0xFFFD);
+	test::eq(iter.next(BACKWARD)!!, (Char32)'B');
+	test::eq(iter.next(BACKWARD)!!, (Char32)0xFFFD);
+	test::eq(iter.next(BACKWARD)!!, (Char32)'A');
 }
 
 fn void test_encode() @test
@@ -443,9 +465,9 @@ fn void test_surrogate_checks() @test
 fn void test_find_valid_offset() @test
 {
 	char[*] data = x"4100 3DD8 00DE";
-	test::eq(find_valid_offset(data[..], 0, LE)!!, (sz)0);
-	test::eq(find_valid_offset(data[..], 2, LE)!!, (sz)2);
-	test::eq(find_valid_offset(data[..], 4, LE)!!, (sz)2);
+	test::eq(find_valid_offset(data[..], 0, LE)!!, 0);
+	test::eq(find_valid_offset(data[..], 2, LE)!!, 2);
+	test::eq(find_valid_offset(data[..], 4, LE)!!, 2);
 
 	char[*] stray = x"4100 00DC";
 	test::@error(find_valid_offset(stray[..], 2, LE), string::INVALID_UTF16);
@@ -455,7 +477,7 @@ macro bool is_rejected(char[] data) @local
 {
 	Utf16View iter;
 	iter.init(data, LE);
-	Char32? cp = iter.next();
+	Char32? cp = iter.next(FORWARD);
 	if (catch err = cp)
 	{
 		return err == string::INVALID_UTF16 && iter.current_offset() == 0;

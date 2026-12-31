@@ -86,6 +86,10 @@ fn void UnicodeDecomposer.init(
 {
 	self.iter = iter;
 	self.form = form;
+	self.idx = self.ready_len = 0;
+	$if TYPE == STREAM_SAFE:
+		self.non_starters = 0;
+	$endif
 
 	self.buf.init(allocator, initial_capacity: 30);
 }
@@ -99,7 +103,6 @@ fn void UnicodeDecomposer.release(&self)
  Return the next codepoint
 
  @return? UnicodeIterator.process!
- @ensure unicode::codepoint_is_valid(return)
 *>
 fn Char32? UnicodeDecomposer.process(&self) @dynamic @nodiscard
 {
@@ -124,10 +127,19 @@ fn Char32? UnicodeDecomposer.process(&self) @dynamic @nodiscard
 
 <*
  @param [&inout] iter
- @require unicode::codepoint_is_valid(cp)
 *>
 fn void push(UnicodeDecomposer* iter, Char32 cp) @local @inline
 {
+	// Noncharacters and surrogates are starters with no decomposition
+	if (!unicode::codepoint_is_valid(cp))
+	{
+		$if TYPE == STREAM_SAFE:
+			iter.non_starters = 0;
+		$endif
+		append(iter, cp);
+		return;
+	}
+
 	Char32[MAX_DECOMPOSE_LEN] out;
 
 	$if TYPE == STREAM_SAFE:
@@ -169,7 +181,6 @@ fn void push(UnicodeDecomposer* iter, Char32 cp) @local @inline
 
 <*
  @param [&inout] iter
- @require unicode::codepoint_is_valid(cp)
 *>
 fn void append(UnicodeDecomposer* iter, Char32 cp) @local
 {
@@ -488,6 +499,37 @@ fn void test_iterator_ordering() @test
 		NFD,
 		{ 'a', 0x0301, 'b', 0x0323 }
 	);
+}
+
+fn void test_iterator_invalid_codepoints() @test
+{
+	// Passed through unchanged, and marks do not move across them
+	check_iterator(
+		UnicodeDecomposer{EXACT},
+		{ 0x0301, 0xFFFF, 0x0323, 0xD800 },
+		NFD,
+		{ 0x0301, 0xFFFF, 0x0323, 0xD800 }
+	);
+}
+
+fn void test_iterator_reinit() @test
+{
+	UnicodeDecomposer{EXACT} d;
+	UnicodeCodepointView view;
+
+	// Stop part way through the first text
+	Char32[] first = { 0x00C5, 'x' };
+	view.init(first);
+	d.init(mem, &view, NFD);
+	test::eq(d.process()!!, (Char32)'A');
+	d.release();
+
+	Char32[] second = { 'b' };
+	view.init(second);
+	d.init(mem, &view, NFD);
+	defer d.release();
+	test::eq(d.process()!!, (Char32)'b');
+	test::@error(d.process(), NO_MORE_ELEMENT);
 }
 
 fn void test_iterator_stream_safe() @test

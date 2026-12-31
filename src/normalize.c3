@@ -63,6 +63,7 @@ fn void UnicodeNormalizer.init(
 {
 	self.decomp.init(allocator, iter, form);
 	self.form = form;
+	self.normalized_len = 0;
 	if (form_is_compose(form))
 	{
 		self.comp.init(allocator, &self.decomp);
@@ -90,10 +91,10 @@ fn bool? UnicodeNormalizer.init_check(
 	qc = check_form(view, form, &last_starter)!;
 	if (qc == YES) return true;
 
-	self.normalized_len = 0;
-	if (qc == MAYBE) self.normalized_len = last_starter;
-
 	self.init(allocator, view, form);
+
+	// Set after init(), which clears it
+	if (qc == MAYBE) self.normalized_len = last_starter;
 	return false;
 }
 
@@ -107,7 +108,6 @@ fn void UnicodeNormalizer.release(&self)
  Return the next codepoint
 
  @return? UnicodeDecomposer{TYPE}.process!, UnicodeComposer{TYPE}.process!, UnicodeView.next!
- @ensure unicode::codepoint_is_valid(return)
 *>
 fn Char32? UnicodeNormalizer.process(&self) @dynamic
 {
@@ -116,7 +116,7 @@ fn Char32? UnicodeNormalizer.process(&self) @dynamic
 	if (self.normalized_len > 0
 		&& ((UnicodeView)self.decomp.iter).current_offset() < self.normalized_len)
 	{
-		return ((UnicodeView)self.decomp.iter).next()!;
+		return ((UnicodeView)self.decomp.iter).next(FORWARD)!;
 	}
 
 	if (form_is_compose(self.form))
@@ -149,23 +149,20 @@ fn UnicodeNormalizeQC? check_form(
 	sz* last_starter
 )
 {
-	sz last_starter_idx = view.current_offset();
+	sz start = view.current_offset();
+
+	defer view.seek(start)!!;
+
+	sz last_starter_idx = start;
 	UnicodeCCC prev_ccc = compose::CCC_STARTER;
 	bool maybe_seen     = false;
 
-	sz prev_cp_pos = view.current_offset();
-
-	Char32 cp;
-	sz i = 1;
-
 	while (true)
 	{
-		sz cp_pos = prev_cp_pos;
+		sz cp_pos = view.current_offset();
+		Char32 cp;
 
-		if (@try_catch(cp, view.peek(i++, &prev_cp_pos), NO_MORE_ELEMENT)!)
-		{
-			break;
-		}
+		if (@try_catch(cp, view.next(FORWARD), NO_MORE_ELEMENT)!) break;
 
 		UnicodeCCC ccc        = compose::get_ccc(cp);
 		UnicodeNormalizeQC qc = get_qc(cp, form);
@@ -223,20 +220,17 @@ const UnicodeNormalizeQCProperty DEFAULT_QC @local = {
 
 <*
  Get the quick check property for the codepoint.
-
- @require unicode::codepoint_is_valid(codepoint)
 *>
 fn UnicodeNormalizeQCProperty get_qc_prop(Char32 codepoint) @nodiscard
 {
 	// ASCII fast path
 	if (codepoint < 0x80) return DEFAULT_QC;
+	if (!unicode::codepoint_is_valid(codepoint)) return DEFAULT_QC;
 	return data::@get_value("QC_PROPS", codepoint) ?? DEFAULT_QC;
 }
 
 <*
  Return the quick check value of the given normalization form.
-
- @require unicode::codepoint_is_valid(codepoint)
 *>
 fn UnicodeNormalizeQC get_qc(
 	Char32 codepoint,
@@ -371,6 +365,25 @@ fn void test_get_qc() @test
 	test::eq(get_qc(0x00B2, NFKC), UnicodeNormalizeQC.NO);
 }
 
+fn void test_init_clears_prefix() @test => @pool()
+{
+	UnicodeCodepointView view;
+	UnicodeNormalizer{EXACT} norm;
+
+	// MAYBE: the 'x' before the last starter is already normalized
+	Char32[] maybe = { 'x', 'e', 0x0301 };
+	view.init(maybe);
+	test::@check(!norm.init_check(tmem, &view, NFC)!!);
+	test::eq(norm.normalized_len, (sz)1);
+
+	// Reusing the normalizer must not keep the old prefix length
+	Char32[] composed = { 0x00E9 };
+	view.init(composed);
+	norm.init(tmem, &view, NFD);
+	test::eq(norm.process()!!, (Char32)'e');
+	test::eq(norm.process()!!, (Char32)0x0301);
+}
+
 fn void test_check_form() @test
 {
 	UnicodeCodepointView view;
@@ -393,4 +406,8 @@ fn void test_check_form() @test
 	test::eq(check_form(&view, NFC, &last_starter)!!, UnicodeNormalizeQC.MAYBE);
 	test::eq(last_starter, 1);
 	test::eq(view.current_offset(), 0);
+
+	Char32[] noncharacter = { 'a', 0xFFFF };
+	view.init(noncharacter);
+	test::eq(check_form(&view, NFC, &last_starter)!!, UnicodeNormalizeQC.YES);
 }

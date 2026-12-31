@@ -24,46 +24,30 @@ fn void Utf8View.reset(&self)
 }
 
 <*
- If view is of type "LOSSY", then a fault will never be raised.
+ If view is of type "LOSSY", then only NO_MORE_ELEMENT can be raised.
 
- @require n != 0
  @return? conv::utf8_to_char32!, string::INVALID_UTF8, NO_MORE_ELEMENT
 *>
-fn Char32? Utf8View.next(&self, sz n = 1) @dynamic
+fn Char32? Utf8View.next(&self, UnicodeDirection dir) @dynamic
 {
-	sz prev_off = self.offset;
-
-	// Restore the offset, because this method is also called by peek(), which
-	// may be used as a test.
-	defer catch self.offset = prev_off;
-
-	if (n < 0)
-	{
-		while ((n++) < -1) prev(self)!;
-		return prev(self)!;
-	}
-
-	while ((n--) > 1) next(self)!;
-	return next(self)!;
+	return dir == FORWARD ? next(self) : prev(self);
 }
 
 fn Char32? Utf8View.process(&self) @dynamic
 {
-	return self.next();
+	return self.next(FORWARD);
 }
 
 <*
  Same as Utf8View.next(), but does not advance.
 
- @param [inout] off
  @return? Utf8View.next!
 *>
-fn Char32? Utf8View.peek(&self, sz n = 1, sz* off = null) @dynamic
+fn Char32? Utf8View.peek(&self, UnicodeDirection dir) @dynamic
 {
 	sz prev_off = self.offset;
-	Char32 cp   = self.next(n)!;
+	Char32 cp   = self.next(dir)!;
 
-	if (off != null) *off = self.offset;
 	self.offset = prev_off;
 	return cp;
 }
@@ -75,6 +59,28 @@ fn Char32? Utf8View.peek(&self, sz n = 1, sz* off = null) @dynamic
 fn sz Utf8View.current_offset(&self) @dynamic
 {
 	return self.offset;
+}
+
+<*
+ If idx is in the middle of a character, seek to the start of that character.
+
+ @param idx : "Offset in bytes"
+ @require idx >= 0
+ @return? NO_MORE_ELEMENT
+*>
+fn void? Utf8View.seek(&self, sz idx) @dynamic
+{
+	if (idx > self.str.len) return NO_MORE_ELEMENT~;
+
+	if (idx < self.str.len)
+	{
+		sz start = find_valid_offset(self.str, idx) ?? idx;
+		sz adv;
+		(void)decode_lossy(self.str[start..], &adv);
+
+		if (start + adv > idx) idx = start;
+	}
+	self.offset = idx;
 }
 
 <*
@@ -114,8 +120,6 @@ fn Char32? prev(Utf8View* view) @local
 
 	if (view.type == ERROR) if (catch err = fstart) return err~;
 
-	// If type is "LOSSY", a text may begin with stray continuation bytes, take
-	// one.
 	sz start = fstart ?? (view.offset - 1);
 	sz len   = view.offset - start;
 	sz adv   = len;
@@ -124,7 +128,7 @@ fn Char32? prev(Utf8View* view) @local
 	if (view.type == ERROR)
 	{
 		cp = conv::utf8_to_char32(view.str[start:len], &adv)!;
-		// The sequence must end exactly at the current position
+		// The sequence must end at the current position
 		if (adv != len) return string::INVALID_UTF8~;
 	}
 	else
@@ -254,57 +258,80 @@ fn void test_next_forward() @test
 	Utf8View iter;
 	iter.init(SAMPLE);
 
-	test::eq(iter.next()!!, (Char32)'A');
-	test::eq(iter.current_offset(), (sz)1);
-	test::eq(iter.next()!!, (Char32)0x00E9);
-	test::eq(iter.current_offset(), (sz)3);
-	test::eq(iter.next()!!, (Char32)0x20AC);
-	test::eq(iter.current_offset(), (sz)6);
-	test::eq(iter.next()!!, (Char32)0x1F600);
-	test::eq(iter.current_offset(), (sz)10);
-	test::@error(iter.next(), NO_MORE_ELEMENT);
+	test::eq(iter.next(FORWARD)!!, (Char32)'A');
+	test::eq(iter.current_offset(), 1);
+	test::eq(iter.next(FORWARD)!!, (Char32)0x00E9);
+	test::eq(iter.current_offset(), 3);
+	test::eq(iter.next(FORWARD)!!, (Char32)0x20AC);
+	test::eq(iter.current_offset(), 6);
+	test::eq(iter.next(FORWARD)!!, (Char32)0x1F600);
+	test::eq(iter.current_offset(), 10);
+	test::@error(iter.next(FORWARD), NO_MORE_ELEMENT);
 
 	iter.reset();
-	test::eq(iter.current_offset(), (sz)0);
+	test::eq(iter.current_offset(), 0);
 }
 
 fn void test_next_backward() @test
 {
 	Utf8View iter;
 	iter.init(SAMPLE);
-	test::eq(iter.next(4)!!, (Char32)0x1F600);
+	iter.seek(SAMPLE.len)!!;
 
-	test::eq(iter.next(-1)!!, (Char32)0x1F600);
-	test::eq(iter.next(-1)!!, (Char32)0x20AC);
-	test::eq(iter.next(-2)!!, (Char32)'A');
-	test::eq(iter.current_offset(), (sz)0);
-	test::@error(iter.next(-1), NO_MORE_ELEMENT);
+	test::eq(iter.next(BACKWARD)!!, (Char32)0x1F600);
+	test::eq(iter.next(BACKWARD)!!, (Char32)0x20AC);
+	test::eq(iter.next(BACKWARD)!!, (Char32)0x00E9);
+	test::eq(iter.next(BACKWARD)!!, (Char32)'A');
+	test::eq(iter.current_offset(), 0);
+	test::@error(iter.next(BACKWARD), NO_MORE_ELEMENT);
 }
 
-fn void test_failed_next_restores_offset() @test
+fn void test_failed_next_keeps_offset() @test
 {
 	Utf8View iter;
 	iter.init("ab");
-	(void)iter.next()!!;
 
-	// One step succeeds, the next runs out, so nothing should move
-	test::@error(iter.next(5), NO_MORE_ELEMENT);
-	test::eq(iter.current_offset(), (sz)1);
-	test::@error(iter.next(-5), NO_MORE_ELEMENT);
-	test::eq(iter.current_offset(), (sz)1);
+	test::@error(iter.next(BACKWARD), NO_MORE_ELEMENT);
+	test::eq(iter.current_offset(), 0);
+
+	iter.seek(2)!!;
+	test::@error(iter.next(FORWARD), NO_MORE_ELEMENT);
+	test::eq(iter.current_offset(), 2);
 }
 
 fn void test_peek() @test
 {
 	Utf8View iter;
 	iter.init(SAMPLE);
-	sz off;
 
-	test::eq(iter.peek(2, &off)!!, (Char32)0x00E9);
-	test::eq(off, (sz)3);
-	test::eq(iter.current_offset(), (sz)0);
-	test::@error(iter.peek(5, null), NO_MORE_ELEMENT);
-	test::eq(iter.current_offset(), (sz)0);
+	test::eq(iter.peek(FORWARD)!!, (Char32)'A');
+	test::eq(iter.current_offset(), 0);
+
+	(void)iter.next(FORWARD)!!;
+	test::eq(iter.peek(FORWARD)!!, (Char32)0x00E9);
+	test::eq(iter.peek(BACKWARD)!!, (Char32)'A');
+	test::eq(iter.current_offset(), 1);
+
+	iter.seek(SAMPLE.len)!!;
+	test::@error(iter.peek(FORWARD), NO_MORE_ELEMENT);
+	test::eq(iter.current_offset(), SAMPLE.len);
+}
+
+fn void test_seek() @test
+{
+	Utf8View iter;
+	iter.init(SAMPLE);
+
+	iter.seek(3)!!;
+	test::eq(iter.next(FORWARD)!!, (Char32)0x20AC);
+	iter.seek(3)!!;
+	test::eq(iter.next(BACKWARD)!!, (Char32)0x00E9);
+
+	iter.seek(2)!!;
+	test::eq(iter.next(FORWARD)!!, (Char32)0x00E9);
+
+	test::@error(iter.seek(SAMPLE.len + 1), NO_MORE_ELEMENT);
+	test::eq(iter.current_offset(), 3);
 }
 
 fn void test_invalid_error_mode() @test
@@ -312,15 +339,15 @@ fn void test_invalid_error_mode() @test
 	// Lone continuation byte
 	Utf8View iter;
 	iter.init("A\x80");
-	(void)iter.next()!!;
-	test::@error(iter.next(), string::INVALID_UTF8);
-	test::eq(iter.current_offset(), (sz)1);
+	(void)iter.next(FORWARD)!!;
+	test::@error(iter.next(FORWARD), string::INVALID_UTF8);
+	test::eq(iter.current_offset(), 1);
 
 	// Truncated 3 byte sequence
 	Utf8View iter_short;
 	iter_short.init("\xE2\x82");
-	test::@error(iter_short.next(), string::INVALID_UTF8);
-	test::eq(iter_short.current_offset(), (sz)0);
+	test::@error(iter_short.next(FORWARD), string::INVALID_UTF8);
+	test::eq(iter_short.current_offset(), 0);
 }
 
 fn void test_invalid_lossy_mode() @test
@@ -328,13 +355,13 @@ fn void test_invalid_lossy_mode() @test
 	Utf8View iter;
 	iter.init("A\x80B", LOSSY);
 
-	test::eq(iter.next()!!, (Char32)'A');
-	test::eq(iter.next()!!, (Char32)0xFFFD);
-	test::eq(iter.next()!!, (Char32)'B');
+	test::eq(iter.next(FORWARD)!!, (Char32)'A');
+	test::eq(iter.next(FORWARD)!!, (Char32)0xFFFD);
+	test::eq(iter.next(FORWARD)!!, (Char32)'B');
 
-	test::eq(iter.next(-1)!!, (Char32)'B');
-	test::eq(iter.next(-1)!!, (Char32)0xFFFD);
-	test::eq(iter.next(-1)!!, (Char32)'A');
+	test::eq(iter.next(BACKWARD)!!, (Char32)'B');
+	test::eq(iter.next(BACKWARD)!!, (Char32)0xFFFD);
+	test::eq(iter.next(BACKWARD)!!, (Char32)'A');
 }
 
 fn void test_decode_lossy() @test
@@ -358,9 +385,9 @@ fn void test_decode_lossy() @test
 fn void test_find_valid_offset() @test
 {
 	char[] p = (char[])"A\u20AC";
-	test::eq(find_valid_offset(p, 0)!!, (sz)0);
-	test::eq(find_valid_offset(p, 1)!!, (sz)1);
-	test::eq(find_valid_offset(p, 3)!!, (sz)1);
+	test::eq(find_valid_offset(p, 0)!!, 0);
+	test::eq(find_valid_offset(p, 1)!!, 1);
+	test::eq(find_valid_offset(p, 3)!!, 1);
 
 	char[] stray = (char[])"\x80\x80";
 	test::@error(find_valid_offset(stray, 1), string::INVALID_UTF8);

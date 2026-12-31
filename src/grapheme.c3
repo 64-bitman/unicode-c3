@@ -15,15 +15,16 @@ struct UnicodeGraphemeIterator
 }
 
 <*
- Advance to the nth grapheme cluster from the current position
+ Return the next grapheme cluster in the given direction
 
- @require n != 0
- @param n : "May be negative to go backwards"
  @return? UnicodeView.peek!
 *>
-fn UnicodeTextSegment? UnicodeGraphemeIterator.next(&self, sz n = 1) @nodiscard
+fn UnicodeTextSegment? UnicodeGraphemeIterator.next(
+	&self,
+	UnicodeDirection dir
+) @nodiscard
 {
-	return self.cursor.next_segment(n);
+	return self.cursor.next_segment(dir);
 }
 
 struct CodepointClass @local
@@ -185,11 +186,14 @@ fn bool? BreakState.joined(
 *>
 fn bool? UnicodeGraphemeCursor.has_linker_before(&self)
 {
-	for (sz i = -1;; i--)
+	sz pos = self.view.current_offset();
+	defer self.view.seek(pos)!!;
+
+	while (true)
 	{
 		Char32 cp;
 
-		if (@try_catch(cp, self.view.peek(i), NO_MORE_ELEMENT)!) break;
+		if (@try_catch(cp, self.view.next(BACKWARD), NO_MORE_ELEMENT)!) break;
 
 		UnicodeIndicConjunctBreak iconj = classify(cp).iconj;
 
@@ -204,12 +208,17 @@ fn bool? UnicodeGraphemeCursor.has_linker_before(&self)
 *>
 fn bool? UnicodeGraphemeCursor.has_pictograph_before_zwj(&self)
 {
-	// -1 is the ZWJ itself
-	for (sz i = -2;; i--)
+	sz pos = self.view.current_offset();
+	defer self.view.seek(pos)!!;
+
+	// Skip the ZWJ itself
+	self.view.next(BACKWARD)!;
+
+	while (true)
 	{
 		Char32 cp;
 
-		if (@try_catch(cp, self.view.peek(i), NO_MORE_ELEMENT)!) break;
+		if (@try_catch(cp, self.view.next(BACKWARD), NO_MORE_ELEMENT)!) break;
 
 		CodepointClass c = classify(cp);
 
@@ -283,29 +292,29 @@ fn void test_iterator() @test => @pool()
 
 		foreach (gr : grs)
 		{
-			test::eq(iter.next()!!, gr);
+			test::eq(iter.next(FORWARD)!!, gr);
 		}
 
-		test::@error(iter.next(), NO_MORE_ELEMENT);
+		test::@error(iter.next(FORWARD), NO_MORE_ELEMENT);
 
 		foreach_r (gr : grs)
 		{
-			test::eq(iter.next(-1)!!, gr);
+			test::eq(iter.next(BACKWARD)!!, gr);
 		}
 
-		test::@error(iter.next(-1), NO_MORE_ELEMENT);
+		test::@error(iter.next(BACKWARD), NO_MORE_ELEMENT);
 
 		// Seeking anywhere, including inside a cluster, gives the whole cluster
 		foreach (gr : grs)
 		{
 			for (sz pos = gr.offset; pos < gr.offset + gr.length; pos++)
 			{
-				iter.iter.offset = pos;
-				test::eq(iter.next()!!, gr);
+				iter.iter.seek(pos)!!;
+				test::eq(iter.next(FORWARD)!!, gr);
 				test::eq(iter.iter.current_offset(), gr.offset + gr.length);
 
-				iter.iter.offset = pos + 1;
-				test::eq(iter.next(-1)!!, gr);
+				iter.iter.seek(pos + 1)!!;
+				test::eq(iter.next(BACKWARD)!!, gr);
 				test::eq(iter.iter.current_offset(), gr.offset);
 			}
 		}

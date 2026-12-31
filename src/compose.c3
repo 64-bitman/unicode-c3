@@ -60,7 +60,6 @@ fn void UnicodeComposer.release(&self)
  Return the next codepoint
 
  @return? UnicodeDecomposer{TYPE}.process!
- @ensure unicode::codepoint_is_valid(return)
 *>
 fn Char32? UnicodeComposer.process(&self) @dynamic @nodiscard
 {
@@ -166,14 +165,13 @@ import unicode::data @public;
 
 <*
  Get canonical combining class for a codepoint. Zero is returned by default
- (starter).
-
- @require unicode::codepoint_is_valid(codepoint)
+ (starter), including for noncharacters and surrogates.
 *>
 fn UnicodeCCC get_ccc(Char32 codepoint) @nodiscard
 {
 	// ASCII fast path
 	if (codepoint < 0x80) return CCC_STARTER;
+	if (!unicode::codepoint_is_valid(codepoint)) return CCC_STARTER;
 	return get_compose_property(codepoint).ccc;
 }
 
@@ -181,12 +179,14 @@ fn UnicodeCCC get_ccc(Char32 codepoint) @nodiscard
  The primary combined codepoint of two codepoints. Note that Composition
  Exclusions codepoints are handled (their decomposed form does not combine).
 
- @require unicode::codepoint_is_valid(first)
- @require unicode::codepoint_is_valid(second)
  @return? DOES_NOT_COMPOSE
 *>
 fn Char32? get_combined(Char32 first, Char32 second) @private
 {
+	// Noncharacters and surrogates never compose
+	if (!unicode::codepoint_is_valid(first)) return DOES_NOT_COMPOSE~;
+	if (!unicode::codepoint_is_valid(second)) return DOES_NOT_COMPOSE~;
+
 	// Handle hangul codepoints (they are done arithmetically). Uses unsigned
 	// integer overflow wrapping
 	uint l = (uint)first - decompose::L_BASE;
@@ -377,6 +377,16 @@ fn void test_iterator_blocking_and_reordering() @test
 		{ 0x0301, 0x0323, 'a' },
 		NFC,
 		{ 0x0323, 0x0301, 'a' }
+	);
+}
+
+fn void test_iterator_invalid_codepoints() @test
+{
+	check_composer(
+		UnicodeComposer{EXACT},
+		{ 'e', 0xFFFF, 0x0301 },
+		NFC,
+		{ 'e', 0xFFFF, 0x0301 }
 	);
 }
 

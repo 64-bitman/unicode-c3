@@ -136,7 +136,6 @@ fn void UnicodeCodepointSegmentIterator.init(&self, Char32[] codepoints)
 module unicode::segment <State> @private @feat(UNICODE_TEXT_SEGMENTATION);
 
 import unicode::encoding;
-import std::math;
 
 enum RiType : char
 {
@@ -174,64 +173,57 @@ fn void UnicodeSegmentCursor.reset(&self)
 }
 
 <*
- Return the nth segment relative to the current position. A negative "n" goes
- backwards.
+ Return the next segment in the given direction, relative to the current
+ position.
 
- @require n != 0
  @return? UnicodeView.peek!
 *>
-fn UnicodeTextSegment? UnicodeSegmentCursor.next_segment(&self, sz n) @nodiscard
+fn UnicodeTextSegment? UnicodeSegmentCursor.next_segment(
+	&self,
+	UnicodeDirection dir
+) @nodiscard
 {
 	UnicodeView view = self.view;
 	UnicodeTextSegment seg;
 
-	for (sz i = 0; i < math::abs(n); i++)
+	if (dir == FORWARD && view.current_offset() == self.boundary)
 	{
-		if (n > 0 && view.current_offset() == self.boundary)
-		{
-			// Going forwards from a known boundary
-			seg = read_segment(self)!;
-			self.boundary = view.current_offset();
-			continue;
-		}
-
-		// Fail if there is nothing left in this direction
-		view.peek(encoding::get_dir(n))!;
-
-		if (n < 0) step_back(self)!;
-
-		Char32 right = view.peek()!;
-		State rules;
-
-		while (true)
-		{
-			Char32 left;
-
-			if (@try_catch(left, view.peek(-1), NO_MORE_ELEMENT)!)
-			{
-				// Hit start of text
-				break;
-			}
-			if (!rules.joined(self, left, right)!)
-			{
-				break;
-			}
-
-			step_back(self)!;
-			right = left;
-		}
-
 		seg = read_segment(self)!;
-
-		if (n < 0)
-		{
-			// Offsets are not always counted in codepoints.
-			while (view.current_offset() > seg.offset) view.next(-1)!;
-		}
-
 		self.boundary = view.current_offset();
+		return seg;
 	}
 
+	view.peek(dir)!;
+
+	if (dir == BACKWARD) step_back(self)!;
+
+	Char32 right = view.peek(FORWARD)!;
+	State rules;
+
+	while (true)
+	{
+		Char32 left;
+
+		if (@try_catch(left, view.peek(BACKWARD), NO_MORE_ELEMENT)!)
+		{
+			// Hit start of text
+			break;
+		}
+		if (!rules.joined(self, left, right)!)
+		{
+			break;
+		}
+
+		step_back(self)!;
+		right = left;
+	}
+
+	seg = read_segment(self)!;
+
+	// Going backwards ends at the start of the segment
+	if (dir == BACKWARD) view.seek(seg.offset)!;
+
+	self.boundary = view.current_offset();
 	return seg;
 }
 
@@ -249,7 +241,7 @@ fn UnicodeTextSegment? read_segment(UnicodeSegmentCursor* cursor) @local
 	{
 		Char32 cp;
 
-		if (@try_catch(cp, cursor.view.peek(), NO_MORE_ELEMENT)!)
+		if (@try_catch(cp, cursor.view.peek(FORWARD), NO_MORE_ELEMENT)!)
 		{
 			if (seg.length == 0) return NO_MORE_ELEMENT~;
 
@@ -259,7 +251,7 @@ fn UnicodeTextSegment? read_segment(UnicodeSegmentCursor* cursor) @local
 
 		if (!state.accept(cursor, cp, seg.length == 0)!) break;
 
-		cursor.view.next()!;
+		cursor.view.next(FORWARD)!;
 		seg.length = cursor.view.current_offset() - seg.offset;
 	}
 
@@ -279,15 +271,15 @@ fn sz? UnicodeSegmentCursor.count_ri_before(&self)
 
 	State rules;
 	sz count = 0;
-	sz steps = 0;
+
+	defer self.view.seek(pos)!!;
 
 	while (true)
 	{
 		Char32 cp;
 
-		if (@try_catch(cp, self.view.next(-1), NO_MORE_ELEMENT)!) break;
+		if (@try_catch(cp, self.view.next(BACKWARD), NO_MORE_ELEMENT)!) break;
 
-		steps++;
 		RiType class = rules.ri_class(cp);
 
 		if (class == OTHER) break;
@@ -300,8 +292,6 @@ fn sz? UnicodeSegmentCursor.count_ri_before(&self)
 			break;
 		}
 	}
-
-	if (steps > 0) self.view.next(steps)!;
 
 	self.ri_offset = pos;
 	self.ri_count = count;
@@ -316,7 +306,7 @@ fn sz? UnicodeSegmentCursor.count_ri_before(&self)
 fn void? step_back(UnicodeSegmentCursor* cursor) @local
 {
 	sz old    = cursor.view.current_offset();
-	Char32 cp = cursor.view.next(-1)!;
+	Char32 cp = cursor.view.next(BACKWARD)!;
 
 	if (old != cursor.ri_offset) return;
 

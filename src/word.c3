@@ -15,15 +15,16 @@ struct UnicodeWordIterator
 }
 
 <*
- Advance to the nth word from the current position.
+ Return the next word in the given direction
 
- @require n != 0
- @param n : "May be negative to go backwards"
  @return? UnicodeView.peek!
 *>
-fn UnicodeTextSegment? UnicodeWordIterator.next(&self, sz n = 1) @nodiscard
+fn UnicodeTextSegment? UnicodeWordIterator.next(
+	&self,
+	UnicodeDirection dir
+) @nodiscard
 {
-	return self.cursor.next_segment(n);
+	return self.cursor.next_segment(dir);
 }
 
 struct CodepointClass @local
@@ -197,10 +198,15 @@ fn bool? BreakState.joined(
 		return self.joins(right, OTHER);
 	}
 
-	sz i = 0;
-	self.last = cursor.significant_before(&i)!;
+	// Look behind, then return to this position at the end of the block
+	{
+		sz pos = cursor.view.current_offset();
+		defer cursor.view.seek(pos)!!;
 
-	if (is_mid(self.last)) self.before_last = cursor.significant_before(&i)!;
+		self.last = cursor.significant_before()!;
+
+		if (is_mid(self.last)) self.before_last = cursor.significant_before()!;
+	}
 
 	if (self.last == REGIONAL_INDICATOR && right.wbreak == REGIONAL_INDICATOR)
 	{
@@ -216,18 +222,16 @@ fn bool? BreakState.joined(
 }
 
 <*
- The class of the previous codepoint that WB4 does not skip. Does not move.
-
- @param [&inout] i : "How far back we have looked: 0, then -1, -2, ..."
+ The class of the previous codepoint that WB4 does not skip. Leaves the view
+ before that codepoint, so calling again continues further back.
 *>
-fn UnicodeWordBreak? UnicodeWordCursor.significant_before(&self, sz* i)
+fn UnicodeWordBreak? UnicodeWordCursor.significant_before(&self)
 {
 	while (true)
 	{
 		Char32 cp;
-		(*i)--;
 
-		if (@try_catch(cp, self.view.peek(*i), NO_MORE_ELEMENT)!) break;
+		if (@try_catch(cp, self.view.next(BACKWARD), NO_MORE_ELEMENT)!) break;
 
 		UnicodeWordBreak wbreak = classify(cp).wbreak;
 
@@ -242,12 +246,17 @@ fn UnicodeWordBreak? UnicodeWordCursor.significant_before(&self, sz* i)
 *>
 fn UnicodeWordBreak? UnicodeWordCursor.significant_after(&self)
 {
-	// 1 is the codepoint being looked at
-	for (sz i = 2;; i++)
+	sz pos = self.view.current_offset();
+	defer self.view.seek(pos)!!;
+
+	// Skip the codepoint being looked at
+	self.view.next(FORWARD)!;
+
+	while (true)
 	{
 		Char32 cp;
 
-		if (@try_catch(cp, self.view.peek(i), NO_MORE_ELEMENT)!) break;
+		if (@try_catch(cp, self.view.next(FORWARD), NO_MORE_ELEMENT)!) break;
 
 		UnicodeWordBreak wbreak = classify(cp).wbreak;
 
@@ -348,17 +357,17 @@ fn void test_iterator() @test => @pool()
 
 		foreach (word : words)
 		{
-			test::eq(iter.next()!!, word);
+			test::eq(iter.next(FORWARD)!!, word);
 		}
 
-		test::@error(iter.next(), NO_MORE_ELEMENT);
+		test::@error(iter.next(FORWARD), NO_MORE_ELEMENT);
 
 		foreach_r (word : words)
 		{
-			test::eq(iter.next(-1)!!, word);
+			test::eq(iter.next(BACKWARD)!!, word);
 		}
 
-		test::@error(iter.next(-1), NO_MORE_ELEMENT);
+		test::@error(iter.next(BACKWARD), NO_MORE_ELEMENT);
 
 		// Seeking anywhere, including inside a segment, gives the whole segment.
 		foreach (word : words)
@@ -366,12 +375,12 @@ fn void test_iterator() @test => @pool()
 			for (sz pos = word.offset; pos < word.offset + word.length; pos++)
 			{
 				iter.init(cps.array_view());
-				iter.iter.offset = pos;
-				test::eq(iter.next()!!, word);
+				iter.iter.seek(pos)!!;
+				test::eq(iter.next(FORWARD)!!, word);
 				test::eq(iter.iter.current_offset(), word.offset + word.length);
 
-				iter.iter.offset = pos + 1;
-				test::eq(iter.next(-1)!!, word);
+				iter.iter.seek(pos + 1)!!;
+				test::eq(iter.next(BACKWARD)!!, word);
 				test::eq(iter.iter.current_offset(), word.offset);
 			}
 		}
