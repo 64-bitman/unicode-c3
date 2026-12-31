@@ -77,7 +77,7 @@ fn bool? BreakState.accept(
 		// Only WB6, WB7b and WB12 look past the current codepoint
 		UnicodeWordBreak after = OTHER;
 
-		if (is_mid(cur.wbreak)) after = cursor.significant_after()!;
+		if (is_mid(cur.wbreak)) after = significant_after(cursor)!;
 
 		if (!self.joins(cur, after)) return false;
 	}
@@ -203,9 +203,9 @@ fn bool? BreakState.joined(
 		sz pos = cursor.view.current_offset();
 		defer cursor.view.seek(pos)!!;
 
-		self.last = cursor.significant_before()!;
+		self.last = significant_before(cursor)!;
 
-		if (is_mid(self.last)) self.before_last = cursor.significant_before()!;
+		if (is_mid(self.last)) self.before_last = significant_before(cursor)!;
 	}
 
 	if (self.last == REGIONAL_INDICATOR && right.wbreak == REGIONAL_INDICATOR)
@@ -216,7 +216,7 @@ fn bool? BreakState.joined(
 	}
 
 	UnicodeWordBreak after = OTHER;
-	if (is_mid(right.wbreak)) after = cursor.significant_after()!;
+	if (is_mid(right.wbreak)) after = significant_after(cursor)!;
 
 	return self.joins(right, after);
 }
@@ -224,14 +224,16 @@ fn bool? BreakState.joined(
 <*
  The class of the previous codepoint that WB4 does not skip. Leaves the view
  before that codepoint, so calling again continues further back.
+
+ @param [&inout] cursor
 *>
-fn UnicodeWordBreak? UnicodeWordCursor.significant_before(&self)
+fn UnicodeWordBreak? significant_before(UnicodeWordCursor* cursor) @local
 {
 	while (true)
 	{
 		Char32 cp;
 
-		if (@try_catch(cp, self.view.next(BACKWARD), NO_MORE_ELEMENT)!) break;
+		if (@try_catch(cp, cursor.view.next(BACKWARD), NO_MORE_ELEMENT)!) break;
 
 		UnicodeWordBreak wbreak = classify(cp).wbreak;
 
@@ -243,20 +245,22 @@ fn UnicodeWordBreak? UnicodeWordCursor.significant_before(&self)
 <*
  The class of the first codepoint after the next one that WB4 does not skip.
  Does not move.
+
+ @param [&inout] cursor
 *>
-fn UnicodeWordBreak? UnicodeWordCursor.significant_after(&self)
+fn UnicodeWordBreak? significant_after(UnicodeWordCursor* cursor) @local
 {
-	sz pos = self.view.current_offset();
-	defer self.view.seek(pos)!!;
+	sz pos = cursor.view.current_offset();
+	defer cursor.view.seek(pos)!!;
 
 	// Skip the codepoint being looked at
-	self.view.next(FORWARD)!;
+	cursor.view.next(FORWARD)!;
 
 	while (true)
 	{
 		Char32 cp;
 
-		if (@try_catch(cp, self.view.next(FORWARD), NO_MORE_ELEMENT)!) break;
+		if (@try_catch(cp, cursor.view.next(FORWARD), NO_MORE_ELEMENT)!) break;
 
 		UnicodeWordBreak wbreak = classify(cp).wbreak;
 

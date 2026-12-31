@@ -164,11 +164,11 @@ fn bool? BreakState.joined(
 	CodepointClass r = classify(right);
 	*self = { .prev = l.gbreak };
 
-	if (r.iconj == CONSONANT) self.linked = cursor.has_linker_before()!;
+	if (r.iconj == CONSONANT) self.linked = has_linker_before(cursor)!;
 
 	if (l.gbreak == ZWJ && r.ext_pict)
 	{
-		self.emoji_zwj = cursor.has_pictograph_before_zwj()!;
+		self.emoji_zwj = has_pictograph_before_zwj(cursor)!;
 	}
 
 	if (l.gbreak == REGIONAL_INDICATOR && r.gbreak == REGIONAL_INDICATOR)
@@ -183,17 +183,19 @@ fn bool? BreakState.joined(
 
 <*
  GB9c: a linker, possibly followed by extending characters, before the position
+
+ @param [&inout] cursor
 *>
-fn bool? UnicodeGraphemeCursor.has_linker_before(&self)
+fn bool? has_linker_before(UnicodeGraphemeCursor* cursor) @local
 {
-	sz pos = self.view.current_offset();
-	defer self.view.seek(pos)!!;
+	sz pos = cursor.view.current_offset();
+	defer cursor.view.seek(pos)!!;
 
 	while (true)
 	{
 		Char32 cp;
 
-		if (@try_catch(cp, self.view.next(BACKWARD), NO_MORE_ELEMENT)!) break;
+		if (@try_catch(cp, cursor.view.next(BACKWARD), NO_MORE_ELEMENT)!) break;
 
 		UnicodeIndicConjunctBreak iconj = classify(cp).iconj;
 
@@ -205,20 +207,22 @@ fn bool? UnicodeGraphemeCursor.has_linker_before(&self)
 
 <*
  GB11: a pictograph, then extending characters, then the ZWJ before us
+
+ @param [&inout] cursor
 *>
-fn bool? UnicodeGraphemeCursor.has_pictograph_before_zwj(&self)
+fn bool? has_pictograph_before_zwj(UnicodeGraphemeCursor* cursor) @local
 {
-	sz pos = self.view.current_offset();
-	defer self.view.seek(pos)!!;
+	sz pos = cursor.view.current_offset();
+	defer cursor.view.seek(pos)!!;
 
 	// Skip the ZWJ itself
-	self.view.next(BACKWARD)!;
+	cursor.view.next(BACKWARD)!;
 
 	while (true)
 	{
 		Char32 cp;
 
-		if (@try_catch(cp, self.view.next(BACKWARD), NO_MORE_ELEMENT)!) break;
+		if (@try_catch(cp, cursor.view.next(BACKWARD), NO_MORE_ELEMENT)!) break;
 
 		CodepointClass c = classify(cp);
 
