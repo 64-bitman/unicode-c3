@@ -19,7 +19,7 @@ repos:
       name: Format C3 code
       language: system
       pass_filenames: false
-      entry: c3ls -i --format src
+      entry: c3ls -i --format src examples
 - repo: local
   hooks:
     - id: black

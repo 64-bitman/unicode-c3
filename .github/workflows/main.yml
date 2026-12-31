@@ -48,7 +48,7 @@ jobs:
           echo "/opt/c3ls" >> "$GITHUB_PATH"
 
       - name: Format code
-        run: c3ls -i --format src
+        run: c3ls -i --format src examples
 
       - name: Run generator
         run: python3 data/generator.py > src/unicode_data.c3
