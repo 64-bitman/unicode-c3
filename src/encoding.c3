@@ -20,6 +20,12 @@ interface UnicodeView : UnicodeIterator
 	 @param idx : "Position to seek to, in iterator defined units"
 	*>
 	fn void? seek(sz idx);
+
+	<*
+	 Return true if the entire view is ASCII. This is calculated once then
+	 reused.
+	*>
+	fn bool is_ascii();
 }
 
 <* Represents an iterator that processes a view *>
@@ -45,6 +51,11 @@ struct UnicodeCodepointView (UnicodeView)
 {
 	Char32[] arr;
 	sz offset;
+	bitstruct ascii : char
+	{
+		bool calculated : 0;
+		bool yes : 1;
+	}
 }
 
 fn void UnicodeCodepointView.init(&self, Char32[] codepoints)
@@ -105,4 +116,21 @@ fn void? UnicodeCodepointView.seek(&self, sz idx) @dynamic
 {
 	if (idx < 0 || idx > self.arr.len) return NO_MORE_ELEMENT~;
 	self.offset = idx;
+}
+
+fn bool UnicodeCodepointView.is_ascii(&self) @dynamic
+{
+	if (self.ascii.calculated) return self.ascii.yes;
+
+	self.ascii.yes = true;
+	foreach (cp : self.arr)
+	{
+		if (cp >= 0x80)
+		{
+			self.ascii.yes = false;
+			break;
+		}
+	}
+	self.ascii.calculated = true;
+	return self.ascii.yes;
 }

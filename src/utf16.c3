@@ -17,6 +17,11 @@ struct Utf16View (UnicodeView)
 	UnicodeInvalidStrategy type;
 	char[] str;
 	sz offset;
+	bitstruct ascii : char
+	{
+		bool calculated : 0;
+		bool yes : 1;
+	}
 }
 
 fn void Utf16View.init(
@@ -97,6 +102,25 @@ fn void? Utf16View.seek(&self, sz idx) @dynamic
 		}
 	}
 	self.offset = idx;
+}
+
+fn bool Utf16View.is_ascii(&self) @dynamic
+{
+	if (self.ascii.calculated) return self.ascii.yes;
+
+	char[] s = self.str;
+
+	bool yes = (s.len & 1) == 0; // Check for invalid UTF-16
+
+	for (usz i = 0; yes && i < s.len; i += 2)
+	{
+		Char16 u = read_unit(s[i..], self.endian);
+		if ((u & 0xFF80) != 0) yes = false;
+	}
+
+	self.ascii.yes = yes;
+	self.ascii.calculated = true;
+	return yes;
 }
 
 <*
@@ -258,7 +282,7 @@ fn sz? find_valid_offset(char[] p, sz offset, Utf16Endianness endian) @nodiscard
 	return string::INVALID_UTF16~;
 }
 
-macro bool is_big_endian(Utf16Endianness endian) @nodiscard
+macro bool is_big_endian(Utf16Endianness endian) @local @nodiscard
 {
 	return endian == BE || (endian == NATIVE && env::BIG_ENDIAN);
 }
@@ -288,18 +312,18 @@ macro void write_unit(char[] p, Char16 unit, Utf16Endianness endian)
 	p[big ? 1 : 0] = (char)(unit & 0xFF);
 }
 
-macro bool is_surrogate(Char16 c) @nodiscard
+macro bool is_surrogate(Char16 c) @local @nodiscard
 {
 	return c & conv::UTF16_SURROGATE_GENERIC_MASK
 		== conv::UTF16_SURROGATE_GENERIC_VALUE;
 }
 
-macro bool is_high_surrogate(Char16 c) @nodiscard
+macro bool is_high_surrogate(Char16 c) @local @nodiscard
 {
 	return c & conv::UTF16_SURROGATE_MASK == conv::UTF16_SURROGATE_HIGH_VALUE;
 }
 
-macro bool is_low_surrogate(Char16 c) @nodiscard
+macro bool is_low_surrogate(Char16 c) @local @nodiscard
 {
 	return c & conv::UTF16_SURROGATE_MASK == conv::UTF16_SURROGATE_LOW_VALUE;
 }
@@ -447,19 +471,6 @@ fn void test_round_trip() @test
 	test::@check(round_trips(0xFFFF, BE));
 	test::@check(round_trips(0x10000, LE));
 	test::@check(round_trips(0x10FFFF, BE));
-}
-
-fn void test_surrogate_checks() @test
-{
-	test::@check(!is_surrogate(0xD7FF));
-	test::@check(is_surrogate(0xD800));
-	test::@check(is_surrogate(0xDFFF));
-	test::@check(!is_surrogate(0xE000));
-
-	test::@check(is_high_surrogate(0xDBFF));
-	test::@check(!is_high_surrogate(0xDC00));
-	test::@check(is_low_surrogate(0xDC00));
-	test::@check(!is_low_surrogate(0xDBFF));
 }
 
 fn void test_find_valid_offset() @test

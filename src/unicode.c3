@@ -14,7 +14,9 @@ constset UnicodeCodepoint : inline Char32
 	ZWJ              = 0x200D, // Zero width joiner
 	ZWNJ             = 0x200C, // Zero width non joiner
 	CGJ              = 0x34F,  // Combining grapheme joiner
-	REPLACEMENT_CHAR = 0xFFFD  // Replacement character
+	REPLACEMENT_CHAR = 0xFFFD, // Replacement character
+	VS15             = 0xFE0E, // Variation selector 15
+	VS16             = 0xFE0F  // Variation selector 16
 }
 
 <*

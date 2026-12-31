@@ -9,6 +9,11 @@ struct Utf8View (UnicodeView)
 	UnicodeInvalidStrategy type;
 	String str;
 	sz offset;
+	bitstruct ascii : char
+	{
+		bool calculated : 0;
+		bool yes : 1;
+	}
 }
 
 fn void Utf8View.init(&self, String str, UnicodeInvalidStrategy type = ERROR)
@@ -81,6 +86,23 @@ fn void? Utf8View.seek(&self, sz idx) @dynamic
 		if (start + adv > idx) idx = start;
 	}
 	self.offset = idx;
+}
+
+fn bool Utf8View.is_ascii(&self) @dynamic
+{
+	if (self.ascii.calculated) return self.ascii.yes;
+
+	char acc = 0;
+
+	foreach (c : self.str)
+	{
+		acc |= c;
+	}
+
+	self.ascii.calculated = true;
+	self.ascii.yes = (acc & 0x80) == 0;
+
+	return self.ascii.yes;
 }
 
 <*
@@ -159,7 +181,7 @@ fn Char32 decode_lossy(char[] p, sz* adv) @nodiscard
 {
 	char lead = p[0];
 
-	if (is_ascii(lead))
+	if ((lead & 0x80) == 0)
 	{
 		// ASCII fast path
 		*adv = 1;
@@ -230,7 +252,7 @@ fn sz? find_valid_offset(char[] p, sz offset) @nodiscard
 macro bool is_lead(char c) @nodiscard
 {
 	// ASCII, or the first byte of a 2 to 4 byte sequence
-	return is_ascii(c) || (c >= 0xC2 && c <= 0xF4);
+	return (c & 0x80) == 0 || (c >= 0xC2 && c <= 0xF4);
 }
 
 <*
@@ -239,11 +261,6 @@ macro bool is_lead(char c) @nodiscard
 macro char read_continuation_byte(char c) @nodiscard
 {
 	return c & 0b0011_1111;
-}
-
-macro bool is_ascii(char c) @nodiscard
-{
-	return c < 0x80;
 }
 
 module unicode::utf8 @feat(TESTING);
