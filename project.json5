@@ -35,6 +35,10 @@
       // Additional libraries, sources
       // and overrides of global settings here.
       "sources": ["src/**"]
+    },
+    "examples": {
+        "type": "executable",
+        "sources": ["src/**", "examples/**"]
     }
   },
   // Global settings.

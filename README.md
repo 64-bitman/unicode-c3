@@ -1,6 +1,6 @@
 # Unicode text processing library for C3
 
-This library provides Unicode text processing, currently it supports:
+This library provides Unicode 18.0 text processing, currently it supports:
 - A lossy UTF-8/UTF-16 implementation (alongside the existing c3 stdlib)
 - Accessing several properties and general category of codepoints
 - Grapheme and word segmentation
@@ -43,4 +43,21 @@ c3c test
 
 # Overview
 
-TODO
+## UnicodeView
+
+A `UnicodeView` is the common interface shared between `Utf8View`, `Utf16View`,
+and `UnicodeCodepointView`. It allows objects implementing the `UnicodeIterator`
+interface to access codepoints from the source text, independent of the
+encoding.
+
+The UTF-8 and UTF-16 views can either use two strategies
+(`UnicodeInvalidStrategy`). `ERROR` will raise a fault upon encountering invalid
+UTF-8/16 text, while `LOSSY` will use Unicode's `U+FFFD Substitution of Maximal
+Subparts` algorithm to handle invalid sequences.
+
+Note that the UTF-16 view takes in byte slices so it has to know what endianness
+to use.
+
+```c3
+
+```
