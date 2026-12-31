@@ -15,10 +15,9 @@ on:
       - ".gitignore"
   workflow_dispatch:
 
-
 jobs:
   build:
-    name: "Test"
+    name: "Run tests and check formatting/generated code"
     runs-on: [ubuntu-latest]
     # Use bash
     defaults:
@@ -26,6 +25,7 @@ jobs:
         shell: bash
     env:
       FAST_FEATS: -D NO_NORMALIZE_ITERATOR_TEST
+      C3LS_VER: v1.4.20
     steps:
       - uses: actions/checkout@v7
 
@@ -33,6 +33,28 @@ jobs:
         with:
           version: nightly
           build-type: debug
+
+      - name: Check formatting of python code
+        uses: psf/black@stable
+        with:
+          options: --check
+          src: ./data/
+
+      - name: Setup c3ls
+        run: |
+          mkdir -p /opt/c3ls
+          wget -O /tmp/c3ls.tar.gz "https://github.com/c3lang/c3ls/releases/download/${C3LS_VER}/c3ls-linux-x86_64.tar.gz"
+          tar -xvzf /tmp/c3ls.tar.gz -C /opt/c3ls --strip-components=1
+          echo "/opt/c3ls" >> "$GITHUB_PATH"
+
+      - name: Format code
+        run: c3ls -i --format src
+
+      - name: Run generator
+        run: python3 data/generator.py > src/unicode_data.c3
+
+      - name: Check formatted and generated code
+        run: git diff --exit-code
 
       - name: Run all tests
         run: c3c test
