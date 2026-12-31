@@ -37,7 +37,7 @@ bitstruct UnicodeProperty : uint
 	bool emoji_component : 25;
 	bool emoji_extended_pictographic : 26;
 
-	// Width in cells (for displaywidth module).
+	// Width in cells (for terminal programs)
 	UnicodeDisplayWidth charwidth : 27..29;
 }
 
@@ -55,7 +55,7 @@ enum UnicodeDisplayWidth : char (char width)
 	ZERO      { 0 },
 	SINGLE    { 1 },
 	DOUBLE    { 2 },
-	AMBIGUOUS { 1 }  // Usually one and two in CJK contexts.
+	AMBIGUOUS { 1 }  // Usually two in CJK contexts.
 }
 
 <*

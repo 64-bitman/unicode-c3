@@ -1,4 +1,0 @@
-module unicode::displaywidth @feat(UNICODE_DISPLAY_WIDTH);
-
-$featdef NO_UNICODE_DISPLAY_WIDTH;
-$featdef UNICODE_DISPLAY_WIDTH = !NO_UNICODE_DISPLAY_WIDTH;
