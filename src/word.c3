@@ -6,9 +6,6 @@ import unicode::utf8;
 import unicode::property;
 import unicode::segment @public;
 
-typedef Utf8WordIterator = inline Utf8SegmentIterator{UnicodeWordIterator, Utf8View, String};
-typedef UnicodeCodepointWordIterator = inline Utf8SegmentIterator{UnicodeWordIterator, UnicodeCodepointView, Char32[]};
-
 struct UnicodeWordIterator
 {
 	inline UnicodeWordCursor cursor;
@@ -24,7 +21,7 @@ fn UnicodeTextSegment? UnicodeWordIterator.next(
 	UnicodeDirection dir
 ) @nodiscard
 {
-	return self.cursor.next_segment(dir);
+	return segment::next_segment{BreakState}(&self.cursor, dir);
 }
 
 struct CodepointClass @local
@@ -211,7 +208,7 @@ fn bool? BreakState.joined(
 	if (self.last == REGIONAL_INDICATOR && right.wbreak == REGIONAL_INDICATOR)
 	{
 		// An odd number of them means that "right" completes a pair
-		sz count = cursor.count_ri_before()!;
+		sz count = segment::count_ri_before{BreakState}(cursor)!;
 		self.odd_ri = (count & 1) == 1;
 	}
 
@@ -355,9 +352,11 @@ fn void test_iterator() @test => @pool()
 			}
 		}
 
-		UnicodeCodepointWordIterator iter;
+		UnicodeCodepointView view;
+		UnicodeWordIterator iter;
 
-		iter.init(cps.array_view());
+		view.init(cps.array_view());
+		iter.init(&view);
 
 		foreach (word : words)
 		{
@@ -378,14 +377,14 @@ fn void test_iterator() @test => @pool()
 		{
 			for (sz pos = word.offset; pos < word.offset + word.length; pos++)
 			{
-				iter.init(cps.array_view());
-				iter.iter.seek(pos)!!;
+				view.init(cps.array_view());
+				view.seek(pos)!!;
 				test::eq(iter.next(FORWARD)!!, word);
-				test::eq(iter.iter.current_offset(), word.offset + word.length);
+				test::eq(view.current_offset(), word.offset + word.length);
 
-				iter.iter.seek(pos + 1)!!;
+				view.seek(pos + 1)!!;
 				test::eq(iter.next(BACKWARD)!!, word);
-				test::eq(iter.iter.current_offset(), word.offset);
+				test::eq(view.current_offset(), word.offset);
 			}
 		}
 

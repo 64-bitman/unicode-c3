@@ -6,9 +6,6 @@ import unicode::utf8;
 import unicode::property;
 import unicode::segment @public;
 
-typedef Utf8GraphemeIterator = inline Utf8SegmentIterator{UnicodeGraphemeIterator, Utf8View, String};
-typedef UnicodeCodepointGraphemeIterator = inline Utf8SegmentIterator{UnicodeGraphemeIterator, UnicodeCodepointView, Char32[]};
-
 struct UnicodeGraphemeIterator
 {
 	inline UnicodeGraphemeCursor cursor;
@@ -24,7 +21,7 @@ fn UnicodeTextSegment? UnicodeGraphemeIterator.next(
 	UnicodeDirection dir
 ) @nodiscard
 {
-	return self.cursor.next_segment(dir);
+	return segment::next_segment{BreakState}(&self.cursor, dir);
 }
 
 struct CodepointClass @local
@@ -174,7 +171,7 @@ fn bool? BreakState.joined(
 	if (l.gbreak == REGIONAL_INDICATOR && r.gbreak == REGIONAL_INDICATOR)
 	{
 		// An odd number of them means that "right" completes a pair
-		sz count = cursor.count_ri_before()!;
+		sz count = segment::count_ri_before{BreakState}(cursor)!;
 		self.odd_ri = (count & 1) == 1;
 	}
 
@@ -290,9 +287,11 @@ fn void test_iterator() @test => @pool()
 			}
 		}
 
-		UnicodeCodepointGraphemeIterator iter;
+		UnicodeCodepointView view;
+		UnicodeGraphemeIterator iter;
 
-		iter.init(cps.array_view());
+		view.init(cps.array_view());
+		iter.init(&view);
 
 		foreach (gr : grs)
 		{
@@ -313,13 +312,13 @@ fn void test_iterator() @test => @pool()
 		{
 			for (sz pos = gr.offset; pos < gr.offset + gr.length; pos++)
 			{
-				iter.iter.seek(pos)!!;
+				view.seek(pos)!!;
 				test::eq(iter.next(FORWARD)!!, gr);
-				test::eq(iter.iter.current_offset(), gr.offset + gr.length);
+				test::eq(view.current_offset(), gr.offset + gr.length);
 
-				iter.iter.seek(pos + 1)!!;
+				view.seek(pos + 1)!!;
 				test::eq(iter.next(BACKWARD)!!, gr);
-				test::eq(iter.iter.current_offset(), gr.offset);
+				test::eq(view.current_offset(), gr.offset);
 			}
 		}
 
