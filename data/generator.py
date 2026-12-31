@@ -645,7 +645,7 @@ if __name__ == "__main__":
 
         if props is not None and len(props) > 0:
             for p in props:
-                val += f"\t\t.{p.lower()} = true,\n"
+                val += f"\t\t.{p.lower()},\n"
 
         val += f"\t\t.indic_conjunct_break = {indic},\n"
 
@@ -654,7 +654,7 @@ if __name__ == "__main__":
                 e = e.lower()
                 if not e.startswith("emoji"):
                     e = f"emoji_{e}"
-                val += f"\t\t.{e} = true,\n"
+                val += f"\t\t.{e},\n"
 
         val += "\t}"
 
@@ -747,9 +747,9 @@ if __name__ == "__main__":
         val += f"\t\t.index = {index},\n"
         val += f"\t\t.len = {length},\n"
         if r.get("comb_is_second"):
-            val += "\t\t.is_second = true,\n"
+            val += "\t\t.is_second,\n"
         if r.get("exclusion"):
-            val += "\t\t.exclusion = true\n"
+            val += "\t\t.exclusion\n"
         val += "\t},"
 
         print(val)

@@ -64,7 +64,6 @@ struct PropertyCase
 	UnicodeProperty expected;
 }
 
-// Expected values follow Unicode 17.0
 const PropertyCase[*] CASES = {
 	// 'a'
 	{

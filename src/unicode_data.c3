@@ -89612,4428 +89612,4430 @@ const UnicodeProperty[*] PROPS @feat(UNICODE_PROPERTIES) = {
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_component = true,
+		.emoji,
+		.emoji_component,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_component = true,
+		.emoji,
+		.emoji_component,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.math,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_component = true,
+		.emoji,
+		.emoji_component,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.math,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.math,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.math,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_extended_pictographic = true,
+		.emoji,
+		.emoji_extended_pictographic,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
+		.case_ignorable,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_extended_pictographic = true,
+		.emoji,
+		.emoji_extended_pictographic,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.math,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.math,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.case_ignorable = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.case_ignorable,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.default_ignorable_code_point = true,
-		.grapheme_extend = true,
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.default_ignorable_code_point,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
+		.alphabetic,
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.math,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.math,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.math,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.math,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.math,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.math,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.math,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.math,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.math,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_extend = true,
+		.case_ignorable,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
+		.alphabetic,
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
+		.case_ignorable,
+		.indic_conjunct_break = NONE,
+		.prepended_concatenation_mark,
+	},
+	{
+		.math,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.case_ignorable,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.case_ignorable,
+		.indic_conjunct_break = NONE,
+		.prepended_concatenation_mark,
+	},
+	{
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.alphabetic,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = CONSONANT,
 	},
 	{
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
-		.grapheme_link = true,
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
+		.grapheme_link,
 		.indic_conjunct_break = LINKER,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
+		.alphabetic,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
-		.grapheme_link = true,
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
+		.grapheme_link,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
+		.alphabetic,
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
-		.grapheme_link = true,
+		.alphabetic,
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
+		.grapheme_link,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = CONSONANT,
 	},
 	{
-		.alphabetic = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.default_ignorable_code_point = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.default_ignorable_code_point,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.default_ignorable_code_point = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.default_ignorable_code_point,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
-		.grapheme_link = true,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
+		.grapheme_link,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.default_ignorable_code_point = true,
-		.grapheme_extend = true,
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.default_ignorable_code_point,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
+		.case_ignorable,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
+		.alphabetic,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
-		.grapheme_link = true,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
+		.grapheme_link,
 		.indic_conjunct_break = LINKER,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = LINKER,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_uppercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.default_ignorable_code_point = true,
-		.grapheme_extend = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.default_ignorable_code_point = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_uppercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.case_ignorable,
+		.default_ignorable_code_point,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.default_ignorable_code_point,
+		.grapheme_extend,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = EXTEND,
-		.emoji_component = true,
+		.emoji_component,
 	},
 	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
+		.case_ignorable,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
+		.case_ignorable,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.math,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
@@ -94043,3156 +94045,3157 @@ const UnicodeProperty[*] PROPS @feat(UNICODE_PROPERTIES) = {
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
+		.case_ignorable,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
+		.case_ignorable,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
+		.case_ignorable,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
+		.case_ignorable,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
+		.case_ignorable,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.math,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.math,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_extended_pictographic = true,
+		.emoji,
+		.emoji_extended_pictographic,
 	},
 	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.math,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.math,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
+		.math,
+		.case_ignorable,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.default_ignorable_code_point = true,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
+		.case_ignorable,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
+		.case_ignorable,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
+		.case_ignorable,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
+		.case_ignorable,
+		.default_ignorable_code_point,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.math,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.math,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.math,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
-		.indic_conjunct_break = EXTEND,
-	},
-	{
-		.case_ignorable = true,
-		.grapheme_extend = true,
-		.indic_conjunct_break = EXTEND,
-		.emoji_component = true,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_extended_pictographic = true,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_extended_pictographic = true,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_extended_pictographic = true,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_extended_pictographic = true,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_presentation = true,
-		.emoji_extended_pictographic = true,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_extended_pictographic = true,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_extended_pictographic = true,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_presentation = true,
-		.emoji_extended_pictographic = true,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_modifier_base = true,
-		.emoji_extended_pictographic = true,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_modifier_base = true,
-		.emoji_extended_pictographic = true,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_presentation = true,
-		.emoji_modifier_base = true,
-		.emoji_extended_pictographic = true,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
+		.math,
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
+		.case_ignorable,
+		.grapheme_extend,
+		.indic_conjunct_break = EXTEND,
+		.emoji_component,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+		.emoji,
+		.emoji_extended_pictographic,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+		.emoji,
+		.emoji_extended_pictographic,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+		.emoji,
+		.emoji_extended_pictographic,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+		.emoji,
+		.emoji_extended_pictographic,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+		.emoji,
+		.emoji_presentation,
+		.emoji_extended_pictographic,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+		.emoji,
+		.emoji_extended_pictographic,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+		.emoji,
+		.emoji_extended_pictographic,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+		.emoji,
+		.emoji_presentation,
+		.emoji_extended_pictographic,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+		.emoji,
+		.emoji_modifier_base,
+		.emoji_extended_pictographic,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+		.emoji,
+		.emoji_modifier_base,
+		.emoji_extended_pictographic,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+		.emoji,
+		.emoji_presentation,
+		.emoji_modifier_base,
+		.emoji_extended_pictographic,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.case_ignorable,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_extended_pictographic = true,
-	},
-	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_extended_pictographic = true,
-	},
-	{
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.default_ignorable_code_point = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_extended_pictographic = true,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.case_ignorable = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.default_ignorable_code_point = true,
-		.grapheme_extend = true,
-		.indic_conjunct_break = EXTEND,
-		.emoji_component = true,
-	},
-	{
-		.case_ignorable = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.case_ignorable = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.case_ignorable = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.case_ignorable = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.case_ignorable = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.case_ignorable = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.math = true,
-		.case_ignorable = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.case_ignorable = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
-		.indic_conjunct_break = NONE,
-	},
-	{
-		.alphabetic = true,
-		.case_ignorable = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.default_ignorable_code_point = true,
-		.grapheme_base = true,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+		.emoji,
+		.emoji_extended_pictographic,
+	},
+	{
+		.alphabetic,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+		.emoji,
+		.emoji_extended_pictographic,
+	},
+	{
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.alphabetic,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.default_ignorable_code_point,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+		.emoji,
+		.emoji_extended_pictographic,
+	},
+	{
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.case_ignorable,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.default_ignorable_code_point,
+		.grapheme_extend,
+		.indic_conjunct_break = EXTEND,
+		.emoji_component,
+	},
+	{
+		.case_ignorable,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.case_ignorable,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.case_ignorable,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.case_ignorable,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.case_ignorable,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.case_ignorable,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.case_ignorable,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.case_ignorable,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.case_ignorable,
+		.id_start,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
+		.indic_conjunct_break = EXTEND,
+	},
+	{
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.default_ignorable_code_point,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.math,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.case_ignorable,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.grapheme_base,
+		.indic_conjunct_break = NONE,
+	},
+	{
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = CONSONANT,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.grapheme_base = true,
+		.math,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.case_ignorable = true,
+		.case_ignorable,
 		.indic_conjunct_break = NONE,
+		.prepended_concatenation_mark,
 	},
 	{
-		.case_ignorable = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
-		.grapheme_link = true,
+		.case_ignorable,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
+		.grapheme_link,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.case_ignorable = true,
+		.case_ignorable,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
+		.alphabetic,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_extend = true,
+		.id_continue,
+		.xid_continue,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
 	},
 	{
-		.math = true,
-		.id_continue = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.math,
+		.id_continue,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.changes_when_lowercased = true,
-		.changes_when_casefolded = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.changes_when_lowercased,
+		.changes_when_casefolded,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.lowercase = true,
-		.cased = true,
-		.changes_when_uppercased = true,
-		.changes_when_titlecased = true,
-		.changes_when_casemapped = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.lowercase,
+		.cased,
+		.changes_when_uppercased,
+		.changes_when_titlecased,
+		.changes_when_casemapped,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.math = true,
-		.alphabetic = true,
-		.id_start = true,
-		.id_continue = true,
-		.xid_start = true,
-		.xid_continue = true,
-		.grapheme_base = true,
+		.math,
+		.alphabetic,
+		.id_start,
+		.id_continue,
+		.xid_start,
+		.xid_continue,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
 		.indic_conjunct_break = NONE,
-		.emoji_extended_pictographic = true,
+		.emoji_extended_pictographic,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
 	},
 	{
-		.alphabetic = true,
-		.uppercase = true,
-		.cased = true,
-		.grapheme_base = true,
+		.alphabetic,
+		.uppercase,
+		.cased,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_extended_pictographic = true,
+		.emoji,
+		.emoji_extended_pictographic,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_presentation = true,
-		.emoji_extended_pictographic = true,
+		.emoji,
+		.emoji_presentation,
+		.emoji_extended_pictographic,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_presentation = true,
-		.emoji_component = true,
+		.emoji,
+		.emoji_presentation,
+		.emoji_component,
 	},
 	{
-		.case_ignorable = true,
-		.grapheme_base = true,
+		.case_ignorable,
+		.grapheme_base,
 		.indic_conjunct_break = EXTEND,
-		.emoji = true,
-		.emoji_presentation = true,
-		.emoji_modifier = true,
-		.emoji_component = true,
+		.emoji,
+		.emoji_presentation,
+		.emoji_modifier,
+		.emoji_component,
 	},
 	{
-		.grapheme_base = true,
+		.grapheme_base,
 		.indic_conjunct_break = NONE,
-		.emoji = true,
-		.emoji_presentation = true,
-		.emoji_component = true,
-		.emoji_extended_pictographic = true,
+		.emoji,
+		.emoji_presentation,
+		.emoji_component,
+		.emoji_extended_pictographic,
 	},
 	{
-		.case_ignorable = true,
-		.default_ignorable_code_point = true,
-		.grapheme_extend = true,
+		.case_ignorable,
+		.default_ignorable_code_point,
+		.grapheme_extend,
 		.indic_conjunct_break = EXTEND,
-		.emoji_component = true,
+		.emoji_component,
 	},
 };
 
@@ -150131,7 +150134,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)230,
 		.index = 0,
 		.len = 0,
-		.is_second = true,
+		.is_second,
 	},
 	{
 		.ccc = (UnicodeCCC)230,
@@ -150152,7 +150155,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)216,
 		.index = 0,
 		.len = 0,
-		.is_second = true,
+		.is_second,
 	},
 	{
 		.ccc = (UnicodeCCC)202,
@@ -150163,13 +150166,13 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)220,
 		.index = 0,
 		.len = 0,
-		.is_second = true,
+		.is_second,
 	},
 	{
 		.ccc = (UnicodeCCC)202,
 		.index = 0,
 		.len = 0,
-		.is_second = true,
+		.is_second,
 	},
 	{
 		.ccc = (UnicodeCCC)1,
@@ -150180,37 +150183,37 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)1,
 		.index = 0,
 		.len = 0,
-		.is_second = true,
+		.is_second,
 	},
 	{
 		.ccc = (UnicodeCCC)230,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)230,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)230,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)230,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)240,
 		.index = 0,
 		.len = 0,
-		.is_second = true,
+		.is_second,
 	},
 	{
 		.ccc = (UnicodeCCC)233,
@@ -150236,7 +150239,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -150252,7 +150255,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -150278,7 +150281,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -152114,7 +152117,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)7,
 		.index = 0,
 		.len = 0,
-		.is_second = true,
+		.is_second,
 	},
 	{
 		.ccc = (UnicodeCCC)9,
@@ -152125,49 +152128,49 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)7,
@@ -152178,7 +152181,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.is_second = true,
+		.is_second,
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -152199,55 +152202,55 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -152273,13 +152276,13 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -152335,7 +152338,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)91,
 		.index = 0,
 		.len = 0,
-		.is_second = true,
+		.is_second,
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -152401,7 +152404,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)9,
 		.index = 0,
 		.len = 0,
-		.is_second = true,
+		.is_second,
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -152482,37 +152485,37 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)129,
@@ -152528,7 +152531,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)132,
@@ -152539,24 +152542,13 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -152567,43 +152559,54 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+		.exclusion
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -155464,7 +155467,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -155475,7 +155478,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -155486,7 +155489,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -155497,7 +155500,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -155508,7 +155511,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -155519,7 +155522,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -155530,7 +155533,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -155826,7 +155829,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -155842,7 +155845,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -155893,7 +155896,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -155904,115 +155907,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-		.exclusion = true
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-		.exclusion = true
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-	},
-	{
-		.ccc = (UnicodeCCC)0,
-		.index = 0,
-		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -156053,7 +155948,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -156069,13 +155964,121 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+		.exclusion
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+		.exclusion
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+		.exclusion
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+		.exclusion
+	},
+	{
+		.ccc = (UnicodeCCC)0,
+		.index = 0,
+		.len = 0,
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -156111,7 +156114,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -156122,7 +156125,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -156133,7 +156136,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -156144,13 +156147,13 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -156666,7 +156669,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -156677,13 +156680,13 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -157504,13 +157507,13 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -158231,7 +158234,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -160177,7 +160180,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)8,
 		.index = 0,
 		.len = 0,
-		.is_second = true,
+		.is_second,
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -164688,2761 +164691,2761 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -167508,7 +167511,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)26,
@@ -167519,7 +167522,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -167575,193 +167578,193 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -174232,7 +174235,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 941,
 		.len = 3,
-		.is_second = true,
+		.is_second,
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -174463,7 +174466,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 950,
 		.len = 4,
-		.is_second = true,
+		.is_second,
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -174509,7 +174512,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 957,
 		.len = 1,
-		.is_second = true,
+		.is_second,
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -174520,7 +174523,7 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 959,
 		.len = 1,
-		.is_second = true,
+		.is_second,
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -175031,43 +175034,43 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)226,
@@ -175078,37 +175081,37 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
@@ -182354,3253 +182357,3253 @@ const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 	{
 		.ccc = (UnicodeCCC)0,
 		.index = 0,
 		.len = 0,
-		.exclusion = true
+		.exclusion
 	},
 };
 
