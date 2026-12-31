@@ -1,4 +1,3 @@
-import json
 import re
 from collections.abc import Callable, Iterator
 from itertools import chain
@@ -10,7 +9,8 @@ UINT_MAX = 0xFFFFFFFF
 USHORT_MAX = 0xFFFF
 N_CODEPOINTS = 0x110000
 
-BLOCK_SIZE = 1 << 7
+# Every one of these is tried, the one giving the smallest tables is used
+BLOCK_SIZES = (32, 64, 128, 256)
 
 # General_Category C3 enum name map
 CATEGORY_NAMES = {
@@ -146,79 +146,228 @@ class DataFile:
                     yield (cp, res)
 
 
+def add_sequence(table: list[int], seq: list[int]) -> int:
+    """
+    Return the index of `seq` inside `table`, appending it only if the table
+    doesn't already contain it somewhere
+    """
+    n = len(seq)
+    if n == 0:
+        return 0
+
+    for i in range(len(table) - n + 1):
+        if table[i : i + n] == seq:
+            return i
+
+    table.extend(seq)
+    return len(table) - n
+
+
+def dedupe(items: list) -> tuple[list, list[int]]:
+    """
+    Returns (unique items, index into the unique items for every item).
+    None items get the index USHORT_MAX
+    """
+    index: dict = {}
+    ids = [
+        USHORT_MAX if item is None else index.setdefault(item, len(index))
+        for item in items
+    ]
+    assert len(index) < USHORT_MAX
+
+    # Dicts keep insertion order
+    return list(index), ids
+
+
 def build_stages(
-    records: list[dict[str, Any] | None],
-) -> tuple[list[dict[str, Any]], list[int], list[list[int]]]:
-    """
-    Deduplicate `records` (indexed by codepoint) and build the two stage
-    lookup tables for them. Returns (unique records, stage1, stage2)
-    """
-    assert len(records) == N_CODEPOINTS
-
-    uniq_records: list[dict[str, Any]] = []
-    # Maps record (as JSON) to index in "uniq_records"
-    record_index: dict[str, int] = {}
-    # Index into "uniq_records" for every codepoint
-    rmap: list[int] = [USHORT_MAX] * N_CODEPOINTS
-
-    for cp, r in enumerate(records):
-        if r is None:
-            continue
-
-        # Convert to JSON so its hashable
-        key = json.dumps(r, sort_keys=True)
-        idx = record_index.get(key)
-
-        if idx is None:
-            idx = len(uniq_records)
-            record_index[key] = idx
-            uniq_records.append(r)
-
-        rmap[cp] = idx
-
-    assert len(uniq_records) < USHORT_MAX
+    rmap: list[int], block_size: int
+) -> tuple[list[int], list[int]]:
+    """Build the two stage lookup tables for `rmap`"""
+    assert len(rmap) == N_CODEPOINTS and N_CODEPOINTS % block_size == 0
 
     stage1: list[int] = []
-    stage2: list[list[int]] = []
+    stage2: list[int] = []
+    offsets: dict[tuple[int, ...], int] = {}
 
-    assert N_CODEPOINTS % BLOCK_SIZE == 0
+    for start in range(0, N_CODEPOINTS, block_size):
+        block = rmap[start : start + block_size]
+        key = tuple(block)
 
-    for start in range(0, N_CODEPOINTS, BLOCK_SIZE):
-        block = rmap[start : start + BLOCK_SIZE]
+        if key not in offsets:
+            overlap = min(len(stage2), block_size - 1)
+            while overlap > 0 and stage2[-overlap:] != block[:overlap]:
+                overlap -= 1
 
-        # Check if block has not been seen before
-        if block not in stage2:
-            idx = len(stage2)
-            assert idx < UINT_MAX
-            stage2.append(block)
-        else:
-            idx = stage2.index(block)
+            offsets[key] = len(stage2) - overlap
+            stage2.extend(block[overlap:])
 
-        stage1.append(idx)
+        stage1.append(offsets[key])
 
-    return uniq_records, stage1, stage2
+    return stage1, stage2
+
+
+def choose_block_size(rmaps: list[list[int]]):
+    """
+    Returns (block size, [(stage1, stage2) for every rmap]) with the smallest
+    total size
+    """
+    best = None
+
+    for block_size in BLOCK_SIZES:
+        stages = [build_stages(rmap, block_size) for rmap in rmaps]
+
+        if any(max(s1) > USHORT_MAX for s1, _ in stages):
+            continue
+
+        size = sum(len(s1) + len(s2) for s1, s2 in stages)
+
+        if best is None or size < best[0]:
+            best = (size, block_size, stages)
+
+    assert best is not None
+    return best[1], best[2]
 
 
 def print_stages(
-    prefix: str, stage1: list[int], stage2: list[list[int]], attr: str = ""
+    prefix: str, stage1: list[int], stage2: list[int], attr: str = ""
 ):
     print(f"const ushort[*] {prefix}STAGE1{attr} = {{")
-    for b_idx in stage1:
-        # Pre-multiply so we don't have to do it at runtime
-        assert b_idx * BLOCK_SIZE <= USHORT_MAX
-        print(f"\t{b_idx * BLOCK_SIZE},")
+    for offset in stage1:
+        print(f"\t{offset},")
     print("};")
     print()
 
     print(f"const ushort[*] {prefix}STAGE2{attr} = {{")
-    for b in stage2:
-        for i in b:
-            if i == USHORT_MAX:
-                print("\tNONE_PROP,")
-            else:
-                print(f"\t{i},")
+    for i in stage2:
+        if i == USHORT_MAX:
+            print("\tNONE_PROP,")
+        else:
+            print(f"\t{i},")
     print("};")
     print()
+
+
+def print_table(decl: str, values):
+    print(f"{decl} = {{")
+    for v in values:
+        print(f"\t{v},")
+    print("};")
+    print()
+
+
+# The render_* functions turn a record into the C3 text of one table entry.
+# Records are deduplicated on this text, so data which is not printed can never
+# cause two otherwise equal records to be stored twice
+
+
+def render_bounds(r: dict[str, Any]) -> str:
+    seg = r.get("SEGMENTATION", {})
+    g = seg.get("Grapheme_Cluster_Break", "OTHER").upper()
+    w = seg.get("Word_Break", "OTHER").upper()
+    s = seg.get("Sentence_Break", "OTHER").upper()
+
+    return f"{{.grapheme = {g}, .word = {w}, .sentence = {s}}}"
+
+
+def render_props(r: dict[str, Any]) -> str:
+    info = r.get("PROPS", {})
+    indic: str = (info.get("Indic_Conjunct_Break") or "NONE").upper()
+
+    val = "{\n"
+
+    for p in info.get("Properties", []):
+        val += f"\t\t.{p.lower()},\n"
+
+    val += f"\t\t.indic_conjunct_break = {indic},\n"
+
+    for e in info.get("Emoji", []):
+        e = e.lower()
+        if not e.startswith("emoji"):
+            e = f"emoji_{e}"
+        val += f"\t\t.{e},\n"
+
+    val += f"\t\t.charwidth = {r['Width']},\n"
+    val += "\t}"
+    return val
+
+
+def render_category(r: dict[str, Any]) -> str:
+    # "Cn" (unassigned) is used if UnicodeData.txt has no entry
+    abbr: str = r.get("UnicodeData.txt", {}).get("General_Category", "Cn")
+    return CATEGORY_NAMES[abbr]
+
+
+def render_case(r: dict[str, Any]) -> str:
+    info: dict[str, int] = r.get("CASING", {})
+    keys = ("simple_upper", "simple_lower", "simple_title")
+
+    # "no casing info" and "all deltas are zero" are the same value
+    if "index" not in info and not any(info.get(k) for k in keys):
+        return "{}"
+
+    val = "{\n"
+    for k in keys:
+        val += f"\t\t.{k} = {info[k]},\n"
+
+    if "index" in info:
+        val += "\t\t.special = {\n"
+        for k in ("index", "upper", "lower", "title"):
+            val += f"\t\t\t.{k} = {info[k]},\n"
+        val += "\t\t}\n"
+
+    val += "\t}"
+    return val
+
+
+def render_fold(r: dict[str, Any]) -> str:
+    info: dict[str, Any] | None = r.get("CaseFolding.txt")
+
+    if info is None:
+        return "{.status = NONE}"
+
+    if isinstance(info["index"], tuple):
+        assert isinstance(info["len"], tuple)
+        val = f"{{.status = {info['status']}, .index = {info['index'][0]}, .len = {info['len'][0]}"
+        val += f", .index2 = {info['index'][1]}, .len2 = {info['len'][1]}}}"
+        return val
+
+    return f"{{.status = {info['status']}, .index = {info['index']}, .len = {info['len']}}}"
+
+
+def render_decompose(r: dict[str, Any]) -> str:
+    t: str = r.get("type") or "NONE"
+
+    val = "{\n"
+    val += f"\t\t.tag = {t.upper()},\n"
+    val += f"\t\t.index = {r.get('index') or 0},\n"
+    val += f"\t\t.len = {r.get('len') or 0},\n"
+    val += "\t}"
+    return val
+
+
+def render_compose(r: dict[str, Any]) -> str:
+    val = "{\n"
+    val += f"\t\t.ccc = (UnicodeCCC){r.get('ccc') or 0},\n"
+    val += f"\t\t.index = {r.get('comb_index', 0)},\n"
+    val += f"\t\t.len = {r.get('comb_len', 0)},\n"
+    if r.get("comb_is_second"):
+        val += "\t\t.is_second,\n"
+    if r.get("exclusion"):
+        val += "\t\t.exclusion\n"
+    val += "\t}"
+    return val
+
+
+def render_qc(r: dict[str, Any]) -> str:
+    val = "{\n"
+    for k in ("nfc", "nfd", "nfkc", "nfkd"):
+        val += f"\t\t.{k} = {r.get(f'{k.upper()}_QC', 'YES')},\n"
+    val += "\t}"
+    return val
+
+
+def render_nfkc_fold(r: dict[str, Any]) -> str:
+    return f"{{.index = {r.get('nfkc_casefold_idx', 0)}, .len = {r.get('nfkc_casefold_len', 0)}}}"
 
 
 def char_width(cp: int, r: dict[str, Any]) -> str:
@@ -394,11 +543,10 @@ if __name__ == "__main__":
             "mapping": mapping,
             # Only meaningful if there is a sequence. Using 0 otherwise lets
             # identical records be deduplicated
-            "index": len(decompose_table) if mapping else 0,
+            "index": add_sequence(decompose_table, mapping),
             "len": len(mapping),
             "ccc": fields.pop("Canonical_Combining_Class"),
         }
-        decompose_table.extend(mapping)
 
         records[cp]["UnicodeData.txt"] = fields
 
@@ -412,8 +560,6 @@ if __name__ == "__main__":
     max_decompose_len = max(map(full_len, range(N_CODEPOINTS)))
 
     ident_case_table: list[int] = []
-    # Maps each NFKC_CF sequence to where it is in "ident_case_table"
-    ident_case_index: dict[tuple[int, ...], int] = {}
     # In codepoints, over both CaseFolding.txt and NFKC_CF
     max_case_fold_len = 0
 
@@ -443,14 +589,7 @@ if __name__ == "__main__":
             if cps is None:
                 idx = 1  # Marks "maps to nothing"
             else:
-                key = tuple(cps)
-
-                # Only add sequences that are not in the table yet
-                if key not in ident_case_index:
-                    ident_case_index[key] = len(ident_case_table)
-                    ident_case_table.extend(cps)
-
-                idx = ident_case_index[key]
+                idx = add_sequence(ident_case_table, cps)
 
             info["nfkc_casefold_idx"] = idx
             info["nfkc_casefold_len"] = cps_len
@@ -538,7 +677,9 @@ if __name__ == "__main__":
 
         records[cp].setdefault("CASING", {}).update(
             {
-                "index": len(special_casing_table),
+                "index": add_sequence(
+                    special_casing_table, upper + lower + title
+                ),
                 "upper": len(upper),
                 "lower": len(lower),
                 "title": len(title),
@@ -547,7 +688,6 @@ if __name__ == "__main__":
         max_case_map_len = max(
             max_case_map_len, len(upper), len(lower), len(title)
         )
-        special_casing_table.extend(upper + lower + title)
 
     simple_case_folding_table: list[int] = []
     full_case_folding_table: list[int] = []
@@ -559,8 +699,7 @@ if __name__ == "__main__":
 
         if status == "F":
             assert len(cps) > 1
-            idx = len(full_case_folding_table)
-            full_case_folding_table.extend(cps)
+            idx = add_sequence(full_case_folding_table, cps)
         elif status == "C" or status == "S":
             assert len(cps) == 1
 
@@ -570,8 +709,7 @@ if __name__ == "__main__":
 
             # Is a delta
             if cp + casing.get("simple_lower") != cps[0]:
-                idx = len(simple_case_folding_table)
-                simple_case_folding_table.extend(cps)
+                idx = add_sequence(simple_case_folding_table, cps)
         else:
             # Turkish
             continue
@@ -622,8 +760,40 @@ if __name__ == "__main__":
             record.get("NORM", no_normalization) if data else None
         )
 
-    uniq_records, stage1, stage2 = build_stages(main_records)
-    uniq_norms, norm_stage1, norm_stage2 = build_stages(norm_records)
+    main_renderers = (
+        render_bounds,
+        render_props,
+        render_category,
+        render_case,
+        render_fold,
+    )
+    norm_renderers = (
+        render_decompose,
+        render_compose,
+        render_qc,
+        render_nfkc_fold,
+    )
+
+    uniq_records, rmap = dedupe(
+        [
+            None if r is None else tuple(f(r) for f in main_renderers)
+            for r in main_records
+        ]
+    )
+    uniq_norms, norm_rmap = dedupe(
+        [
+            None if r is None else tuple(f(r) for f in norm_renderers)
+            for r in norm_records
+        ]
+    )
+
+    # One column per table
+    bounds, props, categories, cases, folds = zip(*uniq_records)
+    decompositions, compositions, quick_checks, nfkc_folds = zip(*uniq_norms)
+
+    block_size, ((stage1, stage2), (norm_stage1, norm_stage2)) = (
+        choose_block_size([rmap, norm_rmap])
+    )
 
     print("<* AUTO GENERATED, DO NOT EDIT! *>")
     print("module unicode::data @private;")
@@ -631,7 +801,7 @@ if __name__ == "__main__":
     print("import unicode @public;")
     print()
     print("const ushort NONE_PROP       = ushort::max;")
-    print(f"const ushort BLOCK_SIZE      = {BLOCK_SIZE};")
+    print(f"const ushort BLOCK_SIZE      = {block_size};")
     print(f"const char MAX_CASE_MAP_LEN  = {max_case_map_len};")
     print(f"const char MAX_DECOMPOSE_LEN = {max_decompose_len};")
     print(f"const char MAX_FOLD_LEN      = {max_case_fold_len};")
@@ -646,74 +816,17 @@ if __name__ == "__main__":
         " @feat(UNICODE_NORMALIZATION | UNICODE_CASE_FOLDING)",  # NFKC_Casefold property is from here
     )
 
-    print(
-        "const UnicodeBoundClass[*] BOUND_CLASSES @feat(UNICODE_TEXT_SEGMENTATION) = {"
+    print_table(
+        "const UnicodeBoundClass[*] BOUND_CLASSES @feat(UNICODE_TEXT_SEGMENTATION)",
+        bounds,
     )
-    for r in uniq_records:
-        g: str | None = (
-            r.get("SEGMENTATION", {})
-            .get("Grapheme_Cluster_Break", "OTHER")
-            .upper()
-        )
-        w: str | None = (
-            r.get("SEGMENTATION", {}).get("Word_Break", "OTHER").upper()
-        )
-        s: str | None = (
-            r.get("SEGMENTATION", {}).get("Sentence_Break", "OTHER").upper()
-        )
-
-        val = f"{{.grapheme = {g}, .word = {w}, .sentence = {s}}}"
-
-        print(f"\t{val},")
-
-    print("};")
-    print()
-
-    print("const UnicodeProperty[*] PROPS @feat(UNICODE_PROPERTIES) = {")
-    for r in uniq_records:
-        props: list[str] | None = r.get("PROPS", {}).get("Properties")
-        indic: str | None = r.get("PROPS", {}).get("Indic_Conjunct_Break")
-        emoji: list[str] | None = r.get("PROPS", {}).get("Emoji")
-
-        if indic is None:
-            indic = "NONE"
-        else:
-            indic = indic.upper()
-
-        val = "\t{\n"
-
-        if props is not None and len(props) > 0:
-            for p in props:
-                val += f"\t\t.{p.lower()},\n"
-
-        val += f"\t\t.indic_conjunct_break = {indic},\n"
-
-        if emoji is not None and len(emoji) > 0:
-            for e in emoji:
-                e = e.lower()
-                if not e.startswith("emoji"):
-                    e = f"emoji_{e}"
-                val += f"\t\t.{e},\n"
-
-        val += f"\t\t.charwidth = {r['Width']},\n"
-        val += "\t}"
-
-        print(f"{val},")
-
-    print("};")
-    print()
-
-    print(
-        "const UnicodeGeneralCategory[*] CATEGORIES @feat(UNICODE_CATEGORIES) = {"
+    print_table(
+        "const UnicodeProperty[*] PROPS @feat(UNICODE_PROPERTIES)", props
     )
-    for r in uniq_records:
-        # "Cn" (unassigned) is used if UnicodeData.txt has no entry
-        abbr: str = r.get("UnicodeData.txt", {}).get("General_Category", "Cn")
-
-        print(f"\t{CATEGORY_NAMES[abbr]},")
-
-    print("};")
-    print()
+    print_table(
+        "const UnicodeGeneralCategory[*] CATEGORIES @feat(UNICODE_CATEGORIES)",
+        categories,
+    )
 
     print("const Char32[*] CASE_TABLE @feat(UNICODE_CASING) = {")
     for r in special_casing_table:
@@ -722,33 +835,10 @@ if __name__ == "__main__":
     print("};")
     print()
 
-    print(
-        "const UnicodeCaseMapping[*] CASE_MAPPINGS @feat(UNICODE_CASING) = {"
+    print_table(
+        "const UnicodeCaseMapping[*] CASE_MAPPINGS @feat(UNICODE_CASING)",
+        cases,
     )
-    for r in uniq_records:
-        info: dict[str, int] | None = r.get("CASING")
-
-        if info is None:
-            print("\t{},")
-            continue
-
-        val = "\t{\n"
-
-        val += f"\t\t.simple_upper = {info['simple_upper']},\n"
-        val += f"\t\t.simple_lower = {info['simple_lower']},\n"
-        val += f"\t\t.simple_title = {info['simple_title']},\n"
-        if "index" in info:
-            val += "\t\t.special = {\n"
-            val += f"\t\t\t.index = {info['index']},\n"
-            val += f"\t\t\t.upper = {info['upper']},\n"
-            val += f"\t\t\t.lower = {info['lower']},\n"
-            val += f"\t\t\t.title = {info['title']},\n"
-            val += "\t\t}\n"
-        val += "\t},"
-        print(val)
-
-    print("};")
-    print()
 
     print("const Char32[*] DECOMPOSE_TABLE @feat(UNICODE_NORMALIZATION) = {")
     for cp in decompose_table:
@@ -758,59 +848,15 @@ if __name__ == "__main__":
     print("};")
     print()
 
-    print(
-        "const UnicodeDecomposeProperty[*] DECOMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {"
-    )
-    for r in uniq_norms:
-        t: str = r.get("type") or "NONE"
-
-        val = "\t{\n"
-        val += f"\t\t.tag = {t.upper()},\n"
-        val += f"\t\t.index = {r.get('index') or 0},\n"
-        val += f"\t\t.len = {r.get('len') or 0},\n"
-        val += "\t},"
-
-        print(val)
-
-    print("};")
-    print()
-
-    print(
-        "const UnicodeComposeProperty[*] COMPOSE_PROPS @feat(UNICODE_NORMALIZATION) = {"
-    )
-    for r in uniq_norms:
-        index: int = r.get("comb_index", 0)
-        length: int = r.get("comb_len", 0)
-
-        val = "\t{\n"
-        val += f"\t\t.ccc = (UnicodeCCC){r.get('ccc') or 0},\n"
-        val += f"\t\t.index = {index},\n"
-        val += f"\t\t.len = {length},\n"
-        if r.get("comb_is_second"):
-            val += "\t\t.is_second,\n"
-        if r.get("exclusion"):
-            val += "\t\t.exclusion\n"
-        val += "\t},"
-
-        print(val)
-
-    print("};")
-    print()
-
-    print(
-        "const UnicodeNormalizeQCProperty[*] QC_PROPS @feat(UNICODE_NORMALIZATION) = {"
-    )
-    for r in uniq_norms:
-        val = "\t{\n"
-        val += f"\t\t.nfc = {r.get('NFC_QC', 'YES')},\n"
-        val += f"\t\t.nfd = {r.get('NFD_QC', 'YES')},\n"
-        val += f"\t\t.nfkc = {r.get('NFKC_QC', 'YES')},\n"
-        val += f"\t\t.nfkd = {r.get('NFKD_QC', 'YES')},\n"
-        val += "\t},"
-        print(val)
-
-    print("};")
-    print()
+    for decl, column in (
+        (
+            "const UnicodeDecomposeProperty[*] DECOMPOSE_PROPS",
+            decompositions,
+        ),
+        ("const UnicodeComposeProperty[*] COMPOSE_PROPS", compositions),
+        ("const UnicodeNormalizeQCProperty[*] QC_PROPS", quick_checks),
+    ):
+        print_table(f"{decl} @feat(UNICODE_NORMALIZATION)", column)
 
     for name, table in (
         ("COMB_SECOND", comb_second),
@@ -846,40 +892,14 @@ if __name__ == "__main__":
     print("};")
     print()
 
-    print(
-        "const UnicodeNFKCCaseFoldProperty[*] NFKC_FOLD_PROPS @feat(UNICODE_CASE_FOLDING) = {"
+    print_table(
+        "const UnicodeNFKCCaseFoldProperty[*] NFKC_FOLD_PROPS @feat(UNICODE_CASE_FOLDING)",
+        nfkc_folds,
     )
-
-    for info in uniq_norms:
-        print(
-            f"\t{{.index = {info.get('nfkc_casefold_idx', 0)}, .len = {info.get('nfkc_casefold_len', 0)}}},"
-        )
-
-    print("};")
-    print()
-
-    print(
-        "const UnicodeCaseFoldProperty[*] FOLD_PROPS @feat(UNICODE_CASE_FOLDING) = {"
+    print_table(
+        "const UnicodeCaseFoldProperty[*] FOLD_PROPS @feat(UNICODE_CASE_FOLDING)",
+        folds,
     )
-    for r in uniq_records:
-        info: dict[str, Any] | None = r.get("CaseFolding.txt")
-
-        if info is None:
-            print("\t{.status = NONE},")
-            continue
-
-        if isinstance(info["index"], tuple):
-            assert isinstance(info["len"], tuple)
-            val = f"\t{{.status = {info['status']}, .index = {info['index'][0]}, .len = {info['len'][0]}"
-            val += f", .index2 = {info['index'][1]}, .len2 = {info['len'][1]}"
-            print(f"{val}}},")
-        else:
-            print(
-                f"\t{{.status = {info['status']}, .index = {info['index']}, .len = {info['len']}}},"
-            )
-
-    print("};")
-    print()
 
     print("<*")
     print(" @require unicode::codepoint_is_valid(codepoint)")
