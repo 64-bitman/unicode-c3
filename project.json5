@@ -14,7 +14,7 @@
   // Sources compiled for all targets.
   "sources": [ ],
   // Test sources compiled for all targets.
-  "test-sources": [ "test/**" ],
+  // "test-sources": [ "test/**" ],
   // C sources if the project also compiles C sources
   // relative to the project file.
   // "c-sources": [ "csource/**" ],

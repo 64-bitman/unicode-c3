@@ -1,0 +1,53 @@
+# $schema: https://github.com/SchemaStore/schemastore/raw/refs/heads/master/src/schemas/json/github-workflow.json
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - ".gitignore"
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - ".gitignore"
+  workflow_dispatch:
+
+
+jobs:
+  build:
+    name: "Test"
+    runs-on: [ubuntu-latest]
+    # Use bash
+    defaults:
+      run:
+        shell: bash
+    env:
+      FAST_FEATS: -D NO_NORMALIZE_ITERATOR_TEST
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ManuLinares/setup-c3@v1
+        with:
+          version: nightly
+          build-type: debug
+
+      - name: Run all tests
+        run: c3c test
+
+      - name: Run tests without normalization feature
+        run: c3c test -D NO_UNICODE_NORMALIZATION
+
+      - name: Run tests without properties feature
+        run: c3c test -D NO_UNICODE_PROPERTIES ${FAST_FEATS}
+
+      - name: Run tests without casing feature
+        run: c3c test -D NO_UNICODE_CASING ${FAST_FEATS}
+
+      - name: Run tests without text segmentation feature
+        run: c3c test -D NO_UNICODE_TEXT_SEGMENTATION ${FAST_FEATS}
+
+      - name: Run tests without casing or normalization features
+        run: c3c test -D NO_UNICODE_CASING -D NO_UNICODE_NORMALIZATION
