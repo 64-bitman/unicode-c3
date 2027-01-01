@@ -56,7 +56,7 @@ to handle invalid sequences.
 Note that the UTF-16 view takes in byte slices so it has to know what endianness
 to use.
 
-```c3:examples/main.c3:s:unicodeview
+```c3
 	Utf8View view;
 
 	view.init("Hello 😭 world!", type: LOSSY);
@@ -92,7 +92,7 @@ You can disable these modules using the `NO_UNICODE_PROPERTIES` and
 `NO_UNICODE_CATEGORIES` features.
 
 
-```c3:examples/main.c3:s:propcat
+```c3
 	// If the codepoint is alphabetic
 	io::printfn("%s", property::get_properties(0x16E70).alphabetic);
 
@@ -106,7 +106,7 @@ The `segment`, `grapheme`, and `word` modules provide iterators for graphemes
 and word **boundaries**, as specified in `UAX#29`. The `segment` module provides
 common definitions for the `word` and `grapheme` modules.
 
-```c3:examples/main.c3:s:textseg
+```c3
 	view.init("a\u0300 johnathan's");
 
 	UnicodeGraphemeIterator iter;
