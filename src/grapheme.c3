@@ -244,7 +244,7 @@ import std::collections::list;
 fn void test_iterator() @test => @pool()
 {
 	File fp = file::open(
-		$$PROJECT_PATH +++ "/data/ucd/auxiliary/GraphemeBreakTest.txt",
+		unicode::@get_data_file("auxiliary/GraphemeBreakTest.txt"),
 		"r"
 	)!!;
 

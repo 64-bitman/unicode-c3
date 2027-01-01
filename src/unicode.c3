@@ -51,3 +51,23 @@ fn void test_valid_count() @test
 	}
 	test::eq(count, 1111998u);
 }
+
+module unicode @feat(TESTING);
+
+import std::io;
+
+macro @get_data_file(String $path)
+{
+	sz[] $slashes = {};
+
+	$foreach $idx, $c :$$FILEPATH:
+		$if $c == path::PREFERRED_SEPARATOR:
+			$slashes = $slashes +++ $idx;
+		$endif
+	$endforeach
+
+
+	String $base = $$FILEPATH[:$slashes[$slashes.len - 2]];
+
+	return $base +++ "/data/ucd/" +++ $path;
+}

@@ -309,7 +309,7 @@ import std::collections::list;
 fn void test_iterator() @test => @pool()
 {
 	File fp = file::open(
-		$$PROJECT_PATH +++ "/data/ucd/auxiliary/WordBreakTest.txt",
+		unicode::@get_data_file("auxiliary/WordBreakTest.txt"),
 		"r"
 	)!!;
 

@@ -263,7 +263,7 @@ import unicode::encoding;
 fn void test_iterator() @test @feat(!NO_NORMALIZE_ITERATOR_TEST) => @pool()
 {
 	File fp = file::open(
-		$$PROJECT_PATH +++ "/data/ucd/NormalizationTest.txt",
+		unicode::@get_data_file("NormalizationTest.txt"),
 		"r"
 	)!!;
 
